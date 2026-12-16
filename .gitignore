@@ -2,6 +2,9 @@
 node_modules/
 dist/
 
+# Astro's generated types
+.astro/
+
 # Secrets
 .env
 

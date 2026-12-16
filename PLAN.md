@@ -79,3 +79,12 @@ Gather these in advance. Placeholders are used until the real content is ready.
 
 ## 7. Stage plans
 _A short plan for each stage is added here before that stage is built._
+
+### Stage 1: Project setup
+**Goal:** an empty Astro site that runs locally at `http://localhost:4321`.
+1. Create the official Astro **minimal** starter in a temporary folder (the Astro installer won't run in a folder that already has files), then copy its files in: `package.json`, `astro.config.mjs`, `tsconfig.json`, `src/pages/index.astro`, `public/favicon.svg`, `.vscode/`.
+2. Keep our own `.gitignore` and add `.astro/` to it (Astro's generated files).
+3. Rename the project in `package.json` to `portfolio-website`.
+4. Make `index.astro` a plain placeholder page (no styling yet, which comes in Stage 2).
+5. Run `npm install` and `npm run build` to check that everything works.
+6. Log the stage in LEARNING.md and save progress with git.
