@@ -1,0 +1,130 @@
+---
+// TEMPORARY page for approving the design. Delete it in Stage 10.
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const swatches = [
+  { name: "bg", className: "bg-bg" },
+  { name: "surface", className: "bg-surface" },
+  { name: "border", className: "bg-border" },
+  { name: "border-strong", className: "bg-border-strong" },
+  { name: "hover", className: "bg-hover" },
+  { name: "text", className: "bg-text" },
+  { name: "muted", className: "bg-muted" },
+  { name: "accent", className: "bg-accent" },
+  { name: "accent-hover", className: "bg-accent-hover" },
+  { name: "accent-text", className: "bg-accent-text" },
+  { name: "accent-soft", className: "bg-accent-soft" },
+];
+
+
+const tags = ["Astro", "TypeScript", "Tailwind CSS", "Node.js"];
+---
+
+<BaseLayout title="Style preview" noindex>
+  <!-- Toolbar: theme switch (only affects this page) -->
+  <div class="sticky top-0 z-10 border-b border-border bg-bg/80 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-6 py-3">
+      <span class="mr-auto font-display font-semibold">Style preview</span>
+
+      <button
+        id="theme-btn"
+        type="button"
+        class="rounded-lg border border-border-strong px-3 py-1.5 text-sm transition-colors hover:bg-hover"
+      >
+        Switch theme
+      </button>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-5xl space-y-24 px-6 py-20">
+    <!-- Typography -->
+    <section class="space-y-6">
+      <p class="text-sm font-medium tracking-widest text-accent-text uppercase">Typography</p>
+      <h1 class="text-5xl leading-[1.05] font-bold sm:text-7xl">
+        Building fast, thoughtful<br />things for the web.
+      </h1>
+      <h2 class="text-3xl font-semibold sm:text-4xl">Section heading (H2)</h2>
+      <h3 class="text-xl font-semibold">Card heading (H3)</h3>
+      <p class="max-w-2xl text-lg leading-relaxed">
+        Body text in Inter. I'm a student developer who enjoys turning ideas into clean, accessible
+        interfaces. This paragraph shows the default reading size and line height.
+      </p>
+      <p class="max-w-2xl text-muted">
+        Muted text, used for secondary details like dates and captions.{" "}
+        <a href="#" class="text-accent-text underline-offset-4 hover:underline">This is a link.</a>
+      </p>
+    </section>
+
+    <!-- Colors -->
+    <section class="space-y-6">
+      <p class="text-sm font-medium tracking-widest text-accent-text uppercase">Colors</p>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+        {
+          swatches.map((swatch) => (
+            <div class="space-y-2">
+              <div class={`h-16 rounded-xl border border-border ${swatch.className}`} />
+              <p class="font-mono text-xs text-muted">--{swatch.name}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Buttons & tags -->
+    <section class="space-y-6">
+      <p class="text-sm font-medium tracking-widest text-accent-text uppercase">Buttons &amp; tags</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="#"
+          class="rounded-xl bg-accent px-5 py-2.5 font-medium text-white transition-colors hover:bg-accent-hover"
+        >
+          View projects
+        </a>
+        <a href="#" class="rounded-xl border border-border-strong px-5 py-2.5 font-medium transition-colors hover:bg-hover">
+          Contact me
+        </a>
+        <a href="#" class="rounded-xl px-5 py-2.5 font-medium text-muted transition-colors hover:bg-hover hover:text-text">
+          Ghost button
+        </a>
+      </div>
+      <p class="text-sm text-muted">Press Tab to see the focus ring on each button.</p>
+      <div class="flex flex-wrap gap-2">
+        {tags.map((tag) => <span class="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-text">{tag}</span>)}
+      </div>
+    </section>
+
+    <!-- Sample project card -->
+    <section class="space-y-6">
+      <p class="text-sm font-medium tracking-widest text-accent-text uppercase">Project card</p>
+      <article
+        class="group max-w-md overflow-hidden rounded-2xl border border-border bg-surface shadow-(--card-shadow) transition duration-300 hover:-translate-y-1 hover:border-accent-text/50 hover:shadow-(--card-glow)"
+      >
+        <div class="flex aspect-video items-center justify-center bg-linear-to-br from-accent-soft to-transparent">
+          <span class="text-sm text-muted">Screenshot (16:9)</span>
+        </div>
+        <div class="space-y-4 p-6">
+          <h3 class="text-xl font-semibold">Sample Project</h3>
+          <p class="text-muted">
+            A one or two sentence description of what the project does and what problem it solves.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {tags.slice(0, 3).map((tag) => <span class="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-text">{tag}</span>)}
+          </div>
+          <div class="flex gap-5 pt-2 text-sm font-medium">
+            <a href="#" class="text-accent-text underline-offset-4 hover:underline">GitHub →</a>
+            <a href="#" class="text-accent-text underline-offset-4 hover:underline">Live site →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const root = document.documentElement;
+
+  // Theme switch (not saved, so it only affects this visit)
+  document.getElementById("theme-btn")?.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+</script>

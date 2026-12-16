@@ -15,13 +15,17 @@
 
 ## 3. Design direction
 Modern and premium, in the spirit of Linear, Vercel or Apple product pages, not a generic template.
-- Dark theme by default, with a light/dark toggle.
-- One strong accent color (starting with **violet**, easy to swap), used sparingly.
+- **Light theme by default** (warm off-white `#faf9f6`), with a light/dark toggle. A theme saved with the toggle takes priority.
+- One strong accent color, **amber**, used sparingly (buttons `#b45309`; links and tags `#b45309` in light mode, `#fbbf24` in dark mode). It's set only in `src/styles/global.css`, so it's easy to swap.
 - A distinctive heading font with big, confident hero headings, and a clean body font.
 - Lots of breathing room, consistent spacing and a clear visual hierarchy.
 - Subtle motion: fade/slide-in on scroll and hover effects on cards and buttons. Nothing flashy.
 - Project cards with screenshots, a hover lift and tech tags.
-- Small details: smooth scrolling, a sticky navbar with blur, clear focus states, a custom favicon.
+- Small details: smooth scrolling, a sticky navbar with blur, clear focus states, a custom favicon (an "AJ" monogram on an amber square).
+- Background depth: a soft accent glow at the top and a faint grid that fades out.
+- Cards: a surface slightly lighter than the page with a subtle border. In light mode they get a soft shadow; in dark mode, a thin top highlight. On hover they lift and get an accent glow.
+
+**Design decisions (Stage 2, final):** light by default, amber accent, amber AJ favicon, warm light theme, soft card shadows in light mode. Fonts: Space Grotesk (headings) and Inter (body).
 - Fully responsive, so it looks great on phones.
 - Fast and accessible: good contrast, works with the keyboard.
 
@@ -88,3 +92,13 @@ _A short plan for each stage is added here before that stage is built._
 4. Make `index.astro` a plain placeholder page (no styling yet, which comes in Stage 2).
 5. Run `npm install` and `npm run build` to check that everything works.
 6. Log the stage in LEARNING.md and save progress with git.
+
+### Stage 2: Design foundations
+**Goal:** the shared look of the site, plus a temporary preview page to approve before real sections are built.
+1. Add Tailwind CSS (`npx astro add tailwind`) and the fonts Space Grotesk (headings) and Inter (body text) from Fontsource.
+2. Put the theme colors in `src/styles/global.css` as CSS variables (design tokens): dark by default, plus light. The accent is violet and is set in one place.
+3. Create `src/layouts/BaseLayout.astro`, the shared page wrapper (head tags, fonts, favicon, theme).
+4. Make a custom "AJ" favicon and remove the Astro one.
+5. Make the home page use the layout.
+6. Build a temporary `/style-preview` page: theme switch, **accent switcher** (violet, electric blue, emerald, amber; only changes this page), color swatches, fonts, buttons, tags and a sample project card. It gets deleted in Stage 10.
+7. Check the build, log the stage in LEARNING.md and save progress with git.

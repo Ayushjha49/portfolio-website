@@ -1,0 +1,45 @@
+---
+// The shared wrapper for every page: <head> tags, fonts, styles and theme.
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = "Portfolio of Ayush Jha, a developer building for the web.",
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Use a saved theme choice before the page paints, so it never flashes -->
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Storage blocked (e.g. some private browsing modes): keep the default theme
+      }
+    </script>
+  </head>
+  <body class="bg-depth min-h-screen bg-bg font-sans text-text antialiased">
+    <slot />
+  </body>
+</html>
