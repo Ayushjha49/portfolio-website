@@ -131,5 +131,6 @@ _A short plan for each stage is added here before that stage is built._
    - "View projects" (filled amber) → `#projects` and "Contact me" (outlined) → `#contact`, each with a small arrow that slides on hover. They stack full-width on phones.
    - Small GitHub and LinkedIn icon links on the same row as the buttons (below them on phones). They're muted, turn amber on hover and have aria-labels. The icons move into a shared `SocialIcon.astro`, which the footer also uses.
    - Uses only the existing tokens. No new JS.
+   - **Large screens only (`lg` and up):** a terminal-style chat card on the right with an example from Nepal Law RAG: a question, a short answer, an amber citation tag and a muted "Nepal Law RAG · in progress" footer (an optional result stat can be added later). It uses the existing card styles and a monospace font. The text lives in `src/data/ragDemo.ts` (placeholder until replaced with a real example).
 3. Swap the temporary hero block in `index.astro` for `<Hero />`, and keep the placeholder sections for Stages 5–8.
 4. Check the build, log the stage in LEARNING.md and save progress with git.
