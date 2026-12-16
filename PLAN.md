@@ -226,3 +226,22 @@ _A short plan for each stage is added here before that stage is built._
    - Fix anything else Lighthouse flags (e.g. preload the main font files if it reports render-blocking fonts). Nothing gets added that the scores don't call for.
 6. **Lighthouse, after:** run it again and aim for **95+ in every category** on mobile. Both sets of scores go in LEARNING.md. (SEO details such as the page description, Open Graph image and sitemap stay in Stage 11.)
 7. No new packages. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 11: SEO & sharing
+**Goal:** make the site easy for Google to understand, and make a link to it look good when shared on LinkedIn, WhatsApp, Slack or X: a clear title, a short description and a preview image. No visual changes to the page itself.
+1. **Site address in one place:** set `site` in `astro.config.mjs`. Sitemaps and share images need full addresses (with `https://...`), not just `/`. Until Stage 12 it's a placeholder, `https://ayushjha.vercel.app`. In Stage 12 it gets changed to the real Vercel address (or a custom domain). That's the only line to edit.
+2. **Better title and description:**
+   - Title: `Ayush Jha · AI/ML Engineer` (instead of `Ayush Jha · Portfolio`), so the role shows in Google results and browser tabs.
+   - Description (about 150 characters, AI-focused), for example: "Ayush Jha, Computer Engineering student at Pulchowk Campus building NLP and RAG systems. Open to AI/ML internships." It's stored in `src/data/site.ts` with the other site text, so it's easy to edit.
+3. **Share preview tags** in `BaseLayout.astro`:
+   - Open Graph tags (`og:title`, `og:description`, `og:image`, `og:url`, `og:type`, `og:site_name`). LinkedIn, WhatsApp, Slack and Facebook use these.
+   - Twitter/X card tags (`twitter:card = summary_large_image`).
+   - A canonical link (`<link rel="canonical">`), which tells Google the one true address of the page.
+   - `theme-color` (the warm off-white `#faf9f6`), which tints the browser bar on phones.
+4. **Share image (`public/og-image.png`, 1200×630):** a simple card in the site's style: warm off-white background, the soft amber glow and faint grid, the AJ monogram, "Ayush Jha" in Space Grotesk, "AI/ML Engineer" and a short line (NLP · RAG · Full-stack). It's made once from a small HTML page and screenshotted with the Chrome already on this Mac. It's a plain PNG in the repo, so nothing extra runs when the site builds.
+5. **Apple touch icon (`public/apple-touch-icon.png`, 180×180):** iPhones ignore SVG favicons when someone saves the site to their home screen, so this is the same AJ monogram as a PNG. Made the same way as the share image.
+6. **Sitemap:** add the official `@astrojs/sitemap` integration (**the one new package**). It writes `sitemap-index.xml` automatically on every build, so future blog posts (Stage 13) get added without any extra work. A hand-written sitemap would need updating by hand.
+7. **robots.txt:** a tiny `src/pages/robots.txt.ts` that allows all crawlers and points them to the sitemap. It builds the sitemap address from `site`, so the address isn't written twice.
+8. **Structured data (JSON-LD):** a small `Person` block (name, job title, GitHub and LinkedIn links, and the school as `affiliation`, not `alumniOf`, because I'm still studying there) in the page's `<head>`. It helps Google connect the site to my profiles. It's built from `src/data/site.ts`, so there's no new text to keep in sync.
+9. **Check it:** build, then check that `dist/` has `sitemap-index.xml`, `robots.txt` and the right tags in `index.html`. Run Lighthouse (SEO should stay at 100). Real link previews can only be tested once the site is online, so that check moves to Stage 12: LinkedIn Post Inspector and opengraph.xyz.
+10. Log the stage in LEARNING.md and save progress with git. **Stage 12 to-do:** change `site` in `astro.config.mjs` to the real address.

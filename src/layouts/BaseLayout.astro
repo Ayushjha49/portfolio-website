@@ -5,6 +5,7 @@ import "@fontsource-variable/inter";
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import { site, socials } from "../data/site";
 
 interface Props {
   title: string;
@@ -12,11 +13,26 @@ interface Props {
   noindex?: boolean;
 }
 
-const {
-  title,
-  description = "Portfolio of Ayush Jha, a developer building for the web.",
-  noindex = false,
-} = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
+
+// Full addresses (https://...), built from `site` in astro.config.mjs.
+// Link previews and search engines need these, not just "/".
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(site.ogImage, Astro.site).href;
+
+// Structured data: tells Google in a fixed format who this site is about.
+// "affiliation" (not "alumniOf"), because I'm still a student there.
+const personData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: new URL("/", Astro.site).href,
+  affiliation: { "@type": "CollegeOrUniversity", name: site.school },
+  sameAs: socials.filter((s) => s.href.startsWith("https://")).map((s) => s.href),
+};
+// "<" is escaped so the text can never close the <script> tag early
+const personJson = JSON.stringify(personData).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -27,7 +43,28 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={pageUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#faf9f6" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, Facebook use Open Graph; X uses twitter:) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <script type="application/ld+json" set:html={personJson} />
 
     <!-- Use a saved theme choice before the page paints, so it never flashes.
          Also mark that JavaScript is running, so scroll-reveal elements may start hidden. -->
