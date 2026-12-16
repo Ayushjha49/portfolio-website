@@ -4,6 +4,12 @@ export const site = {
   name: "Ayush Jha",
   email: "jhaayush2024@gmail.com",
   resumeUrl: "/resume.pdf", // the real file is added in Stage 7
+
+  // Hero section (top of the home page)
+  role: "AI/ML Engineer",
+  tagline:
+    "Computer Engineering student at Pulchowk Campus building NLP and RAG systems — and the web apps that put them in people's hands.",
+  status: "Open to AI/ML internships · Graduating 2027", // the small badge above the name
 };
 
 // Links in the navbar. The "/" in front makes them work from any page.

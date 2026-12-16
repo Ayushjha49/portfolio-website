@@ -1,9 +1,15 @@
 # Portfolio Website: Plan
 
 ## 1. About me & goals
-- **Who:** Student / job seeker (developer). I know some JavaScript.
-- **Audience:** Recruiters and hiring managers for internships and junior dev roles.
+- **Who:** Computer Engineering student (Pulchowk Campus, graduating 2027). I know some JavaScript.
+- **Focus:** AI/ML first (NLP, RAG, GenAI), with full-stack web development as a supporting strength.
+- **Audience:** Recruiters and hiring managers for AI/ML internships.
 - **Goal:** A modern, premium, polished portfolio that makes a strong first impression and is easy for me to update.
+
+**Notes for later stages:**
+- **Stage 5 (About + Skills):** list the AI/ML and LLM/RAG skills first. Add a small "Currently building" section.
+- **Stage 6 (Projects):** order them Nepal Law RAG and SentiView first, then KhelSlot, then CardioScan.
+- **Stage 7 (Resume):** the AI-focused resume is the default download.
 
 ## 2. Site sections
 1. **Hero:** name, role, short tagline, call-to-action buttons (e.g. "View projects", "Contact me").
@@ -69,7 +75,7 @@ Gather these in advance. Placeholders are used until the real content is ready.
 |---|------|---------|-----------|
 | ☐ | Accent color preference | Violet, electric blue, emerald or another (optional) | Stage 2 |
 | ☑ | Social links | GitHub, LinkedIn, plus any others (X, LeetCode, etc.) | Stage 3 (navbar/footer), reused in Stage 8 |
-| ☐ | Name, role & tagline | e.g. "Ayush Jha · Full-Stack Developer". Tagline: one short line on what you do or care about | Stage 4 |
+| ☑ | Name, role & tagline | e.g. "Ayush Jha · Full-Stack Developer". Tagline: one short line on what you do or care about | Stage 4 |
 | ☐ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
 | ☐ | Profile photo | Square, well-lit, at least 800×800px, JPG or PNG | Stage 5 |
 | ☐ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
@@ -114,3 +120,16 @@ _A short plan for each stage is added here before that stage is built._
 7. Add temporary placeholder sections (About, Projects, Experience, Contact) to the home page, so the links have somewhere to scroll to.
 8. Remove the preview page's own toolbar, because the real toggle replaces it.
 9. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 4: Hero
+**Goal:** the first screen visitors see: a status badge, my name, role, tagline and two call-to-action buttons.
+- **Content:** role "AI/ML Engineer"; tagline "Computer Engineering student at Pulchowk Campus building NLP and RAG systems — and the web apps that put them in people's hands."; badge "Open to AI/ML internships · Graduating 2027"; buttons "View projects" and "Contact me".
+1. Add `role`, `tagline` and `status` to `src/data/site.ts`, so all hero text is edited in one place.
+2. Create `src/components/Hero.astro`. It fills the screen below the navbar and is left-aligned (`max-w-5xl`) to line up with the other sections.
+   - A pill badge with a pulsing amber dot. The pulse stops for visitors who turn on reduced motion.
+   - A big, confident name heading, then the role in amber and the tagline in muted text.
+   - "View projects" (filled amber) → `#projects` and "Contact me" (outlined) → `#contact`, each with a small arrow that slides on hover. They stack full-width on phones.
+   - Small GitHub and LinkedIn icon links on the same row as the buttons (below them on phones). They're muted, turn amber on hover and have aria-labels. The icons move into a shared `SocialIcon.astro`, which the footer also uses.
+   - Uses only the existing tokens. No new JS.
+3. Swap the temporary hero block in `index.astro` for `<Hero />`, and keep the placeholder sections for Stages 5–8.
+4. Check the build, log the stage in LEARNING.md and save progress with git.
