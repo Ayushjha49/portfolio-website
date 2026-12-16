@@ -29,8 +29,10 @@ const {
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Use a saved theme choice before the page paints, so it never flashes -->
+    <!-- Use a saved theme choice before the page paints, so it never flashes.
+         Also mark that JavaScript is running, so scroll-reveal elements may start hidden. -->
     <script is:inline>
+      document.documentElement.classList.add("js");
       try {
         const savedTheme = localStorage.getItem("theme");
         if (savedTheme === "light" || savedTheme === "dark") {
@@ -52,5 +54,10 @@ const {
     <Navbar />
     <slot />
     <Footer />
+
+    <!-- Fades sections in as they scroll into view -->
+    <script>
+      import "../scripts/reveal.ts";
+    </script>
   </body>
 </html>

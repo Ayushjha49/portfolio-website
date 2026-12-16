@@ -54,6 +54,8 @@
   --card-glow:
     0 0 0 1px color-mix(in srgb, var(--accent-text) 30%, transparent),
     0 18px 50px -16px color-mix(in srgb, var(--accent) 55%, transparent);
+  /* soft amber shadow under filled buttons on hover */
+  --button-glow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 /* Make the tokens available as Tailwind classes:
@@ -96,7 +98,8 @@
   :focus-visible {
     outline: 2px solid var(--accent-text);
     outline-offset: 3px;
-    border-radius: 4px;
+    /* no border-radius here: the ring follows each element's own shape
+       (round buttons stay round when focused) */
   }
 
   ::selection {
@@ -113,20 +116,25 @@
 }
 
 /* ------------------------------------------------------------
-   Background depth: a soft accent glow near the top and a faint
-   grid that fades out. Both sit behind the page content.
+   Background depth: a soft accent glow and a faint grid that fades
+   out, at the top of the page only. They're attached to the page
+   (position: absolute), so they scroll away with the hero.
    Used by adding class="bg-depth" to <body> (see BaseLayout).
 ------------------------------------------------------------ */
 @layer components {
   .bg-depth {
+    position: relative; /* the layers below are placed inside the body */
     isolation: isolate; /* keeps the layers below behind the content */
   }
 
   .bg-depth::before,
   .bg-depth::after {
     content: "";
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100svh; /* one screen tall, at the very top of the page */
     z-index: -1;
     pointer-events: none;
   }
@@ -147,5 +155,45 @@
       color-mix(in srgb, var(--accent-text) var(--glow-strength), transparent),
       transparent 70%
     );
+  }
+}
+
+/* ------------------------------------------------------------
+   Motion. Everything here only runs for visitors who haven't
+   asked for reduced motion (prefers-reduced-motion: no-preference).
+   For everyone else the page simply shows as it is.
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: add class="reveal" to an element. It starts a little
+     lower and invisible, and src/scripts/reveal.ts adds "is-visible"
+     when it scrolls into view. Only hidden when JS runs (the "js" class
+     on <html>), so the page is never blank without JavaScript.
+     Stagger a row with style="--reveal-delay: 120ms". */
+  .js .reveal {
+    --ease-soft: cubic-bezier(0.22, 1, 0.36, 1); /* soft ease-out: quick start, long gentle stop */
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.7s var(--ease-soft),
+      transform 0.7s var(--ease-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hero on load: add class="hero-in" and a --hero-delay to fade up once */
+  .hero-in {
+    animation: hero-in 0.6s ease-out both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
   }
 }

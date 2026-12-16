@@ -113,8 +113,16 @@ import { site, navLinks } from "../data/site";
 
   menuButton.addEventListener("click", () => setMenuOpen(menu.hidden));
 
-  // Close it after a link is clicked, or when Escape is pressed
+  // Close it after a link is clicked, on a click outside, or when Escape is pressed
   menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+  // Close it on a tap or click anywhere outside the panel (the menu button has its own handler above)
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node;
+    if (!menu.hidden && !menu.contains(target) && !menuButton.contains(target)) {
+      setMenuOpen(false);
+    }
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !menu.hidden) {
       setMenuOpen(false);

@@ -12,8 +12,9 @@ import ProjectCard from "./ProjectCard.astro";
        There's no 2-column step, so no card is ever left alone on a row. -->
   <ul class="grid gap-6 lg:grid-cols-3">
     {
-      projects.map((project) => (
-        <li>
+      projects.map((project, index) => (
+        // Each card fades in a little after the one before it
+        <li class="reveal" style={`--reveal-delay: ${index * 120}ms`}>
           <ProjectCard project={project} />
         </li>
       ))
@@ -26,9 +27,10 @@ import ProjectCard from "./ProjectCard.astro";
         href={moreProjectsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-10 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent-text"
+        class="group mt-10 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent-text"
       >
-        More on GitHub →
+        More on GitHub
+        <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
       </a>
     )
   }

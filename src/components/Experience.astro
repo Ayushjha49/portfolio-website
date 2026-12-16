@@ -14,7 +14,7 @@ import SectionHeading from "./SectionHeading.astro";
   <ol class="ml-1.5 space-y-10 border-l border-border">
     {
       entries.map((entry) => (
-        <li class="relative pl-8">
+        <li class="reveal relative pl-8">
           <!-- The dot: pulled left by half its width so it sits centred on the line -->
           <span class="absolute top-2 -left-1.5 size-3 rounded-full border-2 border-bg bg-accent-text" aria-hidden="true" />
 
@@ -34,7 +34,7 @@ import SectionHeading from "./SectionHeading.astro";
 
   <!-- Resume card -->
   <div
-    class="mt-16 flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 shadow-(--card-shadow) sm:flex-row sm:items-center sm:justify-between sm:p-8"
+    class="reveal mt-16 flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 shadow-(--card-shadow) sm:flex-row sm:items-center sm:justify-between sm:p-8"
   >
     <div>
       <h3 class="text-xl font-semibold">Resume</h3>
@@ -46,7 +46,7 @@ import SectionHeading from "./SectionHeading.astro";
       <a
         href={site.resumeUrl}
         download="Ayush-Jha-Resume.pdf"
-        class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition-colors hover:bg-accent-hover"
+        class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover hover:shadow-(--button-glow) motion-safe:active:scale-[0.98]"
       >
         Download resume
         <svg class="size-4 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

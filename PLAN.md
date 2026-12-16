@@ -22,16 +22,17 @@
 ## 3. Design direction
 Modern and premium, in the spirit of Linear, Vercel or Apple product pages, not a generic template.
 - **Light theme by default** (warm off-white `#faf9f6`), with a light/dark toggle. A theme saved with the toggle takes priority.
-- One strong accent color, **amber**, used sparingly (buttons `#b45309`; links and tags `#b45309` in light mode, `#fbbf24` in dark mode). It's set only in `src/styles/global.css`, so it's easy to swap.
+- One strong accent color, **amber**, used sparingly: buttons `#b45309`; links, labels and focus rings `#b45309` in light mode and `#fbbf24` in dark mode. It's set only in `src/styles/global.css`, so it's easy to swap.
 - A distinctive heading font with big, confident hero headings, and a clean body font.
 - Lots of breathing room, consistent spacing and a clear visual hierarchy.
-- Subtle motion: fade/slide-in on scroll and hover effects on cards and buttons. Nothing flashy.
-- Project cards with screenshots, a hover lift and tech tags.
+- Subtle motion: sections fade and slide in on scroll, the hero eases in on load, and buttons and links have small hover effects. Nothing flashy, and all of it turns off for reduced motion.
+- Project cards: text first, with a 16:9 screenshot at the top once one is added, and neutral tech tags. They **don't lift**: hovering only changes the border slightly, because the card itself isn't a link.
+- Tags (skills and tech) are **neutral** (grey), not amber, so the amber stays special.
 - Small details: smooth scrolling, a sticky navbar with blur, clear focus states, a custom favicon (an "AJ" monogram on an amber square).
-- Background depth: a soft accent glow at the top and a faint grid that fades out.
-- Cards: a surface slightly lighter than the page with a subtle border. In light mode they get a soft shadow; in dark mode, a thin top highlight. On hover they lift and get an accent glow.
+- Background depth: a soft amber glow and a faint grid that fades out, **only at the top of the page**. They're attached to the page (not the screen), so they scroll away with the hero.
+- Cards: a surface slightly lighter than the page with a subtle border. In light mode they get a soft shadow; in dark mode, a thin top highlight. Cards don't lift or glow on hover.
 
-**Design decisions (Stage 2, final):** light by default, amber accent, amber AJ favicon, warm light theme, soft card shadows in light mode. Fonts: Space Grotesk (headings) and Inter (body).
+**Design decisions (final):** light by default, amber accent, amber AJ favicon, warm light theme, soft card shadows in light mode, neutral tags, no card lift, glow only at the top of the page. Fonts: Space Grotesk (headings) and Inter (body).
 - Fully responsive, so it looks great on phones.
 - Fast and accessible: good contrast, works with the keyboard.
 
@@ -73,14 +74,14 @@ Gather these in advance. Placeholders are used until the real content is ready.
 
 | ✔ | Item | Details | Needed by |
 |---|------|---------|-----------|
-| ☐ | Accent color preference | Violet, electric blue, emerald or another (optional) | Stage 2 |
+| ☑ | Accent color preference | Amber (chosen in Stage 2) | Stage 2 |
 | ☑ | Social links | GitHub, LinkedIn, plus any others (X, LeetCode, etc.) | Stage 3 (navbar/footer), reused in Stage 8 |
 | ☑ | Name, role & tagline | e.g. "Ayush Jha · Full-Stack Developer". Tagline: one short line on what you do or care about | Stage 4 |
 | ☑ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
 | ☐ | Profile photo | Square, well-lit, at least 800×800px, JPG or PNG | Stage 5 |
 | ☑ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
 | ☑ | Projects (3–6) | For each: title, 1–2 sentence description, tech used, GitHub link, live link (if any) | Stage 6 |
-| ☐ | Project screenshots | One per project, landscape (16:9 works well), at least 1280px wide | Stage 6 |
+| ☑ | Project screenshots | One per project, landscape (16:9 works well), at least 1280px wide | Stage 6 |
 | ☑ | Experience & education | Education done. Experience (internships etc.) added later | Stage 7 |
 | ☑ | Resume PDF | The AI-focused resume, saved as `public/resume.pdf` | Stage 7 |
 | ☑ | Contact email | Messages go to the email the Web3Forms key was created with | Stage 8 |
@@ -187,3 +188,26 @@ _A short plan for each stage is added here before that stage is built._
 4. A small plain-JS script sends the form with `fetch` and shows "Sending…", then a success or error message. Without JS, the form still posts straight to Web3Forms.
 5. Add `<Contact />` after `<Experience />` in `index.astro` and remove the last placeholder.
 6. Check the build, log the stage in LEARNING.md and save progress with git. **Stage 12 to-do:** add `PUBLIC_WEB3FORMS_KEY` in Vercel's Environment Variables.
+
+### Stage 9: Motion & polish
+**Goal:** small, calm motion that makes the page feel finished: sections fade in as you scroll, the hero eases in on load, and hover and focus states match everywhere. Nothing flashy, and all of it turns off for visitors who choose reduced motion.
+1. **Scroll reveal (CSS + a tiny script):**
+   - Add a `.reveal` class to `global.css`. Elements with it start lower (about 40px) and invisible, then fade and slide up into place when they get the `is-visible` class.
+   - Create `src/scripts/reveal.ts`, loaded once in `BaseLayout.astro`. It uses `IntersectionObserver` to add `is-visible` when an element scrolls into view. Each element animates only once.
+   - Elements are hidden only when JavaScript is running (the existing inline script in `<head>` adds a `js` class to `<html>`), so the page is never blank without JS.
+   - **Reduced motion:** `.reveal` elements show straight away, with no slide or fade.
+   - A `--reveal-delay` value lets cards in a row appear one after another (about 120ms apart). The fade and slide take about 700ms with a soft ease-out.
+2. **Where it's used:** each section heading, the About photo and bio, the skill cards (staggered), the project cards (staggered), the timeline and resume card, and the contact form and side links. The navbar and footer don't animate.
+3. **Hero on load:** the badge, name, role, tagline and buttons fade up one after another when the page first opens (CSS only, under 1 second in total). Reduced motion turns it off.
+4. **Hover polish (consistent, small):**
+   - Filled amber buttons: a soft amber shadow on hover and a slight press-in on click (`active:scale-[0.98]`).
+   - Project card links "GitHub →" / "Live site →": the arrow slides right on hover, like the hero buttons.
+   - Project cards stay as they are (no lift), because the card itself isn't a link (decided in Stage 6).
+5. **Phone menu:** also close it when the user taps or clicks anywhere outside the menu panel.
+6. **Background depth:** attach the amber glow and faint grid to the top of the page (not the screen), so they scroll away with the hero.
+7. **PLAN.md:** update section 3 to match the final design decisions, and tick "Accent color preference" and "Project screenshots" in the checklist.
+8. **Focus polish:**
+   - Fix: remove `border-radius: 4px` from the global `:focus-visible` rule. Right now it makes round buttons (theme toggle, social icons) turn square when they're focused. Without it, the ring follows each element's own shape.
+   - Check with `Tab` that every link, button and form field shows the amber ring in both themes.
+9. No new packages. One new token, `--button-glow` (the soft amber shadow under filled buttons), set in `global.css` next to the others.
+10. Check the build, log the stage in LEARNING.md and save progress with git.

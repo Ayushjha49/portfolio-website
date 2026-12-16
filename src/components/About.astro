@@ -29,7 +29,7 @@ if (about.photo) {
   <!-- Photo on the left, bio on the right (stacked on phones) -->
   <div class="grid gap-10 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-12">
     <div
-      class="aspect-square w-full max-w-60 overflow-hidden rounded-2xl border border-border bg-surface shadow-(--card-shadow)"
+      class="reveal aspect-square w-full max-w-60 overflow-hidden rounded-2xl border border-border bg-surface shadow-(--card-shadow)"
     >
       {
         photo ? (
@@ -42,7 +42,7 @@ if (about.photo) {
       }
     </div>
 
-    <div>
+    <div class="reveal" style="--reveal-delay: 120ms">
       <div class="max-w-[65ch] space-y-5 text-lg leading-relaxed text-muted">
         {about.bio.map((paragraph) => <p>{paragraph}</p>)}
       </div>
@@ -69,11 +69,14 @@ if (about.photo) {
 
   <!-- Skills: one card per group, with neutral tags (amber is kept for links, buttons and labels).
        No hover effect, because they aren't links. -->
-  <h3 class="mt-20 text-2xl font-semibold">Skills</h3>
+  <h3 class="reveal mt-20 text-2xl font-semibold">Skills</h3>
   <div class="mt-6 grid gap-4 sm:grid-cols-2">
     {
-      skillGroups.map((group) => (
-        <div class="rounded-2xl border border-border bg-surface p-6 shadow-(--card-shadow)">
+      skillGroups.map((group, index) => (
+        <div
+          class="reveal rounded-2xl border border-border bg-surface p-6 shadow-(--card-shadow)"
+          style={`--reveal-delay: ${(index % 2) * 120}ms`}
+        >
           <h4 class="font-display font-semibold">{group.title}</h4>
           <ul class="mt-4 flex flex-wrap gap-2">
             {group.skills.map((skill) => (

@@ -84,9 +84,10 @@ const links = [
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.title}: ${link.label} (opens in a new tab)`}
-              class="text-accent-text underline-offset-4 hover:underline"
+              class="group inline-flex items-center gap-1 text-accent-text"
             >
-              {link.label} →
+              <span class="underline-offset-4 group-hover:underline">{link.label}</span>
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </a>
           ))}
         </div>

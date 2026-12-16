@@ -28,7 +28,7 @@ const inputClass =
       data-error={messages.error}
       data-success={messages.success}
       data-email={site.email}
-      class="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 shadow-(--card-shadow) sm:p-8"
+      class="reveal flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 shadow-(--card-shadow) sm:p-8"
     >
       <!-- Hidden fields Web3Forms reads -->
       <input type="hidden" name="access_key" value={accessKey} />
@@ -56,7 +56,7 @@ const inputClass =
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button
           type="submit"
-          class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
+          class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover hover:shadow-(--button-glow) motion-safe:active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
         >
           <span data-label>Send message</span>
           <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -70,7 +70,7 @@ const inputClass =
     </form>
 
     <!-- Side info -->
-    <div class="flex flex-col gap-6">
+    <div class="reveal flex flex-col gap-6" style="--reveal-delay: 120ms">
       <p class="leading-relaxed text-muted">{intro}</p>
       <ul class="flex flex-col gap-3">
         {
