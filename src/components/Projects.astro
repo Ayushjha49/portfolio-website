@@ -1,0 +1,35 @@
+---
+// The Projects section. Edit the projects in src/data/projects.ts.
+import { projects, moreProjectsUrl } from "../data/projects";
+import SectionHeading from "./SectionHeading.astro";
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<section id="projects" class="mx-auto max-w-5xl px-6 py-24">
+  <SectionHeading eyebrow="Projects" title="Things I've built" />
+
+  <!-- One column below lg, then three in a row from lg up (1024px).
+       There's no 2-column step, so no card is ever left alone on a row. -->
+  <ul class="grid gap-6 lg:grid-cols-3">
+    {
+      projects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    moreProjectsUrl && (
+      <a
+        href={moreProjectsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-10 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent-text"
+      >
+        More on GitHub →
+      </a>
+    )
+  }
+</section>

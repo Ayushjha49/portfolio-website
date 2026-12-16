@@ -8,7 +8,7 @@
 
 **Notes for later stages:**
 - **Stage 5 (About + Skills):** list the AI/ML and LLM/RAG skills first. Add a small "Currently building" section.
-- **Stage 6 (Projects):** order them Nepal Law RAG and SentiView first, then KhelSlot, then CardioScan.
+- **Stage 6 (Projects):** three projects in this order: Nepal Law RAG, SentiView, KhelSlot.
 - **Stage 7 (Resume):** the AI-focused resume is the default download.
 
 ## 2. Site sections
@@ -79,7 +79,7 @@ Gather these in advance. Placeholders are used until the real content is ready.
 | ☑ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
 | ☐ | Profile photo | Square, well-lit, at least 800×800px, JPG or PNG | Stage 5 |
 | ☑ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
-| ☐ | Projects (3–6) | For each: title, 1–2 sentence description, tech used, GitHub link, live link (if any) | Stage 6 |
+| ☑ | Projects (3–6) | For each: title, 1–2 sentence description, tech used, GitHub link, live link (if any) | Stage 6 |
 | ☐ | Project screenshots | One per project, landscape (16:9 works well), at least 1280px wide | Stage 6 |
 | ☐ | Experience & education | For each: title/degree, organization, dates, 1–3 bullet points | Stage 7 |
 | ☐ | Resume PDF | An up-to-date PDF, e.g. `Ayush-Jha-Resume.pdf` | Stage 7 |
@@ -147,4 +147,17 @@ _A short plan for each stage is added here before that stage is built._
    - A "Skills" grid of 4 cards (2 columns from `sm`) with amber-tinted tags. There's no hover effect, because they aren't links.
    - Uses only the existing tokens. No new JS or packages.
 4. Add `<About />` after `<Hero />` in `index.astro` and remove the About placeholder.
+5. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 6: Projects
+**Goal:** the real Projects section: three equal project cards, edited in one data file, in the order Nepal Law RAG, SentiView, KhelSlot.
+- **Content:** my own text for each project (description, highlights, tech, GitHub link, live link). Status badges: Nepal Law RAG "In progress", SentiView "Transformer upgrade in progress". No screenshots yet.
+1. Create `src/data/projects.ts` with the three projects in display order. Each has a title, status (`""` hides the badge), description, highlights, tech, GitHub and live links (`""` hides a link), and an image file name.
+   - While `image` is `""`, the card is text-only (no placeholder tile). Once a screenshot is added to `src/assets/projects/` and named there, a 16:9 image appears at the top of that card, shown with Astro's `<Image>`. A comment in the file explains how.
+2. Create `src/components/ProjectCard.astro`: one card, given a project as a prop.
+   - The existing card styles (surface, border, soft shadow). Title, optional status pill (static amber dot), description, highlights as a short bullet list and neutral tech tags (same as the skill tags).
+   - "GitHub →" and "Live site →" links in amber that open in a new tab. Each shows only if its URL is set. The links are pinned to the bottom of the card, so they line up across the row.
+   - **The card itself isn't a link, so it doesn't lift or glow.** Hovering it only changes the border color slightly. Hover effects stay on the links. Nothing moves, so reduced motion needs no extra handling.
+3. Create `src/components/Projects.astro` (`id="projects"`, `max-w-5xl`): a section heading, then all three cards as equals, **3 in a row from `lg`** and one column below that (no 2-column step, so no card is left alone on a row). All cards in the row are the same height. A "More on GitHub →" link goes at the end.
+4. Add `<Projects />` after `<About />` in `index.astro` and remove the Projects placeholder.
 5. Check the build, log the stage in LEARNING.md and save progress with git.

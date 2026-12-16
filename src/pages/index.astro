@@ -2,12 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
 import { site } from "../data/site";
 
 // TEMPORARY placeholder sections so the navbar links have somewhere to go.
 // Each one is replaced by the real section in a later stage.
 const placeholders = [
-  { id: "projects", title: "Projects", stage: 6 },
   { id: "experience", title: "Experience", stage: 7 },
   { id: "contact", title: "Contact", stage: 8 },
 ];
@@ -17,6 +17,7 @@ const placeholders = [
   <main id="main">
     <Hero />
     <About />
+    <Projects />
 
     {
       placeholders.map((section) => (
