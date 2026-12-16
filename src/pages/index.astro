@@ -1,12 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
 
-const name = "Ayush Jha";
+// TEMPORARY placeholder sections so the navbar links have somewhere to go.
+// Each one is replaced by the real section in a later stage.
+const placeholders = [
+  { id: "about", title: "About", stage: 5 },
+  { id: "projects", title: "Projects", stage: 6 },
+  { id: "experience", title: "Experience", stage: 7 },
+  { id: "contact", title: "Contact", stage: 8 },
+];
 ---
 
-<BaseLayout title={`${name} · Portfolio`}>
-  <main class="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
-    <h1 class="text-5xl font-bold sm:text-7xl">{name}</h1>
-    <p class="text-lg text-muted">Portfolio coming soon.</p>
+<BaseLayout title={`${site.name} · Portfolio`}>
+  <main id="main">
+    <!-- Fills the screen below the 4rem-tall navbar -->
+    <section class="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center gap-4 px-6 text-center">
+      <h1 class="text-5xl font-bold sm:text-7xl">{site.name}</h1>
+      <p class="text-lg text-muted">Portfolio coming soon.</p>
+    </section>
+
+    {
+      placeholders.map((section) => (
+        <section id={section.id} class="mx-auto flex min-h-[70vh] max-w-5xl flex-col gap-4 px-6 py-24">
+          <h2 class="text-3xl font-semibold sm:text-4xl">{section.title}</h2>
+          <p class="text-muted">This section is built in Stage {section.stage}.</p>
+        </section>
+      ))
+    }
   </main>
 </BaseLayout>

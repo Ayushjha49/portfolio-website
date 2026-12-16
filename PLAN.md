@@ -68,7 +68,7 @@ Gather these in advance. Placeholders are used until the real content is ready.
 | ✔ | Item | Details | Needed by |
 |---|------|---------|-----------|
 | ☐ | Accent color preference | Violet, electric blue, emerald or another (optional) | Stage 2 |
-| ☐ | Social links | GitHub, LinkedIn, plus any others (X, LeetCode, etc.) | Stage 3 (navbar/footer), reused in Stage 8 |
+| ☑ | Social links | GitHub, LinkedIn, plus any others (X, LeetCode, etc.) | Stage 3 (navbar/footer), reused in Stage 8 |
 | ☐ | Name, role & tagline | e.g. "Ayush Jha · Full-Stack Developer". Tagline: one short line on what you do or care about | Stage 4 |
 | ☐ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
 | ☐ | Profile photo | Square, well-lit, at least 800×800px, JPG or PNG | Stage 5 |
@@ -102,3 +102,15 @@ _A short plan for each stage is added here before that stage is built._
 5. Make the home page use the layout.
 6. Build a temporary `/style-preview` page: theme switch, **accent switcher** (violet, electric blue, emerald, amber; only changes this page), color swatches, fonts, buttons, tags and a sample project card. It gets deleted in Stage 10.
 7. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 3: Navbar + footer
+**Goal:** a navbar and footer on every page, a light/dark toggle that remembers the choice, and smooth scrolling to each section.
+1. Create `src/data/site.ts` with the name, email, resume link, nav links and social links (GitHub, LinkedIn, Email).
+2. Create `src/components/ThemeToggle.astro`: a sun/moon button that switches the theme and saves it to `localStorage`.
+3. Create `src/components/Navbar.astro`: sticky, and fully transparent at the top of the page. After a little scrolling, a blurred background and a bottom border fade in. It has the "AJ" logo, the section links, the theme toggle and a small outlined **Resume** button (`/resume.pdf`, added in Stage 7), plus a menu button with a dropdown on phones.
+4. Create `src/components/Footer.astro`: copyright, social icon links and "Back to top".
+5. Add the navbar, the footer and a "Skip to content" link to `BaseLayout.astro`, so every page gets them.
+6. Add `scroll-padding-top` in `global.css`, so section headings aren't hidden under the navbar after a jump.
+7. Add temporary placeholder sections (About, Projects, Experience, Contact) to the home page, so the links have somewhere to scroll to.
+8. Remove the preview page's own toolbar, because the real toggle replaces it.
+9. Check the build, log the stage in LEARNING.md and save progress with git.

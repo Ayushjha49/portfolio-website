@@ -84,6 +84,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* stops the sticky navbar from covering headings after a jump */
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -16,27 +16,11 @@ const swatches = [
   { name: "accent-soft", className: "bg-accent-soft" },
 ];
 
-
 const tags = ["Astro", "TypeScript", "Tailwind CSS", "Node.js"];
 ---
 
 <BaseLayout title="Style preview" noindex>
-  <!-- Toolbar: theme switch (only affects this page) -->
-  <div class="sticky top-0 z-10 border-b border-border bg-bg/80 backdrop-blur">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-6 py-3">
-      <span class="mr-auto font-display font-semibold">Style preview</span>
-
-      <button
-        id="theme-btn"
-        type="button"
-        class="rounded-lg border border-border-strong px-3 py-1.5 text-sm transition-colors hover:bg-hover"
-      >
-        Switch theme
-      </button>
-    </div>
-  </div>
-
-  <main class="mx-auto max-w-5xl space-y-24 px-6 py-20">
+  <main id="main" class="mx-auto max-w-5xl space-y-24 px-6 py-20">
     <!-- Typography -->
     <section class="space-y-6">
       <p class="text-sm font-medium tracking-widest text-accent-text uppercase">Typography</p>
@@ -120,11 +104,3 @@ const tags = ["Astro", "TypeScript", "Tailwind CSS", "Node.js"];
   </main>
 </BaseLayout>
 
-<script>
-  const root = document.documentElement;
-
-  // Theme switch (not saved, so it only affects this visit)
-  document.getElementById("theme-btn")?.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  });
-</script>
