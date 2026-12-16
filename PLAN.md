@@ -83,8 +83,8 @@ Gather these in advance. Placeholders are used until the real content is ready.
 | ☐ | Project screenshots | One per project, landscape (16:9 works well), at least 1280px wide | Stage 6 |
 | ☑ | Experience & education | Education done. Experience (internships etc.) added later | Stage 7 |
 | ☑ | Resume PDF | The AI-focused resume, saved as `public/resume.pdf` | Stage 7 |
-| ☐ | Contact email | The address the form messages go to | Stage 8 |
-| ☐ | Web3Forms access key | Free; sign up at web3forms.com with your email (we'll do this together) | Stage 8 |
+| ☑ | Contact email | Messages go to the email the Web3Forms key was created with | Stage 8 |
+| ☑ | Web3Forms access key | Saved in `.env` as `PUBLIC_WEB3FORMS_KEY` (also add it in Vercel in Stage 12) | Stage 8 |
 | ☐ | Domain name (optional) | A custom domain, otherwise the free `*.vercel.app` address | Stage 12 |
 
 ## 7. Stage plans
@@ -174,3 +174,16 @@ _A short plan for each stage is added here before that stage is built._
    - Uses only the existing tokens. No new JS or packages.
 5. Add `<Experience />` after `<Projects />` in `index.astro` and remove the Experience placeholder.
 6. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 8: Contact
+**Goal:** the real Contact section: a working contact form (Web3Forms, no backend) plus my email and social links.
+- **Content:** eyebrow "Contact", title "Get in touch", a short intro line about internships and collaboration. The form sends messages to the email my Web3Forms key was created with.
+1. Put the Web3Forms access key in `.env` as `PUBLIC_WEB3FORMS_KEY` (`.env` is git-ignored). Commit a `.env.example` showing the name, and add `src/env.d.ts` so VS Code knows the variable.
+2. Create `src/data/contact.ts`: the section's id, label and title, the intro line, and the success and error messages. Email and social links are reused from `site.ts`.
+3. Create `src/components/Contact.astro` (`max-w-5xl`, uses `SectionHeading`):
+   - The form card on the left: Name, Email and Message fields with visible labels, a filled amber "Send message →" button and a status line that screen readers announce. Hidden fields: the access key, an email subject, and a "botcheck" spam trap.
+   - On the right: the intro line, my email and GitHub / LinkedIn links (`SocialIcon`). It stacks on phones.
+   - If the key is missing, submitting shows a clear error with my email as a fallback, and the build prints a warning.
+4. A small plain-JS script sends the form with `fetch` and shows "Sending…", then a success or error message. Without JS, the form still posts straight to Web3Forms.
+5. Add `<Contact />` after `<Experience />` in `index.astro` and remove the last placeholder.
+6. Check the build, log the stage in LEARNING.md and save progress with git. **Stage 12 to-do:** add `PUBLIC_WEB3FORMS_KEY` in Vercel's Environment Variables.

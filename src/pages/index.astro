@@ -4,13 +4,8 @@ import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
 import Experience from "../components/Experience.astro";
+import Contact from "../components/Contact.astro";
 import { site } from "../data/site";
-
-// TEMPORARY placeholder section so the navbar links have somewhere to go.
-// Each one is replaced by the real section in a later stage.
-const placeholders = [
-  { id: "contact", title: "Contact", stage: 8 },
-];
 ---
 
 <BaseLayout title={`${site.name} · Portfolio`}>
@@ -19,14 +14,6 @@ const placeholders = [
     <About />
     <Projects />
     <Experience />
-
-    {
-      placeholders.map((section) => (
-        <section id={section.id} class="mx-auto flex min-h-[70vh] max-w-5xl flex-col gap-4 px-6 py-24">
-          <h2 class="text-3xl font-semibold sm:text-4xl">{section.title}</h2>
-          <p class="text-muted">This section is built in Stage {section.stage}.</p>
-        </section>
-      ))
-    }
+    <Contact />
   </main>
 </BaseLayout>
