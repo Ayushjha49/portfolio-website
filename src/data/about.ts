@@ -15,7 +15,7 @@ export const about = {
 
   // Each string is one paragraph
   bio: [
-    "I'm a fourth-year Computer Engineering student at Pulchowk Campus (IOE), Kathmandu. I'm most interested in NLP and generative AI. Right now I'm building a retrieval-augmented QA system over Nepal's Labour Act and upgrading SentiView, my multilingual YouTube comment classifier, to a transformer model.",
+    "I'm a fourth-year Computer Engineering student at Pulchowk Campus (IOE), Kathmandu. I'm most interested in NLP and generative AI, especially systems that work with messy, real-world text, like code-mixed Nepali or dense legal documents.",
     "I also build full-stack web apps, so I can take a model from a notebook to something people can actually use. I'm looking for AI/ML internships where I can learn from people building real systems.",
   ],
 
