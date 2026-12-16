@@ -1,0 +1,81 @@
+# Portfolio Website: Plan
+
+## 1. About me & goals
+- **Who:** Student / job seeker (developer). I know some JavaScript.
+- **Audience:** Recruiters and hiring managers for internships and junior dev roles.
+- **Goal:** A modern, premium, polished portfolio that makes a strong first impression and is easy for me to update.
+
+## 2. Site sections
+1. **Hero:** name, role, short tagline, call-to-action buttons (e.g. "View projects", "Contact me").
+2. **About + Skills:** short bio, photo, skill list grouped by category.
+3. **Projects:** cards with a screenshot, description, tech tags, GitHub and live links.
+4. **Experience + Resume:** timeline of education/jobs, plus a downloadable resume PDF.
+5. **Contact:** a working contact form, plus email and social links.
+6. **Blog (optional, later):** not built now, but the site is structured so it's easy to add.
+
+## 3. Design direction
+Modern and premium, in the spirit of Linear, Vercel or Apple product pages, not a generic template.
+- Dark theme by default, with a light/dark toggle.
+- One strong accent color (starting with **violet**, easy to swap), used sparingly.
+- A distinctive heading font with big, confident hero headings, and a clean body font.
+- Lots of breathing room, consistent spacing and a clear visual hierarchy.
+- Subtle motion: fade/slide-in on scroll and hover effects on cards and buttons. Nothing flashy.
+- Project cards with screenshots, a hover lift and tech tags.
+- Small details: smooth scrolling, a sticky navbar with blur, clear focus states, a custom favicon.
+- Fully responsive, so it looks great on phones.
+- Fast and accessible: good contrast, works with the keyboard.
+
+## 4. Tech stack
+| Tool | Why |
+|------|-----|
+| **Astro** | Builds fast static sites that ship almost no JavaScript, and has built-in Markdown support for a future blog. |
+| **Tailwind CSS** | Utility classes keep spacing and colors consistent without writing lots of custom CSS. |
+| **CSS variables (design tokens)** | All theme colors live in one place, which makes dark/light switching simple. |
+| **Fontsource** (Space Grotesk + Inter) | Self-hosted fonts, so the site doesn't depend on Google Fonts and stays fast. |
+| **Plain JS + IntersectionObserver** | Scroll animations and the theme toggle without a heavy animation library. |
+| **Web3Forms** (or Formspree) | A working contact form without building a backend server. |
+| **Content in `src/data/*.ts`** | Projects, skills and experience are edited in one data file, not inside the HTML. |
+| **Git + GitHub** | Saves version history and backs up the code online. |
+| **Vercel** | Free hosting that redeploys the site on every push to GitHub. |
+
+## 5. Stages
+Each stage has one focused goal. A stage starts only when I say **"go stage N"**, after its short plan (section 7) is approved.
+
+| # | Stage | Goal |
+|---|-------|------|
+| 0 | Planning docs | Goals, stack, stages and content checklist (done) |
+| 1 | Project setup | Create the Astro project, start git, run the dev server |
+| 2 | Design foundations | Tailwind, fonts, color tokens (dark/light), base layout, favicon, plus a **temporary style preview page** (colors, fonts, buttons, sample card) that I approve before any real sections get built |
+| 3 | Navbar + footer | Sticky blurred navbar, footer, light/dark toggle, smooth scroll |
+| 4 | Hero | Name, role, tagline, CTA buttons, big headings |
+| 5 | About + Skills | Bio, photo, grouped skills (from a data file) |
+| 6 | Projects | Project data file and cards with screenshot, tags, links, hover lift |
+| 7 | Experience + Resume | Timeline and a resume PDF download |
+| 8 | Contact | Working contact form, email and social links |
+| 9 | Motion & polish | Scroll-reveal animations, hover and focus states |
+| 10 | Quality pass | Responsive check, accessibility, performance (Lighthouse) |
+| 11 | SEO & sharing | Page title/description, Open Graph image, sitemap |
+| 12 | Deploy | Push to GitHub, deploy on Vercel |
+| 13 | Blog *(optional)* | Markdown blog using Astro content collections |
+
+## 6. Content checklist
+Gather these in advance. Placeholders are used until the real content is ready.
+
+| ✔ | Item | Details | Needed by |
+|---|------|---------|-----------|
+| ☐ | Accent color preference | Violet, electric blue, emerald or another (optional) | Stage 2 |
+| ☐ | Social links | GitHub, LinkedIn, plus any others (X, LeetCode, etc.) | Stage 3 (navbar/footer), reused in Stage 8 |
+| ☐ | Name, role & tagline | e.g. "Ayush Jha · Full-Stack Developer". Tagline: one short line on what you do or care about | Stage 4 |
+| ☐ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
+| ☐ | Profile photo | Square, well-lit, at least 800×800px, JPG or PNG | Stage 5 |
+| ☐ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
+| ☐ | Projects (3–6) | For each: title, 1–2 sentence description, tech used, GitHub link, live link (if any) | Stage 6 |
+| ☐ | Project screenshots | One per project, landscape (16:9 works well), at least 1280px wide | Stage 6 |
+| ☐ | Experience & education | For each: title/degree, organization, dates, 1–3 bullet points | Stage 7 |
+| ☐ | Resume PDF | An up-to-date PDF, e.g. `Ayush-Jha-Resume.pdf` | Stage 7 |
+| ☐ | Contact email | The address the form messages go to | Stage 8 |
+| ☐ | Web3Forms access key | Free; sign up at web3forms.com with your email (we'll do this together) | Stage 8 |
+| ☐ | Domain name (optional) | A custom domain, otherwise the free `*.vercel.app` address | Stage 12 |
+
+## 7. Stage plans
+_A short plan for each stage is added here before that stage is built._
