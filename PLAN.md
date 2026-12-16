@@ -60,7 +60,7 @@ Each stage has one focused goal. A stage starts only when I say **"go stage N"**
 | 3 | Navbar + footer | Sticky blurred navbar, footer, light/dark toggle, smooth scroll |
 | 4 | Hero | Name, role, tagline, CTA buttons, big headings |
 | 5 | About + Skills | Bio, photo, grouped skills (from a data file) |
-| 6 | Projects | Project data file and cards with screenshot, tags, links, hover lift |
+| 6 | Projects | Project data file and cards with screenshot, tags and links (no hover lift) |
 | 7 | Education + Resume | Timeline (education now, experience later) and a resume PDF download |
 | 8 | Contact | Working contact form, email and social links |
 | 9 | Motion & polish | Scroll-reveal animations, hover and focus states |
@@ -103,7 +103,7 @@ _A short plan for each stage is added here before that stage is built._
 ### Stage 2: Design foundations
 **Goal:** the shared look of the site, plus a temporary preview page to approve before real sections are built.
 1. Add Tailwind CSS (`npx astro add tailwind`) and the fonts Space Grotesk (headings) and Inter (body text) from Fontsource.
-2. Put the theme colors in `src/styles/global.css` as CSS variables (design tokens): dark by default, plus light. The accent is violet and is set in one place.
+2. Put the theme colors in `src/styles/global.css` as CSS variables (design tokens): dark by default, plus light. The accent is violet and is set in one place. *(Note: after the preview, amber was chosen as the accent and light became the default theme, see section 3.)*
 3. Create `src/layouts/BaseLayout.astro`, the shared page wrapper (head tags, fonts, favicon, theme).
 4. Make a custom "AJ" favicon and remove the Astro one.
 5. Make the home page use the layout.
@@ -211,3 +211,18 @@ _A short plan for each stage is added here before that stage is built._
    - Check with `Tab` that every link, button and form field shows the amber ring in both themes.
 9. No new packages. One new token, `--button-glow` (the soft amber shadow under filled buttons), set in `global.css` next to the others.
 10. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 10: Quality pass
+**Goal:** check that the site works well on every screen size, for keyboard and screen-reader users, and loads fast, then fix what the checks find. No new features and no new design.
+1. **Clean up:** delete the temporary `src/pages/style-preview.astro` page (planned since Stage 2).
+2. **Lighthouse, before:** build the site, run `npm run preview` and run Lighthouse on the home page (mobile and desktop) with the Chrome already on this Mac (`npx lighthouse`, which isn't added to `package.json`). Note the four scores (Performance, Accessibility, Best Practices, SEO).
+3. **Responsive check:** take screenshots at 320, 375, 768, 1024 and 1440px wide in both themes. Look for sideways scrolling, squashed or overflowing text (e.g. the long email address in Contact on small phones) and tap targets that are too small. Fix what turns up with Tailwind classes only.
+4. **Accessibility:**
+   - Check the contrast of every text color in both themes (WCAG AA: 4.5:1 for normal text). The faint form placeholder text (`text-muted/60`) is the likely one to fail and gets darkened if it does.
+   - Links that open in a new tab (hero and footer icons, Contact links, Resume buttons) get a hidden "(opens in a new tab)" note for screen readers, like the project card links already have.
+   - Check the heading order (h1 → h2 → h3 → h4), the labels on every icon button and field, and a full `Tab` run through the page, including the phone menu.
+5. **Performance:**
+   - Project screenshots: let Astro make a few sizes (`widths` + `sizes`), so phones and the 3-column layout download smaller images than the full 1280px one.
+   - Fix anything else Lighthouse flags (e.g. preload the main font files if it reports render-blocking fonts). Nothing gets added that the scores don't call for.
+6. **Lighthouse, after:** run it again and aim for **95+ in every category** on mobile. Both sets of scores go in LEARNING.md. (SEO details such as the page description, Open Graph image and sitemap stay in Stage 11.)
+7. No new packages. Check the build, log the stage in LEARNING.md and save progress with git.

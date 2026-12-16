@@ -42,7 +42,17 @@ const links = [
   {
     image && (
       <div class="aspect-video border-b border-border">
-        <Image src={image} alt={project.imageAlt} width={1280} loading="lazy" class="size-full object-cover" />
+        {/* widths: Astro makes these sizes; sizes: how wide the card is on screen
+            (a third of the row from lg, otherwise the full width minus the page padding).
+            The browser then picks the smallest file that still looks sharp. */}
+        <Image
+          src={image}
+          alt={project.imageAlt}
+          widths={[400, 640, 960, 1280]}
+          sizes="(min-width: 1024px) 310px, calc(100vw - 3rem)"
+          loading="lazy"
+          class="size-full object-cover"
+        />
       </div>
     )
   }
@@ -77,14 +87,14 @@ const links = [
 
     {
       links.length > 0 && (
-        <div class="mt-auto flex gap-5 pt-6 text-sm font-medium">
+        <div class="mt-auto flex gap-5 pt-5 text-sm font-medium">
           {links.map((link) => (
             <a
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.title}: ${link.label} (opens in a new tab)`}
-              class="group inline-flex items-center gap-1 text-accent-text"
+              class="group inline-flex items-center gap-1 py-1 text-accent-text"
             >
               <span class="underline-offset-4 group-hover:underline">{link.label}</span>
               <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>

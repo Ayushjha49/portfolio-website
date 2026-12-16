@@ -13,7 +13,7 @@ if (!accessKey) {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-border-strong bg-bg px-4 py-2.5 text-text transition-colors placeholder:text-muted/60 focus:border-accent-text";
+  "w-full rounded-xl border border-border-strong bg-bg px-4 py-2.5 text-text transition-colors placeholder:text-muted focus:border-accent-text";
 ---
 
 <section id={section.id} class="mx-auto max-w-5xl px-6 py-24">
@@ -84,6 +84,7 @@ const inputClass =
               >
                 <SocialIcon name={social.icon} />
                 <span>{social.icon === "mail" ? site.email : social.label}</span>
+                {social.icon !== "mail" && <span class="sr-only"> (opens in a new tab)</span>}
               </a>
             </li>
           ))

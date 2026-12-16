@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={social.href}
-                aria-label={social.label}
+                aria-label={isMail ? social.label : `${social.label} (opens in a new tab)`}
                 target={isMail ? undefined : "_blank"}
                 rel={isMail ? undefined : "noopener noreferrer"}
                 class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-text"
@@ -31,6 +31,6 @@ const year = new Date().getFullYear();
       }
     </ul>
 
-    <a href="#top" class="rounded-lg text-sm font-medium text-muted transition-colors hover:text-text">Back to top ↑</a>
+    <a href="#top" class="rounded-lg py-1 text-sm font-medium text-muted transition-colors hover:text-text">Back to top ↑</a>
   </div>
 </footer>

@@ -27,10 +27,11 @@ import ProjectCard from "./ProjectCard.astro";
         href={moreProjectsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="group mt-10 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent-text"
+        class="group mt-9 inline-flex items-center gap-1.5 py-1 text-sm font-medium text-muted transition-colors hover:text-accent-text"
       >
         More on GitHub
         <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+        <span class="sr-only"> (opens in a new tab)</span>
       </a>
     )
   }
