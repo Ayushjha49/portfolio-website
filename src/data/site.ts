@@ -3,7 +3,7 @@
 export const site = {
   name: "Ayush Jha",
   email: "jhaayush2024@gmail.com",
-  resumeUrl: "/resume.pdf", // the real file is added in Stage 7
+  resumeUrl: "/resume.pdf", // the file lives at public/resume.pdf
 
   // Hero section (top of the home page)
   role: "AI/ML Engineer",
@@ -16,7 +16,7 @@ export const site = {
 export const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Education", href: "/#education" }, // rename to "Experience" (and "/#experience") once you add work entries
   { label: "Contact", href: "/#contact" },
 ];
 

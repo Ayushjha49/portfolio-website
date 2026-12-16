@@ -15,7 +15,7 @@
 1. **Hero:** name, role, short tagline, call-to-action buttons (e.g. "View projects", "Contact me").
 2. **About + Skills:** short bio, photo, skill list grouped by category.
 3. **Projects:** cards with a screenshot, description, tech tags, GitHub and live links.
-4. **Experience + Resume:** timeline of education/jobs, plus a downloadable resume PDF.
+4. **Education + Resume:** timeline of education (and jobs/internships later, when it's renamed back to "Experience"), plus a downloadable resume PDF.
 5. **Contact:** a working contact form, plus email and social links.
 6. **Blog (optional, later):** not built now, but the site is structured so it's easy to add.
 
@@ -60,7 +60,7 @@ Each stage has one focused goal. A stage starts only when I say **"go stage N"**
 | 4 | Hero | Name, role, tagline, CTA buttons, big headings |
 | 5 | About + Skills | Bio, photo, grouped skills (from a data file) |
 | 6 | Projects | Project data file and cards with screenshot, tags, links, hover lift |
-| 7 | Experience + Resume | Timeline and a resume PDF download |
+| 7 | Education + Resume | Timeline (education now, experience later) and a resume PDF download |
 | 8 | Contact | Working contact form, email and social links |
 | 9 | Motion & polish | Scroll-reveal animations, hover and focus states |
 | 10 | Quality pass | Responsive check, accessibility, performance (Lighthouse) |
@@ -81,8 +81,8 @@ Gather these in advance. Placeholders are used until the real content is ready.
 | ☑ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
 | ☑ | Projects (3–6) | For each: title, 1–2 sentence description, tech used, GitHub link, live link (if any) | Stage 6 |
 | ☐ | Project screenshots | One per project, landscape (16:9 works well), at least 1280px wide | Stage 6 |
-| ☐ | Experience & education | For each: title/degree, organization, dates, 1–3 bullet points | Stage 7 |
-| ☐ | Resume PDF | An up-to-date PDF, e.g. `Ayush-Jha-Resume.pdf` | Stage 7 |
+| ☑ | Experience & education | Education done. Experience (internships etc.) added later | Stage 7 |
+| ☑ | Resume PDF | The AI-focused resume, saved as `public/resume.pdf` | Stage 7 |
 | ☐ | Contact email | The address the form messages go to | Stage 8 |
 | ☐ | Web3Forms access key | Free; sign up at web3forms.com with your email (we'll do this together) | Stage 8 |
 | ☐ | Domain name (optional) | A custom domain, otherwise the free `*.vercel.app` address | Stage 12 |
@@ -161,3 +161,16 @@ _A short plan for each stage is added here before that stage is built._
 3. Create `src/components/Projects.astro` (`id="projects"`, `max-w-5xl`): a section heading, then all three cards as equals, **3 in a row from `lg`** and one column below that (no 2-column step, so no card is left alone on a row). All cards in the row are the same height. A "More on GitHub →" link goes at the end.
 4. Add `<Projects />` after `<About />` in `index.astro` and remove the Projects placeholder.
 5. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 7: Education + Resume
+**Goal:** an Education timeline and a resume download. I only have education for now, so the section is called "Education". It's built so internships can be added later and the section renamed back to "Experience" easily.
+- **Content:** B.E. in Computer Engineering · Institute of Engineering, Pulchowk Campus, Kathmandu · 2023 – 2027 (expected) · "Relevant coursework: Machine Learning, Data Structures & Algorithms, Database Systems, OOP". One resume: the AI-focused one.
+1. Rename `public/resume_AI.pdf` to `public/resume.pdf`, so the navbar's existing Resume button works.
+2. Create `src/data/experience.ts`: the section's id, label and title, the timeline entries (newest first) and a short line for the resume card. Comments explain how to add an internship and how to rename the section to "Experience".
+3. Change the navbar link to "Education" (`/#education`) in `src/data/site.ts`.
+4. Create `src/components/Experience.astro` (`max-w-5xl`, uses `SectionHeading`):
+   - A timeline: a thin vertical line with a still amber dot for each entry. Each entry shows the title, the organization, the dates (on the right from `sm`, below on phones) and bullet points.
+   - A resume card below it: a short line, a filled amber "Download resume" button (saves as `Ayush-Jha-Resume.pdf`) and a small "Open in new tab" link. They stack full-width on phones.
+   - Uses only the existing tokens. No new JS or packages.
+5. Add `<Experience />` after `<Projects />` in `index.astro` and remove the Experience placeholder.
+6. Check the build, log the stage in LEARNING.md and save progress with git.
