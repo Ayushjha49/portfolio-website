@@ -35,7 +35,7 @@ export const projects: Project[] = [
     tech: ["Python", "Gemini API", "Sentence-Transformers", "PyMuPDF"],
     github: "https://github.com/Ayushjha49/nepal-law-rag",
     live: "",
-    image: "",
+    image: "nepal-law-rag.png",
     imageAlt: "Nepal Law RAG answering a question with section citations",
   },
   {
