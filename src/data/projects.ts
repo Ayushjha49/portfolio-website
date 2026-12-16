@@ -50,7 +50,7 @@ export const projects: Project[] = [
     tech: ["Python", "TensorFlow/Keras", "scikit-learn", "FastAPI", "Next.js"],
     github: "https://github.com/Ayushjha49/youtube-comment-sentiment-analysis",
     live: "",
-    image: "",
+    image: "sentiview.jpg",
     imageAlt: "SentiView sentiment dashboard for a YouTube video's comments",
   },
   {
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     tech: ["React", "TypeScript", "Express", "PostgreSQL", "Socket.io"],
     github: "https://github.com/Ayushjha49/khelslot",
     live: "https://khelslot.vercel.app",
-    image: "",
+    image: "khelslot.jpg",
     imageAlt: "KhelSlot futsal booking page showing available time slots",
   },
 ];
