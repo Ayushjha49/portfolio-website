@@ -76,9 +76,9 @@ Gather these in advance. Placeholders are used until the real content is ready.
 | ☐ | Accent color preference | Violet, electric blue, emerald or another (optional) | Stage 2 |
 | ☑ | Social links | GitHub, LinkedIn, plus any others (X, LeetCode, etc.) | Stage 3 (navbar/footer), reused in Stage 8 |
 | ☑ | Name, role & tagline | e.g. "Ayush Jha · Full-Stack Developer". Tagline: one short line on what you do or care about | Stage 4 |
-| ☐ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
+| ☑ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
 | ☐ | Profile photo | Square, well-lit, at least 800×800px, JPG or PNG | Stage 5 |
-| ☐ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
+| ☑ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
 | ☐ | Projects (3–6) | For each: title, 1–2 sentence description, tech used, GitHub link, live link (if any) | Stage 6 |
 | ☐ | Project screenshots | One per project, landscape (16:9 works well), at least 1280px wide | Stage 6 |
 | ☐ | Experience & education | For each: title/degree, organization, dates, 1–3 bullet points | Stage 7 |
@@ -134,3 +134,17 @@ _A short plan for each stage is added here before that stage is built._
    - **Large screens only (`lg` and up):** a terminal-style chat card on the right with an example from Nepal Law RAG: a question, a short answer, an amber citation tag and a muted "Nepal Law RAG · in progress" footer (an optional result stat can be added later). It uses the existing card styles and a monospace font. The text lives in `src/data/ragDemo.ts` (placeholder until replaced with a real example).
 3. Swap the temporary hero block in `index.astro` for `<Hero />`, and keep the placeholder sections for Stages 5–8.
 4. Check the build, log the stage in LEARNING.md and save progress with git.
+
+### Stage 5: About + Skills
+**Goal:** the real About section: bio, photo, a "Currently building" card and skills grouped by category, all edited in one data file.
+- **Content:** my bio (2 paragraphs), 4 skill groups in this order: AI / ML, LLMs & RAG, Web & APIs, Data & Tools. "Currently building": Nepal Law RAG, SentiView v2, Learning (GenAI and AI agents). The photo is a placeholder for now.
+1. Create `src/data/about.ts` with the bio, photo file name, "Currently building" items and skill groups.
+   - The photo goes in `src/assets/` and is shown with Astro's `<Image>`, which resizes it and converts it to WebP when the site is built. While `photo` is `""`, an amber "AJ" tile shows instead. A comment in the file explains how to add the real photo (save it as `src/assets/profile.jpg`, then set `photo: "profile.jpg"`).
+2. Create `src/components/SectionHeading.astro`: a small amber label above a big heading, reused in Stages 6–8.
+3. Create `src/components/About.astro` (`id="about"`, `max-w-5xl` like the hero):
+   - Photo on the left and bio on the right on wider screens, stacked on phones.
+   - A "Currently building" card under the bio with a static amber dot (no pulse, so the hero badge stays the only animated element).
+   - A "Skills" grid of 4 cards (2 columns from `sm`) with amber-tinted tags. There's no hover effect, because they aren't links.
+   - Uses only the existing tokens. No new JS or packages.
+4. Add `<About />` after `<Hero />` in `index.astro` and remove the About placeholder.
+5. Check the build, log the stage in LEARNING.md and save progress with git.
