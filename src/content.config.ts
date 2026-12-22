@@ -38,6 +38,7 @@ const education = defineCollection({
     dates: z.string(), // e.g. "2023 – 2027 (expected)"
     points: z.array(z.string()).default([]),
     order: z.number(), // smaller numbers come first (newest first)
+    current: z.boolean().default(false), // true = still going on: its timeline dot pulses
   }),
 });
 
@@ -99,6 +100,7 @@ const settings = defineCollection({
         id: z.string(),
         eyebrow: z.string(),
         title: z.string(),
+        titleAccent: z.string().optional(), // a word in the title shown in amber
         resumeNote: z.string(),
       }),
       contact: z.object({

@@ -112,6 +112,7 @@ education:
   id: education
   eyebrow: Education
   title: Where I'm learning
+  titleAccent: learning # this word of the title is amber
   resumeNote: A one-page PDF focused on my AI/ML work.
 
 contact:

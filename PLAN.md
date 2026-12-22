@@ -394,6 +394,20 @@ _A short plan for each stage is added here before that stage is built._
 6. CSS in `global.css`, with movement only inside `prefers-reduced-motion: no-preference`.
 - No new packages. Check: build. 1440×900 pins and the last card fully reaches view. 1024×650 and 768 / 375 / 320 stack, with no sideways scroll. The keyboard path works. Card and inner links work. Reduced motion. Both themes. Mobile Lighthouse.
 
+#### 14g: Education + resume
+**Goal:** the same content in the new look. A big heading, the timeline as rounded tiles on a glowing line, and a resume card with a glowing border and the liquid buttons. Two columns on desktop, one on phones.
+1. **Heading:** eyebrow "Education" and a big `h2` "Where I'm **learning**". The amber word comes from a new optional `titleAccent` in `site.yaml`. The Projects heading style becomes a shared `.section-title` class.
+2. **Layout (`Experience.astro`):** two columns from 900px (timeline left, resume card right, sticky). One column below that (timeline first).
+3. **Timeline:** a vertical amber line fading out at the bottom. Each entry is a dot on the line plus a `.tile` with the dates (mono, amber), title, school and bullet points, fading in one after another.
+   - **Only ongoing entries ping:** a new optional `current` flag (default `false`) in the education schema. `current: true` gives the dot a pulsing ring; other entries get a still dot. Pulchowk is `current: true`.
+4. **Resume card:** a `.tile.tile-glow` with a `resume.pdf` label, "Resume", the note, and two liquid buttons:
+   - "Download resume ↓" (fill, magnetic, `download` as before)
+   - "Open in new tab ↗" (outline, with "(opens in a new tab)" for screen readers)
+   - Both are at least 44px tall.
+5. **Content/schema:** `titleAccent` (settings) and `current` (education). No other content changes; the resume is still `public/resume.pdf`.
+6. CSS in `global.css`. Movement only inside `prefers-reduced-motion: no-preference`.
+- No new packages. **Check:** build; two columns at 1440 / 1024 and one column at 768 / 375 / 320 with no sideways scroll; button heights; Projects heading unchanged; reduced motion; both themes; mobile Lighthouse.
+
 ### Stage 15: Admin panel (skipped for now)
 **Skipped for now — content is edited in `src/content/` files.** The idea below is kept in case it's picked up later.
 

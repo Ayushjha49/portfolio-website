@@ -676,7 +676,8 @@
     padding-block: 6rem;
   }
 
-  .projects-heading {
+  /* Big section heading, shared by Projects and Education */
+  .section-title {
     font-size: clamp(40px, 7vw, 88px);
     font-weight: 700;
     line-height: 1;
@@ -848,6 +849,82 @@
 }
 
 /* ------------------------------------------------------------
+   Education + resume (Stage 14g). One column on phones,
+   timeline + resume card side by side from 900px.
+------------------------------------------------------------ */
+@layer components {
+  .edu-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  @media (min-width: 900px) {
+    .edu-grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+
+    /* The card stays in view while a longer timeline scrolls past */
+    .edu-resume {
+      position: sticky;
+      top: 96px; /* below the floating navbar */
+    }
+  }
+
+  /* The vertical line: amber at the top, fading out at the bottom */
+  .edu-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-left: 32px;
+  }
+
+  .edu-timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(var(--accent-text), var(--accent-2) 40%, transparent);
+  }
+
+  .edu-entry {
+    position: relative;
+  }
+
+  /* The dot sits on the line, level with the dates */
+  .edu-dot {
+    position: absolute;
+    left: -32px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--accent-text);
+    box-shadow: 0 0 0 4px var(--bg); /* a gap between the dot and the line */
+  }
+
+  @media (min-width: 561px) {
+    .edu-dot {
+      top: 28px;
+    }
+  }
+
+  /* Liquid buttons in the resume card: at least 44px tall. They grow to fill
+     the row, so when they wrap onto two lines both are full width. */
+  .edu-resume .btn-liquid {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------
    Motion. Everything here only runs for visitors who haven't
    asked for reduced motion (prefers-reduced-motion: no-preference).
    For everyone else the page simply shows as it is.
@@ -937,6 +1014,24 @@
     from {
       opacity: 0;
       transform: translateY(110%) rotate(8deg);
+    }
+  }
+
+  /* Education: only an ongoing entry's dot sends out a ring */
+  .edu-dot.is-current {
+    animation: edu-ping 1.8s infinite;
+  }
+
+  @keyframes edu-ping {
+    from {
+      box-shadow:
+        0 0 0 4px var(--bg),
+        0 0 0 4px rgb(245 158 11 / 0.55);
+    }
+    to {
+      box-shadow:
+        0 0 0 4px var(--bg),
+        0 0 0 14px rgb(245 158 11 / 0);
     }
   }
 

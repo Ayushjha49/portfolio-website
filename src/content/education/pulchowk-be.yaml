@@ -6,3 +6,4 @@ dates: 2023 – 2027 (expected)
 points:
   - "Relevant coursework: Machine Learning, Data Structures & Algorithms, Database Systems, OOP"
 order: 1
+current: true # still studying here, so its dot pulses
