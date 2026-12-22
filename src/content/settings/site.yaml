@@ -65,13 +65,34 @@ marquee:
   top: [Python, TensorFlow, Keras, scikit-learn, NLP, BiLSTM + Attention, TF-IDF, Pandas, NumPy, Jupyter / Colab]
   bottom: [RAG, Gemini API, Sentence-Transformers, Embeddings, Semantic Search, RAG Evaluation, PyMuPDF, FastAPI]
 
-# The "My AI/ML toolkit, in orbit" tile in About (real skills only)
+# The "My AI/ML toolkit, in orbit" tile in About (real skills only).
+# The whole orbit turns as one piece, so pills never pass each other. The angles were
+# chosen so no two pills (or a pill and the AJ core) ever touch at any moment:
+#   wide   (tile 400px+): at least 20px of space between pills
+#   narrow (phones):      at least 6px, so it shows fewer pills
+# rings: ring sizes as % of the orbit box. angle: degrees, 0 = right, 90 = bottom, -90 = top.
+# Changing a skill's name changes its pill width, so re-check the spacing if you do.
 orbit:
-  inner: [Python, NLP, RAG]
-  middle: [TensorFlow, Keras, scikit-learn, FastAPI]
-  # Neighbours on a ring travel together, so put long names next to short ones
-  # (Sentence-Transformers sits between Pandas and PyMuPDF so they never overlap).
-  outer: [Sentence-Transformers, Pandas, Embeddings, Gemini API, PyMuPDF]
+  wide:
+    rings: [52, 84]
+    pills:
+      - { skill: NLP, ring: 1, angle: -90 }
+      - { skill: RAG, ring: 1, angle: 147 }
+      - { skill: Python, ring: 2, angle: -179 }
+      - { skill: TensorFlow, ring: 2, angle: 6 }
+      - { skill: Keras, ring: 2, angle: 51 }
+      - { skill: scikit-learn, ring: 2, angle: 98 }
+      - { skill: Embeddings, ring: 2, angle: -133 }
+      - { skill: Gemini API, ring: 2, angle: -46 }
+  narrow:
+    rings: [88.5, 69.5]
+    pills:
+      - { skill: NLP, ring: 1, angle: -84 }
+      - { skill: RAG, ring: 1, angle: -121 }
+      - { skill: Python, ring: 2, angle: -44 }
+      - { skill: TensorFlow, ring: 2, angle: 30 }
+      - { skill: Embeddings, ring: 2, angle: -171 }
+      - { skill: Gemini API, ring: 2, angle: 109 }
 
 # The self-typing code tile in About: a simplified sketch of how Nepal Law RAG works.
 # Keep every line to 30 characters or fewer, so it fits a 320px phone.

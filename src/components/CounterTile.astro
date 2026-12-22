@@ -11,7 +11,7 @@ const { counter, style } = Astro.props;
 const finalText = `${counter.value}${counter.suffix}`;
 ---
 
-<div class="tile reveal" style={style}>
+<div class="tile tile-centered reveal" style={style}>
   <p class="tile-label">{counter.label}</p>
   <p class="tile-number">
     <!-- Screen readers read this copy, never the moving digits -->

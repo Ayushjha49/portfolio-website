@@ -42,6 +42,18 @@ const education = defineCollection({
   }),
 });
 
+// One orbit layout: ring sizes (% of the orbit box) and where each skill sits
+const orbitLayout = z.object({
+  rings: z.array(z.number().min(0).max(100)).min(1),
+  pills: z.array(
+    z.object({
+      skill: z.string(),
+      ring: z.number().int().min(1), // 1 = the first size in "rings", 2 = the second, ...
+      angle: z.number(), // degrees: 0 = right, 90 = bottom, -90 = top
+    }),
+  ),
+});
+
 // Site-wide settings: a single file, src/content/settings/site.yaml
 const settings = defineCollection({
   loader: glob({ pattern: "site.yaml", base: "./src/content/settings" }),
@@ -71,11 +83,10 @@ const settings = defineCollection({
         top: z.array(z.string()).min(1),
         bottom: z.array(z.string()).min(1),
       }),
-      // The skills on the three rings of the "in orbit" tile (inner ring first)
+      // The "in orbit" tile: one layout for wide tiles, a smaller one for phones
       orbit: z.object({
-        inner: z.array(z.string()).min(1),
-        middle: z.array(z.string()).min(1),
-        outer: z.array(z.string()).min(1),
+        wide: orbitLayout,
+        narrow: orbitLayout,
       }),
       // The self-typing code tile in About
       code: z.object({

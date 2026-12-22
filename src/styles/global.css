@@ -496,6 +496,13 @@
     }
   }
 
+  /* Small tiles (clock, counters): content sits in the middle, top to bottom */
+  .tile-centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .tile-label {
     font-family: var(--font-mono);
     font-size: 13px;
@@ -592,6 +599,25 @@
     pointer-events: none;
   }
 
+  /* The toolkit tile measures its own width, to pick the wide or the narrow orbit */
+  .orbit-host {
+    container-type: inline-size;
+  }
+
+  .orbit.orbit-wide {
+    display: none;
+  }
+
+  @container (min-width: 400px) {
+    .orbit.orbit-wide {
+      display: grid;
+    }
+
+    .orbit.orbit-narrow {
+      display: none;
+    }
+  }
+
   /* Orbit: a square box; the rings and pills are placed in % of it, so it scales */
   .orbit {
     position: relative;
@@ -616,6 +642,12 @@
     font-size: 22px;
     font-weight: 700;
     color: #fff;
+  }
+
+  /* Holds the rings and pills; it turns as one piece (motion block below) */
+  .orbit-turn {
+    position: absolute;
+    inset: 0;
   }
 
   .orbit-ring {
@@ -678,7 +710,7 @@
 
   /* Big section heading, shared by Projects and Education */
   .section-title {
-    font-size: clamp(40px, 7vw, 88px);
+    font-size: clamp(36px, 5.5vw, 64px);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -933,13 +965,7 @@
 @layer components {
   .contact {
     border-top: 1px solid var(--border);
-    padding-block: 6rem;
-  }
-
-  @media (min-width: 900px) {
-    .contact {
-      padding-block: 8rem;
-    }
+    padding-block: 6rem; /* the same as the other sections */
   }
 
   .contact-grid {
@@ -951,20 +977,13 @@
   @media (min-width: 900px) {
     .contact-grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: center;
+      align-items: start; /* heading lines up with the top of the form, so the gap above matches other sections */
     }
   }
 
   /* An even bigger section title, for the last section */
   .section-title-xl {
-    font-size: clamp(48px, 9vw, 128px);
-  }
-
-  /* In two columns the title only has half the width, so it stays on one line */
-  @media (min-width: 900px) {
-    .section-title-xl {
-      font-size: min(7.6vw, 112px);
-    }
+    font-size: clamp(44px, 7vw, 84px);
   }
 
   /* Email chip and social pills: rounded, outlined, at least 44px tall */
@@ -1166,11 +1185,11 @@
     }
   }
 
-  /* About bento: the rings turn, and each pill turns back at the same speed,
-     so the words stay upright while they travel round */
-  .orbit-ring,
+  /* About bento: the whole orbit turns as one piece, and each pill turns back
+     at the same speed, so the words stay upright while they travel round */
+  .orbit-turn,
   .orbit-pill {
-    animation: orbit-spin var(--ring-spin, 30s) linear infinite;
+    animation: orbit-spin 40s linear infinite;
   }
 
   .orbit-pill {

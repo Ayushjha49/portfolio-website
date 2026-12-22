@@ -9,41 +9,23 @@ import Counter from "./CounterTile.astro";
 const site = await getSettings();
 const [firstCounter, ...otherCounters] = site.counters;
 
-// ── Orbit: each skill's spot on its ring, worked out here at build time ──
-// Ring sizes are a % of the orbit box, so the whole thing scales down on phones.
-// Pills on one ring travel together, so each gets room by its length: a long name
-// and its neighbours get a bigger slice of the circle, and they never touch while spinning.
-// The start angles (degrees) keep pills on different rings apart in the still,
-// reduced-motion version (checked at 320px and desktop sizes).
-const PILL_PADDING = 3; // the pill's padding and border, counted as extra letters
-function ringFractions(items: string[]) {
-  const lengths = items.map((item) => item.length + PILL_PADDING);
-  // The gap after each pill is half its length plus half the next one's
-  const gaps = lengths.map((length, i) => (length + lengths[(i + 1) % lengths.length]) / 2);
-  const total = gaps.reduce((sum, gap) => sum + gap, 0);
-  let travelled = 0;
-  return gaps.map((gap) => {
-    const fraction = travelled / total;
-    travelled += gap;
-    return fraction;
-  });
-}
-
-const rings = [
-  { items: site.orbit.inner, size: 44, seconds: 22, startAngle: -57 },
-  { items: site.orbit.middle, size: 68, seconds: 34, startAngle: -66 },
-  { items: site.orbit.outer, size: 92, seconds: 48, startAngle: 75 },
-].map((ring) => {
-  const fractions = ringFractions(ring.items);
-  return {
-    ...ring,
-    pills: ring.items.map((item, i) => {
-      const angle = ((ring.startAngle + fractions[i] * 360) * Math.PI) / 180;
-      // Spread around the circle: 50% is the center, ±50% is the ring's edge
-      return { item, left: 50 + 50 * Math.cos(angle), top: 50 + 50 * Math.sin(angle) };
-    }),
-  };
+// ── Orbit: where each skill sits, worked out here at build time ──
+// Two layouts from site.yaml: "wide" (8 pills) and "narrow" (6 pills, for phones).
+// Positions are % of the orbit box, so it scales with the tile. The whole orbit
+// turns as one piece (see .orbit-turn in global.css), so pills never pass each other.
+type OrbitLayout = typeof site.orbit.wide;
+const placeOrbit = (layout: OrbitLayout) => ({
+  rings: layout.rings,
+  pills: layout.pills.map((pill) => {
+    const radius = (layout.rings[pill.ring - 1] ?? layout.rings[0]) / 2; // ring size is a diameter
+    const angle = (pill.angle * Math.PI) / 180;
+    return { skill: pill.skill, left: 50 + radius * Math.cos(angle), top: 50 + radius * Math.sin(angle) };
+  }),
 });
+const orbits = [
+  { name: "wide", ...placeOrbit(site.orbit.wide) },
+  { name: "narrow", ...placeOrbit(site.orbit.narrow) },
+];
 
 // ── Code tile: split the code into colored pieces at build time ──
 // "k" = keyword (def, if, return), "f" = function name, "c" = comment
@@ -119,24 +101,28 @@ const delay = (index: number) => `--reveal-delay: ${(index % 4) * 80}ms`;
     </div>
 
     <!-- Toolkit in orbit (glowing border). The orbit is decoration; the list below it is the real content. -->
-    <div class="tile tile-glow bento-wide bento-tall reveal" style={delay(1)}>
+    <div class="tile tile-glow orbit-host bento-wide bento-tall reveal" style={delay(1)}>
       <h3 class="tile-title">My universe</h3>
       <p class="tile-note">My AI/ML toolkit, in orbit.</p>
 
-      <div class="orbit" aria-hidden="true">
-        <div class="orbit-core">AJ</div>
-        {
-          rings.map((ring) => (
-            <div class="orbit-ring" style={`--ring-size: ${ring.size}%; --ring-spin: ${ring.seconds}s`}>
-              {ring.pills.map((pill) => (
+      <!-- Two orbits; CSS shows the wide one in wide tiles and the narrow one on phones -->
+      {
+        orbits.map((orbit) => (
+          <div class={`orbit orbit-${orbit.name}`} aria-hidden="true">
+            <div class="orbit-core">AJ</div>
+            <div class="orbit-turn">
+              {orbit.rings.map((size) => (
+                <div class="orbit-ring" style={`--ring-size: ${size}%`} />
+              ))}
+              {orbit.pills.map((pill) => (
                 <span class="orbit-spot" style={`left: ${pill.left.toFixed(2)}%; top: ${pill.top.toFixed(2)}%`}>
-                  <span class="orbit-pill">{pill.item}</span>
+                  <span class="orbit-pill">{pill.skill}</span>
                 </span>
               ))}
             </div>
-          ))
-        }
-      </div>
+          </div>
+        ))
+      }
 
       <p class="tile-label mt-6">Full toolkit</p>
       <ul class="mt-2 space-y-2 text-sm leading-relaxed text-text min-[561px]:text-[15px]">
@@ -151,7 +137,7 @@ const delay = (index: number) => `--reveal-delay: ${(index % 4) * 80}ms`;
     </div>
 
     <!-- Live clock (filled in by about.ts) -->
-    <div class="tile reveal" style={delay(2)}>
+    <div class="tile tile-centered reveal" style={delay(2)}>
       <p class="tile-label">Kathmandu · now</p>
       <p class="tile-clock" data-clock>--:--<span class="text-accent-text">:--</span></p>
       <p class="tile-note">Nepal · UTC+5:45</p>
