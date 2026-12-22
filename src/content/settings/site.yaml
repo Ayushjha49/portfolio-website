@@ -23,7 +23,7 @@ bio:
 # Profile photo. Leave it out (or commented) to show the amber "AJ" tile.
 # To add it: save a square photo (at least 800×800px) as src/assets/profile.jpg,
 # then uncomment the line below. The path is relative to this file.
-# photo: ../../assets/profile.jpg
+photo: ../../assets/profile.jpg
 photoAlt: Portrait of Ayush Jha
 
 email: jhaayush2024@gmail.com
