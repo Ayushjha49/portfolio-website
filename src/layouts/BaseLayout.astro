@@ -93,9 +93,10 @@ const personJson = JSON.stringify(personData).replace(/</g, "\\u003c");
     <slot />
     <Footer />
 
-    <!-- Fades sections in as they scroll into view -->
+    <!-- Fades sections in as they scroll into view, and makes data-magnetic buttons follow the mouse -->
     <script>
       import "../scripts/reveal.ts";
+      import "../scripts/magnetic.ts";
     </script>
   </body>
 </html>

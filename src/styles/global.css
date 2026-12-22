@@ -241,11 +241,183 @@
 }
 
 /* ------------------------------------------------------------
+   Hero (Stage 14c). The movement itself is in the Motion section below.
+------------------------------------------------------------ */
+@layer components {
+  /* Status dot: green means "available" (the one fixed color, as in the design) */
+  .hero-status-dot {
+    background: #22c55e;
+  }
+
+  /* The name: each line clips its letters, so they seem to rise out of a slot */
+  .hero-name {
+    font-size: clamp(56px, 10vw, 132px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em; /* room for letters that dip below the line, like "y" */
+  }
+
+  .hero-letter {
+    display: inline-block;
+    transition: color 0.2s;
+  }
+
+  @media (hover: hover) {
+    .hero-letter:hover {
+      color: var(--accent-text);
+    }
+  }
+
+  /* "I build ___": 20px on the smallest phones, up to 34px */
+  .hero-build {
+    font-size: clamp(1.25rem, 3vw + 0.6rem, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* A one-line window. It's an inline-block, so it's as wide as its
+     widest phrase: the text around it never moves when phrases change. */
+  .hero-slot {
+    display: inline-block;
+    height: 1.2em;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--accent-text);
+  }
+
+  .hero-slot-list {
+    display: block;
+  }
+
+  .hero-slot-list > span {
+    height: 1.2em;
+  }
+
+  /* Liquid-fill button: a layer of --text color rises from the bottom on hover.
+     .btn-liquid-fill = amber, .btn-liquid-outline = outlined. */
+  .btn-liquid {
+    position: relative;
+    isolation: isolate; /* keeps the fill layer between the background and the label */
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 1rem 1.75rem;
+    font-weight: 600;
+  }
+
+  .btn-liquid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--text);
+    border-radius: 50% 50% 0 0; /* a rounded "wave" top that flattens as it fills */
+    transform: translateY(101%);
+  }
+
+  .btn-liquid-fill {
+    background: var(--accent-text);
+    color: var(--on);
+  }
+
+  .btn-liquid-outline {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+
+  /* Only on devices that can really hover (no "stuck" fill after a tap on phones) */
+  @media (hover: hover) {
+    .btn-liquid:hover::before {
+      transform: none;
+      border-radius: 0;
+    }
+
+    .btn-liquid:hover {
+      color: var(--bg);
+    }
+  }
+
+  .btn-liquid:focus-visible::before {
+    transform: none;
+    border-radius: 0;
+  }
+
+  .btn-liquid:focus-visible {
+    color: var(--bg);
+  }
+
+  /* The globe stays invisible until its first frame is drawn */
+  .hero-globe {
+    opacity: 0;
+  }
+
+  .hero-globe.is-ready {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------
    Motion. Everything here only runs for visitors who haven't
    asked for reduced motion (prefers-reduced-motion: no-preference).
    For everyone else the page simply shows as it is.
 ------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
+  /* Hero name: each letter rises and straightens, one after another */
+  .hero-letter {
+    animation: letter-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--letter-delay, 0ms);
+  }
+
+  @keyframes letter-up {
+    from {
+      opacity: 0;
+      transform: translateY(110%) rotate(8deg);
+    }
+  }
+
+  /* Status dot: a ring that grows and fades */
+  .hero-status-dot {
+    animation: status-ping 1.6s infinite;
+  }
+
+  @keyframes status-ping {
+    from {
+      box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6);
+    }
+    to {
+      box-shadow: 0 0 0 10px rgb(34 197 94 / 0);
+    }
+  }
+
+  /* "I build ___": the phrase list slides up (scripted in Hero.astro) */
+  .hero-slot-list {
+    transition: transform 0.7s cubic-bezier(0.7, 0, 0.3, 1);
+  }
+
+  /* Liquid fill and magnetic movement */
+  .btn-liquid {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.3s;
+  }
+
+  .btn-liquid::before {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.45s;
+  }
+
+  .hero-globe {
+    transition: opacity 1s ease-out;
+  }
+
   /* Navbar logo: one slow turn every 6 seconds */
   .nav-logo {
     animation: nav-spin 6s linear infinite;

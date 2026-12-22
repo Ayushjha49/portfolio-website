@@ -1,0 +1,12 @@
+---
+// The rotating dot globe on the right of the hero. Pure decoration, so it's
+// hidden from screen readers. The drawing code is in src/scripts/globe.ts.
+---
+
+<div class="mx-auto w-full max-w-[340px] sm:max-w-[460px] lg:max-w-[560px]">
+  <canvas data-globe class="hero-globe aspect-square w-full" aria-hidden="true"></canvas>
+</div>
+
+<script>
+  import "../scripts/globe.ts";
+</script>

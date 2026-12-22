@@ -314,6 +314,31 @@ _A short plan for each stage is added here before that stage is built._
 8. **CSS:** the spin, roll and circle-reveal styles go in `global.css` (`@layer components`, reduced-motion safe), using the tokens only (`--accent-text`, `--accent-2`, `--on`).
 - No new packages. Check: `npm run build`, then in the browser in both themes: hover the links, click the toggle in different places, Tab through the nav, the phone menu at 375px, and reduced motion in DevTools.
 
+#### 14c: Hero
+**Goal:** the reference's hero with real content: name letters rising in one by one, a rotating "I build ___" line, a status pill with a pinging dot, magnetic buttons with a liquid fill, and a rotating 3D dot globe with two orbit rings on the right. No drifting blob, no spinning circular badge.
+1. **Layout (`Hero.astro`, rewritten):**
+   - Two columns from `lg` (text `1.1fr`, globe `1fr`) in a 1200px container. Below that it's one column, with the globe under the text (at most about 340px on phones).
+   - Order: status pill → name → "I build ___" → tagline (kept for recruiters) → buttons + GitHub/LinkedIn icons.
+   - The visible "AI/ML Engineer" line goes (the role stays in the title, SEO and JSON-LD). The top glow and grid stay until 14j.
+2. **Status pill:** `site.status` with a green dot that pings. The ping stops for reduced motion.
+3. **Name:** split into lines and letters when the site builds, so this needs no JS. Each letter rises with a slight rotation out of a clipped line. Size `clamp(56px, 10vw, 132px)`, and a hovered letter turns amber. An `sr-only` span holds the full name and the letters are `aria-hidden`, so screen readers say "Ayush Jha".
+4. **"I build ___" slot:**
+   - The phrases come from `site.phrases`, and an `sr-only` sentence reads them all.
+   - A small script moves the list up one line every 2.5s and loops (a copy of the first phrase at the end, then a snap back). It pauses off-screen and when the tab is hidden.
+   - **No layout shift:** the slot is always as wide as the longest phrase, and the longest phrase fits on one line at 320px.
+   - Reduced motion or no JS: the first phrase only.
+5. **Buttons (`.btn-liquid` in `global.css`, reusable):** "See my work ↓" (amber, `--on` text) → `#projects`, and "Say hello" (outlined) → `#contact`.
+   - Liquid fill on hover: a `--text` layer rises and the label turns `--bg`.
+   - Magnetic pull via `src/scripts/magnetic.ts` (`data-magnetic`), only for a mouse or trackpad and without reduced motion.
+   - `data-cursor` words are added, ready for 14i.
+6. **Dot globe (`HeroGlobe.astro` + `src/scripts/globe.ts`):** about 900 points on a sphere (500 on touch screens), turning slowly, with the back points smaller and fainter. Two tilted orbit rings with 3 satellites each, and a gentle mouse tilt (fine pointers).
+   - Colors come from `--line` and redraw on theme change (`MutationObserver`).
+   - It starts after `load` when the browser is idle, pauses off-screen and when the tab is hidden, caps DPR at 2, runs at about 30fps on phones and fades in.
+   - Reduced motion: one still frame.
+7. **Fast entrance:** the whole hero (name, slot, tagline, buttons) is fully visible within about 1.2s, so LCP isn't hurt. The globe fades in on its own. All of it is off for reduced motion.
+8. **CSS in `global.css`,** with movement only inside `prefers-reduced-motion: no-preference`. Colors come from tokens, except the green status dot.
+- No new packages. Check: build; both themes at 320 / 375 / 768 / 1440px; the globe recolors on theme switch; reduced motion; screen reader names; the globe pauses when scrolled away; **mobile Lighthouse Performance score reported**.
+
 ### Stage 15: Admin panel (not started)
 **Goal:** a TinaCMS admin at `/admin` (Tina Cloud handles login; the site stays static) that edits the content collections from 14a: add/edit/delete projects with screenshot upload, edit bio/photo/contact/settings and education entries. Saving commits to GitHub, so Vercel redeploys.
 - Starts only after Stage 14 is merged into `main`.
