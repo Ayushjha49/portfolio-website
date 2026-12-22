@@ -1,0 +1,8 @@
+# One timeline entry. To add an internship, copy this file, change the text
+# and give it a smaller order number so it shows first.
+title: B.E. in Computer Engineering
+org: Institute of Engineering, Pulchowk Campus, Kathmandu
+dates: 2023 – 2027 (expected)
+points:
+  - "Relevant coursework: Machine Learning, Data Structures & Algorithms, Database Systems, OOP"
+order: 1

@@ -1,0 +1,99 @@
+// Content collections: the "shape" of every content file in src/content/.
+// When the site builds, each file is checked against its schema below,
+// so a missing field or a typo shows a clear error instead of a broken page.
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+// A link that can be left empty ("" hides it on the page)
+const optionalUrl = z.union([z.url(), z.literal("")]).default("");
+
+// One Markdown file per project: src/content/projects/<slug>.md
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  // image() checks the screenshot exists and lets Astro resize it
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      status: z.string().default(""), // small badge next to the title; "" hides it
+      description: z.string(),
+      highlights: z.array(z.string()).default([]),
+      tech: z.array(z.string()).default([]),
+      github: optionalUrl,
+      live: optionalUrl,
+      image: image().optional(), // path relative to the .md file; leave out for a text-only card
+      imageAlt: z.string().default(""),
+      order: z.number(), // smaller numbers come first
+      featured: z.boolean().default(true), // false hides the project
+    }),
+});
+
+// One YAML file per education entry: src/content/education/<slug>.yaml
+const education = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./src/content/education" }),
+  schema: z.object({
+    title: z.string(), // degree or job title
+    org: z.string(), // school or company
+    dates: z.string(), // e.g. "2023 – 2027 (expected)"
+    points: z.array(z.string()).default([]),
+    order: z.number(), // smaller numbers come first (newest first)
+  }),
+});
+
+// Site-wide settings: a single file, src/content/settings/site.yaml
+const settings = defineCollection({
+  loader: glob({ pattern: "site.yaml", base: "./src/content/settings" }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      role: z.string(),
+      status: z.string(), // the small badge in the hero
+      phrases: z.array(z.string()).min(1), // the rotating "I build ___" words
+      tagline: z.string(),
+      bio: z.array(z.string()), // one string per paragraph
+      photo: image().optional(), // leave out to show the "AJ" placeholder
+      photoAlt: z.string(),
+      email: z.email(),
+      resume: z.string(), // file in public/, e.g. /resume.pdf
+      socials: z.array(
+        z.object({
+          label: z.string(),
+          href: z.string(),
+          icon: z.enum(["github", "linkedin", "mail"]),
+        }),
+      ),
+      currentlyBuilding: z.array(z.object({ label: z.string(), text: z.string() })),
+      skillGroups: z.array(z.object({ title: z.string(), skills: z.array(z.string()) })),
+      counters: z.array(
+        z.object({
+          label: z.string(),
+          value: z.number(),
+          suffix: z.string().default(""),
+          note: z.string(), // where the number comes from
+        }),
+      ),
+      seo: z.object({
+        title: z.string(),
+        description: z.string(),
+        ogImage: z.string(),
+        school: z.string(),
+      }),
+      education: z.object({
+        id: z.string(),
+        eyebrow: z.string(),
+        title: z.string(),
+        resumeNote: z.string(),
+      }),
+      contact: z.object({
+        id: z.string(),
+        eyebrow: z.string(),
+        title: z.string(),
+        intro: z.string(),
+        emailSubject: z.string(),
+        success: z.string(),
+        error: z.string(),
+      }),
+    }),
+});
+
+export const collections = { projects, education, settings };

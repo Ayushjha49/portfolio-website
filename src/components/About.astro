@@ -1,26 +1,15 @@
 ---
 // The About section: photo, bio, "Currently building" card and skills.
-// Edit the text in src/data/about.ts.
+// Edit the text in src/content/settings/site.yaml.
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
-import { about, skillGroups } from "../data/about";
+import { getSettings } from "../lib/content";
 import SectionHeading from "./SectionHeading.astro";
 
-// Find every image in src/assets/. This way the build still works
-// while there's no photo yet (a normal import would fail if the file is missing).
-const images = import.meta.glob<{ default: ImageMetadata }>("../assets/*.{jpg,jpeg,png,webp}", {
-  eager: true,
-});
+const about = await getSettings();
+const skillGroups = about.skillGroups;
 
-// Pick the photo named in about.ts, or null to show the placeholder tile
-let photo: ImageMetadata | null = null;
-if (about.photo) {
-  const found = images[`../assets/${about.photo}`];
-  if (!found) {
-    throw new Error(`Photo "${about.photo}" not found. Put it in src/assets/ or set photo: "" in src/data/about.ts.`);
-  }
-  photo = found.default;
-}
+// The photo is checked by the content schema; undefined shows the placeholder tile
+const photo = about.photo;
 ---
 
 <section id="about" class="mx-auto max-w-5xl px-6 py-24">

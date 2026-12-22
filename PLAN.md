@@ -2,7 +2,7 @@
 
 ## 1. About me & goals
 - **Who:** Computer Engineering student (Pulchowk Campus, graduating 2027). I know some JavaScript.
-- **Focus:** AI/ML first (NLP, RAG, GenAI), with full-stack web development as a supporting strength.
+- **Focus:** AI/ML (NLP, RAG, GenAI). Projects can still mention the web tech they use.
 - **Audience:** Recruiters and hiring managers for AI/ML internships.
 - **Goal:** A modern, premium, polished portfolio that makes a strong first impression and is easy for me to update.
 
@@ -45,7 +45,7 @@ Modern and premium, in the spirit of Linear, Vercel or Apple product pages, not 
 | **Fontsource** (Space Grotesk + Inter) | Self-hosted fonts, so the site doesn't depend on Google Fonts and stays fast. |
 | **Plain JS + IntersectionObserver** | Scroll animations and the theme toggle without a heavy animation library. |
 | **Web3Forms** (or Formspree) | A working contact form without building a backend server. |
-| **Content in `src/data/*.ts`** | Projects, skills and experience are edited in one data file, not inside the HTML. |
+| **Astro content collections (`src/content/`)** | Projects, education and site settings are edited in content files (checked by zod schemas), not inside the HTML. *(Moved from `src/data/*.ts` in Stage 14a.)* |
 | **Git + GitHub** | Saves version history and backs up the code online. |
 | **Vercel** | Free hosting that redeploys the site on every push to GitHub. |
 
@@ -68,6 +68,8 @@ Each stage has one focused goal. A stage starts only when I say **"go stage N"**
 | 11 | SEO & sharing | Page title/description, Open Graph image, sitemap |
 | 12 | Deploy | Push to GitHub, deploy on Vercel |
 | 13 | Blog *(optional)* | Markdown blog using Astro content collections |
+| 14 | Motion redesign | Full redesign from `design/motion-concept.html`, built in sub-stages 14a–14j, each planned and approved separately |
+| 15 | Admin panel | TinaCMS at `/admin` to edit the content collections (after Stage 14 is merged) |
 
 ## 6. Content checklist
 Gather these in advance. Placeholders are used until the real content is ready.
@@ -76,7 +78,7 @@ Gather these in advance. Placeholders are used until the real content is ready.
 |---|------|---------|-----------|
 | ☑ | Accent color preference | Amber (chosen in Stage 2) | Stage 2 |
 | ☑ | Social links | GitHub, LinkedIn, plus any others (X, LeetCode, etc.) | Stage 3 (navbar/footer), reused in Stage 8 |
-| ☑ | Name, role & tagline | e.g. "Ayush Jha · Full-Stack Developer". Tagline: one short line on what you do or care about | Stage 4 |
+| ☑ | Name, role & tagline | e.g. "Ayush Jha · AI/ML Engineer". Tagline: one short line on what you do or care about | Stage 4 |
 | ☑ | Bio | 2–4 short sentences: who you are, what you're studying, what you're looking for | Stage 5 |
 | ☐ | Profile photo | Square, well-lit, at least 800×800px, JPG or PNG | Stage 5 |
 | ☑ | Skills | Grouped list, e.g. Languages / Frameworks / Tools | Stage 5 |
@@ -245,3 +247,73 @@ _A short plan for each stage is added here before that stage is built._
 8. **Structured data (JSON-LD):** a small `Person` block (name, job title, GitHub and LinkedIn links, and the school as `affiliation`, not `alumniOf`, because I'm still studying there) in the page's `<head>`. It helps Google connect the site to my profiles. It's built from `src/data/site.ts`, so there's no new text to keep in sync.
 9. **Check it:** build, then check that `dist/` has `sitemap-index.xml`, `robots.txt` and the right tags in `index.html`. Run Lighthouse (SEO should stay at 100). Real link previews can only be tested once the site is online, so that check moves to Stage 12: LinkedIn Post Inspector and opengraph.xyz.
 10. Log the stage in LEARNING.md and save progress with git. **Stage 12 to-do:** change `site` in `astro.config.mjs` to the real address.
+
+### Stage 14: Motion redesign
+**Goal:** a full redesign that matches the look, layout and motion of the reference `design/motion-concept.html`, rebuilt as proper Astro components with our Tailwind setup and design tokens. The reference is a static mock: the real site keeps all real content, SEO, accessibility and the working contact form. Positioning is **AI/ML only** (no "full-stack" wording anywhere; projects can still mention their web tech).
+
+**Rules for every sub-stage:**
+- Plan here first → wait for approval → build → `npm run build` → browser checks → log in LEARNING.md → git commands. The next sub-stage starts only when I say so.
+- **Reduced motion:** everything respects `prefers-reduced-motion` (still versions, final numbers, no movement).
+- **Phones get a lighter version:** no hover-only effects, no tilt or magnetic buttons, fewer canvas points.
+- **Canvases pause** when off-screen (`IntersectionObserver`) and when the tab is hidden, and start only after the page has loaded.
+- **No new packages** (the reference uses none). Asked first if one ever seems needed.
+- `design/` is never committed (it's in my private exclude list).
+
+| Sub-stage | What it adds |
+|-----------|--------------|
+| 14a | **Foundation + editable content:** dark by default, new tokens, content moved into Astro content collections, RAG demo card removed |
+| 14b | **Navbar + theme switch:** floating pill navbar, spinning AJ logo, rolling links, circle-reveal theme toggle (View Transitions API) |
+| 14c | **Hero:** letter-rise name, rotating "I build ___" slot, pinging status pill, magnetic liquid-fill buttons, canvas dot globe with orbit rings |
+| 14d | **Tech marquee:** two rows of the AI/ML stack scrolling in opposite directions, pause on hover |
+| 14e | **About bento grid:** photo + bio, skills in orbit, Kathmandu clock, real counters, self-typing code tile, Currently building, glowing borders |
+| 14f | **Projects:** pinned sideways-scrolling rail on desktop, vertical stack on phones, screenshot or gradient art, tilt, whole-card link, optional teaser card |
+| 14g | **Education + resume:** timeline and resume card restyled (same data, same download) |
+| 14h | **Contact:** two columns, copy-email chip, glowing form card, floating labels, paper-plane send (same Web3Forms logic) |
+| 14i | **Cursor bubble + footer:** amber word bubble on interactive elements (desktop only), restyled footer |
+| 14j | **Speed, responsiveness, accessibility pass:** performance, motion safety, touch, 320–1440px, contrast, Lighthouse 90+ before/after, section 3 and OG image updated |
+
+#### 14a: Foundation + editable content
+**Goal:** dark by default, new tokens ready, and all content moved out of `src/data/*.ts` into Astro content collections, so text is edited in content files, not components. Apart from dark-by-default, the removed RAG card and the reworded bio line, the page looks exactly as it does today.
+1. **Theme and tokens (`global.css`, `BaseLayout.astro`):**
+   - `<html data-theme="dark">` is the default and `theme-color` becomes `#09090b`. A saved choice still wins; the toggle still works.
+   - Dark tokens move to the reference values: `--bg #09090b`, `--surface #131316`, `--border #26262b` (almost the same as now).
+   - New tokens in both themes: `--on` (text on amber buttons: `#fff` light, `#111` dark), `--line` (RGB numbers for canvas colors: `180 83 9` light, `251 191 36` dark), `--accent-2` (second gradient color: `#f59e0b` light, `#f97316` dark). Tailwind names: `text-on`, `bg-accent-2`. Nothing uses them yet. Amber stays the accent.
+2. **Content collections (`src/content.config.ts`, new)** with zod schemas (`astro/zod`, glob loader, `image()` helper):
+   - **`projects`:** `src/content/projects/<slug>.md`, one per project: `title, status (default ""), description, highlights, tech, github, live, image (optional relative path), imageAlt, order, featured (default true)`. Sorted by `order`; only `featured` ones show. A wrong image path fails the build with a clear message. Adding/deleting a project = adding/deleting a file. (The `teaser` flag comes in 14f.)
+   - **`settings`:** one file, `src/content/settings/site.yaml`: name, role, status, rotating phrases, tagline, bio, photo, email, socials, resume, Currently building, skill groups, counters, SEO values and the section texts from `contact.ts` / `experience.ts`.
+   - **`education`:** `src/content/education/<slug>.yaml`, one per entry: `title, org, dates, points, order`.
+   - Navigation links stay in code (`Navbar.astro`), because they must match section ids in the components.
+3. **Helper `src/lib/content.ts` (new):** `getSettings()`, `getProjects()` (featured, sorted) and `getEducation()` (sorted).
+4. **Content (real only):**
+   - Projects, education, skills and Currently building copied as they are.
+   - Phrases: RAG systems, NLP models, LLM-powered apps, ML pipelines, model APIs.
+   - Counters: 287 automated tests ("KhelSlot, 95% coverage in CI"), 125k comments trained on ("SentiView"), 183 legal sections parsed ("Nepal Law RAG").
+   - Bio paragraph 2 reworded without "full-stack": "I also build the APIs and web apps around my models, so I can take one from a notebook to something people can actually use…"
+5. **Components read from the collections:** Hero, About, Projects, ProjectCard, Experience, Contact, Navbar, Footer, BaseLayout, index. Markup and look unchanged.
+6. **Remove:** `RagDemoCard.astro`, `src/data/ragDemo.ts` (hero becomes one column until 14c), then all of `src/data/`.
+7. **Check:** `npm run build` passes; the page matches today's (dark by default); toggle, screenshots, contact form and resume download work; `dist/` still has the sitemap, robots.txt, og and JSON-LD tags. Log in LEARNING.md and give the git commands.
+- No new packages (content collections and zod come with Astro).
+
+#### 14b: Navbar + theme switch
+**Goal:** the floating pill navbar from the reference and a theme switch that "paints" the new theme outwards in a circle from where you clicked. Nothing else on the page changes yet.
+1. **Floating pill (`Navbar.astro`, rewritten):**
+   - Fixed near the top (16px down) and centered. Rounded-full, with a thin border, a see-through surface background and a blur, so it floats over the page. It's always visible: the "fade in after scrolling" script goes away.
+   - Order: **AJ logo** → **section links** (About, Projects, Education, Contact) → **Resume** (a small outlined pill, opens in a new tab) → **theme button**.
+   - The hero no longer sits below a 4rem bar, so it changes to `min-h-svh` with enough top padding to clear the pill. `scroll-padding-top` stays at 5rem, so jumps still land below the pill.
+2. **AJ logo:** a round badge filled with a slowly spinning amber gradient (`conic-gradient` + an animated `@property --ang`, 6s per turn). It links to the top. The letters are hidden from screen readers, and the link is read as "Ayush Jha, back to top".
+3. **Rolling links:** on hover or focus, the label slides up and an amber copy of it rolls in from below (the reference's text-shadow trick, so screen readers still hear the word once). A soft amber tint shows behind the hovered link.
+4. **Theme switch (`ThemeToggle.astro`):** a round, bordered button that keeps the sun/moon icons.
+   - Clicking saves the choice as now, then switches with the **View Transitions API**: the browser takes a picture of the old page and reveals the new theme in a growing circle (`clip-path: circle(...)`, about 0.8s) centered on the click point. Pressed with the keyboard, the circle starts from the button's center.
+   - **Instant fallback** when the browser doesn't support View Transitions or the visitor prefers reduced motion.
+   - It also updates the `theme-color` meta tag (`#09090b` / `#faf9f6`), so the phone's browser bar follows the theme.
+5. **Phones (below `md`):** the pill shows the logo, the theme button and a menu button. The menu opens as a rounded card under the pill, with the section links and Resume. It keeps today's behavior: it closes on a link tap, a tap outside or Escape (and focus returns to the button), with `aria-expanded` and labels as now.
+6. **Kept:** the skip link (it lands on `#main`) and the amber focus rings on every link and button.
+7. **Reduced motion:** the logo doesn't spin, the links change color without rolling, and the theme switches instantly.
+8. **CSS:** the spin, roll and circle-reveal styles go in `global.css` (`@layer components`, reduced-motion safe), using the tokens only (`--accent-text`, `--accent-2`, `--on`).
+- No new packages. Check: `npm run build`, then in the browser in both themes: hover the links, click the toggle in different places, Tab through the nav, the phone menu at 375px, and reduced motion in DevTools.
+
+### Stage 15: Admin panel (not started)
+**Goal:** a TinaCMS admin at `/admin` (Tina Cloud handles login; the site stays static) that edits the content collections from 14a: add/edit/delete projects with screenshot upload, edit bio/photo/contact/settings and education entries. Saving commits to GitHub, so Vercel redeploys.
+- Starts only after Stage 14 is merged into `main`.
+- The packages it needs (`tinacms`, `@tinacms/cli`) must be explained and approved first.
+- The image paths from 14a (relative `src/assets/...` paths checked by `image()`) may need adjusting so Tina's media manager can write them. Checked when this stage is planned.

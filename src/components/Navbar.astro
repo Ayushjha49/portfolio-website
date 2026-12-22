@@ -1,7 +1,18 @@
 ---
 // The sticky top bar: logo, section links, theme toggle, resume button and a phone menu.
 import ThemeToggle from "./ThemeToggle.astro";
-import { site, navLinks } from "../data/site";
+import { getSettings } from "../lib/content";
+
+const site = await getSettings();
+
+// Section links. The "/" in front makes them work from any page.
+// Each "#..." must match a section id (Education's comes from site.yaml).
+const navLinks = [
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: site.education.eyebrow, href: `/#${site.education.id}` },
+  { label: site.contact.eyebrow, href: `/#${site.contact.id}` },
+];
 ---
 
 <!--
@@ -37,7 +48,7 @@ import { site, navLinks } from "../data/site";
 
     <!-- Resume button (desktop) -->
     <a
-      href={site.resumeUrl}
+      href={site.resume}
       target="_blank"
       rel="noopener noreferrer"
       class="ml-1 hidden rounded-lg border border-border-strong px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-hover md:inline-block"
@@ -81,7 +92,7 @@ import { site, navLinks } from "../data/site";
         }
       </ul>
       <a
-        href={site.resumeUrl}
+        href={site.resume}
         target="_blank"
         rel="noopener noreferrer"
         class="mt-2 block rounded-lg border border-border-strong px-4 py-3 text-center font-medium transition-colors hover:bg-hover"

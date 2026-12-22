@@ -1,8 +1,11 @@
 ---
-// The Projects section. Edit the projects in src/data/projects.ts.
-import { projects, moreProjectsUrl } from "../data/projects";
+// The Projects section. Each project is one file in src/content/projects/.
+import { getSettings, getProjects, githubUrl } from "../lib/content";
 import SectionHeading from "./SectionHeading.astro";
 import ProjectCard from "./ProjectCard.astro";
+
+const projects = await getProjects();
+const moreProjectsUrl = githubUrl((await getSettings()).socials);
 ---
 
 <section id="projects" class="mx-auto max-w-5xl px-6 py-24">
@@ -15,7 +18,7 @@ import ProjectCard from "./ProjectCard.astro";
       projects.map((project, index) => (
         // Each card fades in a little after the one before it
         <li class="reveal" style={`--reveal-delay: ${index * 120}ms`}>
-          <ProjectCard project={project} />
+          <ProjectCard project={project.data} />
         </li>
       ))
     }

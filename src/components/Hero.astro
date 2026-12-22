@@ -1,86 +1,78 @@
 ---
 // The hero: the first screen of the home page.
-// Edit the text in src/data/site.ts (name, role, tagline, status)
-// and the demo card in src/data/ragDemo.ts.
-import { site, socials } from "../data/site";
+// Edit the text in src/content/settings/site.yaml (name, role, tagline, status).
+import { getSettings } from "../lib/content";
 import SocialIcon from "./SocialIcon.astro";
-import RagDemoCard from "./RagDemoCard.astro";
+
+const site = await getSettings();
 
 // Only GitHub and LinkedIn here (email has its own place in Contact)
-const heroSocials = socials.filter((social) => social.icon !== "mail");
+const heroSocials = site.socials.filter((social) => social.icon !== "mail");
 ---
 
 <!-- Fills the screen below the 4rem-tall navbar -->
 <section id="hero" class="mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-center px-6 py-20">
-  <!-- Two columns on large screens: text on the left, demo card on the right -->
-  <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
-    <div>
-      <!-- Each part fades up on load, one after another (hero-in + --hero-delay, see global.css) -->
-      <!-- Status badge with a pulsing dot (the pulse turns off for reduced motion) -->
-      <p
-        class="hero-in inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-muted shadow-(--card-shadow)"
-      >
-        <span class="relative flex size-2">
-          <span class="absolute inline-flex size-full rounded-full bg-accent-text opacity-75 motion-safe:animate-ping"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-accent-text"></span>
-        </span>
-        {site.status}
-      </p>
+  <div>
+    <!-- Each part fades up on load, one after another (hero-in + --hero-delay, see global.css) -->
+    <!-- Status badge with a pulsing dot (the pulse turns off for reduced motion) -->
+    <p
+      class="hero-in inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-muted shadow-(--card-shadow)"
+    >
+      <span class="relative flex size-2">
+        <span class="absolute inline-flex size-full rounded-full bg-accent-text opacity-75 motion-safe:animate-ping"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-accent-text"></span>
+      </span>
+      {site.status}
+    </p>
 
-      <h1 class="hero-in mt-8 text-5xl leading-[1.05] font-bold sm:text-7xl xl:text-8xl" style="--hero-delay: 80ms">{site.name}</h1>
+    <h1 class="hero-in mt-8 text-5xl leading-[1.05] font-bold sm:text-7xl xl:text-8xl" style="--hero-delay: 80ms">{site.name}</h1>
 
-      <p class="hero-in mt-4 font-display text-2xl font-semibold tracking-tight text-accent-text sm:text-3xl" style="--hero-delay: 160ms">
-        {site.role}
-      </p>
+    <p class="hero-in mt-4 font-display text-2xl font-semibold tracking-tight text-accent-text sm:text-3xl" style="--hero-delay: 160ms">
+      {site.role}
+    </p>
 
-      <p class="hero-in mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl" style="--hero-delay: 240ms">{site.tagline}</p>
+    <p class="hero-in mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl" style="--hero-delay: 240ms">{site.tagline}</p>
 
-      <!-- Buttons + social icons: one row on wider screens, stacked on phones -->
-      <div class="hero-in mt-10 flex flex-col gap-6 sm:flex-row sm:items-center" style="--hero-delay: 320ms">
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <a
-            href="/#projects"
-            class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover hover:shadow-(--button-glow) motion-safe:active:scale-[0.98]"
-          >
-            View projects
-            <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
-          <a
-            href="/#contact"
-            class="group inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong px-6 py-3 font-medium transition-colors hover:bg-hover"
-          >
-            Contact me
-            <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
-        </div>
-
-        <ul class="flex items-center gap-1">
-          {
-            heroSocials.map((social) => (
-              <li>
-                <a
-                  href={social.href}
-                  aria-label={`${social.label} (opens in a new tab)`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-accent-text"
-                >
-                  <SocialIcon name={social.icon} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+    <!-- Buttons + social icons: one row on wider screens, stacked on phones -->
+    <div class="hero-in mt-10 flex flex-col gap-6 sm:flex-row sm:items-center" style="--hero-delay: 320ms">
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a
+          href="/#projects"
+          class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover hover:shadow-(--button-glow) motion-safe:active:scale-[0.98]"
+        >
+          View projects
+          <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a
+          href="/#contact"
+          class="group inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong px-6 py-3 font-medium transition-colors hover:bg-hover"
+        >
+          Contact me
+          <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
       </div>
-    </div>
 
-    <!-- Hidden below lg so phones and tablets stay clean -->
-    <div class="hero-in hidden lg:block" style="--hero-delay: 400ms">
-      <RagDemoCard />
+      <ul class="flex items-center gap-1">
+        {
+          heroSocials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                aria-label={`${social.label} (opens in a new tab)`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-accent-text"
+              >
+                <SocialIcon name={social.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>

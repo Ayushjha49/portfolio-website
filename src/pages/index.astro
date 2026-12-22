@@ -5,10 +5,12 @@ import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
 import Experience from "../components/Experience.astro";
 import Contact from "../components/Contact.astro";
-import { site } from "../data/site";
+import { getSettings } from "../lib/content";
+
+const site = await getSettings();
 ---
 
-<BaseLayout title={site.title}>
+<BaseLayout title={site.seo.title}>
   <main id="main">
     <Hero />
     <About />

@@ -5,7 +5,7 @@ import "@fontsource-variable/inter";
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import { site, socials } from "../data/site";
+import { getSettings } from "../lib/content";
 
 interface Props {
   title: string;
@@ -13,12 +13,13 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const site = await getSettings();
+const { title, description = site.seo.description, noindex = false } = Astro.props;
 
 // Full addresses (https://...), built from `site` in astro.config.mjs.
 // Link previews and search engines need these, not just "/".
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = new URL(site.ogImage, Astro.site).href;
+const imageUrl = new URL(site.seo.ogImage, Astro.site).href;
 
 // Structured data: tells Google in a fixed format who this site is about.
 // "affiliation" (not "alumniOf"), because I'm still a student there.
@@ -28,15 +29,15 @@ const personData = {
   name: site.name,
   jobTitle: site.role,
   url: new URL("/", Astro.site).href,
-  affiliation: { "@type": "CollegeOrUniversity", name: site.school },
-  sameAs: socials.filter((s) => s.href.startsWith("https://")).map((s) => s.href),
+  affiliation: { "@type": "CollegeOrUniversity", name: site.seo.school },
+  sameAs: site.socials.filter((s) => s.href.startsWith("https://")).map((s) => s.href),
 };
 // "<" is escaped so the text can never close the <script> tag early
 const personJson = JSON.stringify(personData).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,7 +48,7 @@ const personJson = JSON.stringify(personData).replace(/</g, "\\u003c");
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#09090b" />
 
     <!-- Link previews (LinkedIn, WhatsApp, Slack, Facebook use Open Graph; X uses twitter:) -->
     <meta property="og:type" content="website" />

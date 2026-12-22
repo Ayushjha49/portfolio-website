@@ -1,7 +1,9 @@
 ---
 // The footer: copyright, social links and a link back to the top.
-import { site, socials } from "../data/site";
+import { getSettings } from "../lib/content";
 import SocialIcon from "./SocialIcon.astro";
+
+const site = await getSettings();
 
 const year = new Date().getFullYear();
 ---
@@ -12,7 +14,7 @@ const year = new Date().getFullYear();
 
     <ul class="flex items-center gap-2">
       {
-        socials.map((social) => {
+        site.socials.map((social) => {
           const isMail = social.icon === "mail";
           return (
             <li>

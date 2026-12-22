@@ -1,0 +1,99 @@
+# Site-wide content: edit the text here, not in the components.
+# Every field is checked against the schema in src/content.config.ts when the site builds.
+
+name: Ayush Jha
+role: AI/ML Engineer
+status: Open to AI/ML internships · Graduating 2027 # the small badge above the name
+
+# The rotating "I build ___" words in the hero
+phrases:
+  - RAG systems
+  - NLP models
+  - LLM-powered apps
+  - ML pipelines
+  - model APIs
+
+tagline: Computer Engineering student at Pulchowk Campus building NLP and RAG systems — and the web apps that put them in people's hands.
+
+# One item per paragraph
+bio:
+  - I'm a fourth-year Computer Engineering student at Pulchowk Campus (IOE), Kathmandu. I'm most interested in NLP and generative AI, especially systems that work with messy, real-world text, like code-mixed Nepali or dense legal documents.
+  - I also build the APIs and web apps around my models, so I can take one from a notebook to something people can actually use. I'm looking for AI/ML internships where I can learn from people building real systems.
+
+# Profile photo. Leave it out (or commented) to show the amber "AJ" tile.
+# To add it: save a square photo (at least 800×800px) as src/assets/profile.jpg,
+# then uncomment the line below. The path is relative to this file.
+# photo: ../../assets/profile.jpg
+photoAlt: Portrait of Ayush Jha
+
+email: jhaayush2024@gmail.com
+resume: /resume.pdf # the file lives at public/resume.pdf
+
+# icon picks which icon to draw: github, linkedin or mail
+socials:
+  - label: GitHub
+    href: https://github.com/Ayushjha49
+    icon: github
+  - label: LinkedIn
+    href: https://www.linkedin.com/in/ayush-jha-269220208/
+    icon: linkedin
+  - label: Email
+    href: mailto:jhaayush2024@gmail.com
+    icon: mail
+
+currentlyBuilding:
+  - label: Nepal Law RAG
+    text: finishing retrieval and evaluation for a cited QA system over Nepal's Labour Act
+  - label: SentiView v2
+    text: moving from a BiLSTM to a transformer model
+  - label: Learning
+    text: GenAI and AI agents, planning my first agent project
+
+# Skill groups, shown in this order (AI/ML first)
+skillGroups:
+  - title: AI / ML
+    skills: [Python, TensorFlow, Keras, scikit-learn, NLP]
+  - title: LLMs & RAG
+    skills: [Gemini API, Sentence-Transformers, Embeddings & Semantic Search, RAG Evaluation]
+  - title: Web & APIs
+    skills: [FastAPI, React, TypeScript, Node.js, Express, Next.js]
+  - title: Data & Tools
+    skills: [PostgreSQL, MongoDB, Docker, Git, GitHub Actions, Jupyter / Colab]
+
+# Animated numbers (used from Stage 14e). Real numbers only.
+counters:
+  - label: automated tests
+    value: 287
+    note: KhelSlot, 95% coverage in CI
+  - label: comments trained on
+    value: 125
+    suffix: k
+    note: SentiView
+  - label: legal sections parsed
+    value: 183
+    note: Nepal Law RAG
+
+# Search results and link previews
+seo:
+  title: Ayush Jha · AI/ML Engineer # browser tab and Google result title
+  description: Ayush Jha, Computer Engineering student at Pulchowk Campus building NLP and RAG systems. Open to AI/ML internships. # about 150 characters
+  ogImage: /og-image.png # 1200×630, in public/
+  school: Institute of Engineering, Pulchowk Campus # used in the structured data for Google
+
+# Education section. When you add an internship, rename it to "Experience":
+# id: experience, eyebrow: Experience, title: Experience & education
+# (and change the navbar link in src/components/Navbar.astro to match)
+education:
+  id: education
+  eyebrow: Education
+  title: Where I'm learning
+  resumeNote: A one-page PDF focused on my AI/ML work.
+
+contact:
+  id: contact # must match the navbar link "#contact"
+  eyebrow: Contact
+  title: Get in touch
+  intro: Looking for an AI/ML intern, or have an idea to build together? Send me a message and I'll get back to you soon.
+  emailSubject: New message from your portfolio # subject of the email you receive
+  success: Thanks! Your message was sent. I'll reply soon.
+  error: Sorry, something went wrong. Please email me directly at # the email address is added after this

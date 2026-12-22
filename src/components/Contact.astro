@@ -1,10 +1,14 @@
 ---
 // The Contact section: a form on the left, email and social links on the right.
-// Edit the text in src/data/contact.ts. The access key comes from .env.
-import { section, intro, emailSubject, messages } from "../data/contact";
-import { site, socials } from "../data/site";
+// Edit the text in src/content/settings/site.yaml (contact:). The access key comes from .env.
+import { getSettings } from "../lib/content";
 import SectionHeading from "./SectionHeading.astro";
 import SocialIcon from "./SocialIcon.astro";
+
+const site = await getSettings();
+const section = site.contact;
+const { intro, emailSubject } = section;
+const messages = { success: section.success, error: section.error };
 
 // Read from .env when the site is built. PUBLIC_ means it's allowed in the page.
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
@@ -74,7 +78,7 @@ const inputClass =
       <p class="leading-relaxed text-muted">{intro}</p>
       <ul class="flex flex-col gap-3">
         {
-          socials.map((social) => (
+          site.socials.map((social) => (
             <li>
               <a
                 href={social.href}

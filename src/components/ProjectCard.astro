@@ -3,30 +3,16 @@
 // The card itself isn't a link, so it doesn't lift or glow: only the border
 // changes a little on hover. The GitHub / Live site links have their own hover.
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
-import type { Project } from "../data/projects";
+import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  project: Project;
+  project: CollectionEntry<"projects">["data"];
 }
 
 const { project } = Astro.props;
 
-// Find every screenshot in src/assets/projects/ (same approach as the About photo)
-const images = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/*.{jpg,jpeg,png,webp}", {
-  eager: true,
-});
-
-let image: ImageMetadata | null = null;
-if (project.image) {
-  const found = images[`../assets/projects/${project.image}`];
-  if (!found) {
-    throw new Error(
-      `Screenshot "${project.image}" for ${project.title} not found. Put it in src/assets/projects/ or set image: "" in src/data/projects.ts.`,
-    );
-  }
-  image = found.default;
-}
+// The screenshot was already found and checked by the content schema (image())
+const image = project.image;
 
 const links = [
   { label: "GitHub", href: project.github },

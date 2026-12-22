@@ -1,10 +1,15 @@
 ---
 // The Education section (renamed to "Experience" once work entries are added):
 // a timeline, then a card with the resume download.
-// Edit the content in src/data/experience.ts.
-import { section, entries, resumeNote } from "../data/experience";
-import { site } from "../data/site";
+// Edit the section text in src/content/settings/site.yaml (education:)
+// and the entries in src/content/education/ (one file each).
+import { getSettings, getEducation } from "../lib/content";
 import SectionHeading from "./SectionHeading.astro";
+
+const site = await getSettings();
+const section = site.education;
+const entries = (await getEducation()).map((entry) => entry.data);
+const resumeNote = section.resumeNote;
 ---
 
 <section id={section.id} class="mx-auto max-w-5xl px-6 py-24">
@@ -44,7 +49,7 @@ import SectionHeading from "./SectionHeading.astro";
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
       <!-- "download" tells the browser to save the file (with this name) instead of opening it -->
       <a
-        href={site.resumeUrl}
+        href={site.resume}
         download="Ayush-Jha-Resume.pdf"
         class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover hover:shadow-(--button-glow) motion-safe:active:scale-[0.98]"
       >
@@ -54,7 +59,7 @@ import SectionHeading from "./SectionHeading.astro";
         </svg>
       </a>
       <a
-        href={site.resumeUrl}
+        href={site.resume}
         target="_blank"
         rel="noopener noreferrer"
         class="py-1 text-center text-sm font-medium text-muted underline-offset-4 transition-colors hover:text-accent-text hover:underline"

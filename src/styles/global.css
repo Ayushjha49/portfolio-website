@@ -6,7 +6,7 @@
    in BOTH blocks below.
 ------------------------------------------------------------ */
 
-/* Light theme (warm off-white, the default) */
+/* Light theme (warm off-white, chosen with the toggle) */
 :root {
   --bg: #faf9f6;
   --surface: #fffdf9; /* cards: a touch lighter than the page */
@@ -23,14 +23,18 @@
   --accent-text: #b45309; /* links, tags, focus ring */
   --card-shadow: 0 1px 2px rgb(28 25 23 / 0.04), 0 6px 20px -6px rgb(28 25 23 / 0.1);
 
+  --accent-2: #f59e0b; /* second color for amber gradients */
+  --on: #fff; /* text on amber buttons */
+  --line: 180 83 9; /* accent as RGB numbers, for canvas drawings: rgb(var(--line) / 0.5) */
+
   color-scheme: light;
 }
 
-/* Dark theme (used when the visitor chooses it with the toggle) */
+/* Dark theme (the default) */
 [data-theme="dark"] {
-  --bg: #0a0a0b;
-  --surface: #151518;
-  --border: #2a2a2f;
+  --bg: #09090b;
+  --surface: #131316;
+  --border: #26262b;
   --border-strong: #3f3f46;
   --hover: rgb(255 255 255 / 0.06);
   --text: #ededef;
@@ -42,6 +46,10 @@
   --accent-hover: #92400e;
   --accent-text: #fbbf24;
   --card-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06); /* thin top highlight */
+
+  --accent-2: #f97316;
+  --on: #111;
+  --line: 251 191 36;
 
   color-scheme: dark;
 }
@@ -61,7 +69,8 @@
 /* Make the tokens available as Tailwind classes:
    bg-bg, bg-surface, text-text, text-muted, border-border,
    border-border-strong, hover:bg-hover,
-   bg-accent, hover:bg-accent-hover, text-accent-text, bg-accent-soft */
+   bg-accent, hover:bg-accent-hover, text-accent-text, bg-accent-soft,
+   bg-accent-2, text-on */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -74,6 +83,8 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-on: var(--on);
 
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
