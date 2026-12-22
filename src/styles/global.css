@@ -925,6 +925,150 @@
 }
 
 /* ------------------------------------------------------------
+   Contact (Stage 14h). One column on phones,
+   text + form card side by side from 900px.
+------------------------------------------------------------ */
+@layer components {
+  .contact {
+    border-top: 1px solid var(--border);
+    padding-block: 6rem;
+  }
+
+  @media (min-width: 900px) {
+    .contact {
+      padding-block: 8rem;
+    }
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+
+  /* An even bigger section title, for the last section */
+  .section-title-xl {
+    font-size: clamp(48px, 9vw, 128px);
+  }
+
+  /* In two columns the title only has half the width, so it stays on one line */
+  @media (min-width: 900px) {
+    .section-title-xl {
+      font-size: min(7.6vw, 112px);
+    }
+  }
+
+  /* Email chip and social pills: rounded, outlined, at least 44px tall */
+  .contact-chip,
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .contact-chip {
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .contact-pill {
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    .contact-chip:hover {
+      border-color: var(--accent-text);
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent-text);
+      color: var(--text);
+    }
+  }
+
+  /* The form card */
+  .contact-card {
+    border-radius: 28px;
+  }
+
+  @media (min-width: 561px) {
+    .contact-card {
+      padding: 30px;
+    }
+  }
+
+  /* Floating labels. The label sits inside the empty field. When the field is
+     focused or filled (placeholder no longer shown), it shrinks and moves up. */
+  .field {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .field-input {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-bottom: 1.5px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+    padding: 22px 0 10px;
+    font-size: 16px; /* 16px or more stops iPhones zooming in */
+    color: var(--text);
+    outline: none; /* the amber underline below shows focus instead */
+  }
+
+  .field-label {
+    position: absolute;
+    left: 0;
+    top: 22px;
+    color: var(--muted);
+    pointer-events: none; /* clicks go through to the field */
+    transform-origin: 0 0;
+  }
+
+  .field-input:focus + .field-label,
+  .field-input:not(:placeholder-shown) + .field-label {
+    transform: translateY(-20px) scale(0.78);
+    color: var(--accent-text);
+  }
+
+  /* Amber underline that grows from the left on focus */
+  .field::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent-text);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .field:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  .send-plane {
+    display: inline-block;
+  }
+}
+
+/* ------------------------------------------------------------
    Motion. Everything here only runs for visitors who haven't
    asked for reduced motion (prefers-reduced-motion: no-preference).
    For everyone else the page simply shows as it is.
@@ -1015,6 +1159,29 @@
       opacity: 0;
       transform: translateY(110%) rotate(8deg);
     }
+  }
+
+  /* Contact: floating labels and the focus underline glide */
+  .field-label {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.3s;
+  }
+
+  .field::after {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* The paper plane flies up and away while the message sends */
+  .send-plane {
+    transition:
+      transform 0.6s cubic-bezier(0.6, -0.3, 0.3, 1.3),
+      opacity 0.4s;
+  }
+
+  .is-sending .send-plane {
+    transform: translate(160px, -70px) rotate(-20deg);
+    opacity: 0;
   }
 
   /* Education: only an ongoing entry's dot sends out a ring */

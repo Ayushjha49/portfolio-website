@@ -408,6 +408,47 @@ _A short plan for each stage is added here before that stage is built._
 6. CSS in `global.css`. Movement only inside `prefers-reduced-motion: no-preference`.
 - No new packages. **Check:** build; two columns at 1440 / 1024 and one column at 768 / 375 / 320 with no sideways scroll; button heights; Projects heading unchanged; reduced motion; both themes; mobile Lighthouse.
 
+#### 14h: Contact
+**Goal:** the reference's contact section with the real form. Two columns: on the left a big "Let's **talk**.", the intro, a copy-email chip and the social links; on the right a glowing form card with floating labels and a paper-plane send button. **The sending logic stays exactly as it is:** `PUBLIC_WEB3FORMS_KEY` from `.env`, the honeypot, fetch with the no-JS fallback (plain form post), the success / error messages and the email fallback in the error.
+1. **Heading and text (`site.yaml` → `contact:`):**
+   - The title becomes "Let's talk." with a new optional `titleAccent: talk` (amber), the same as Education.
+   - Size: `.section-title` plus a bigger variant, `clamp(48px, 9vw, 128px)`, that must fit one line at 320px.
+   - The eyebrow stays "Contact". The intro text is unchanged.
+2. **Layout (`Contact.astro`, rewritten markup):**
+   - two columns from 900px (text left, form right), one column below that (text first)
+   - a thin top border on the section, as in the reference
+   - the content lines up with the 1200px container, like Projects and Education
+3. **Copy-email chip:** a mono pill button "✉ jhaayush2024@gmail.com" (from `site.email`).
+   - **Click:** copies the email, and a status line says "Email copied." for screen readers too.
+   - **If copying isn't possible:** the status line shows the email as a `mailto:` link instead.
+   - **Without JS:** the chip is a plain `mailto:` link, upgraded to a button by the script, so the email always works.
+   - `data-magnetic`, `data-cursor="Copy"`.
+4. **Social links:** "GitHub ↗" and "LinkedIn ↗" as outlined pills from `site.socials` (mail is left out, since the chip covers it). Each has "(opens in a new tab)" for screen readers and `data-cursor="Open"`. They are at least 44px tall.
+5. **Form card:** a `.tile`-style card (28px radius) with the turning glow border (`.tile-glow`).
+   - **Floating labels:** each field has a real `<label>` that sits inside the field, then shrinks and moves up (amber) when the field is focused or filled (`:placeholder-shown` trick). An amber underline grows from the left on focus.
+   - **Fields:** "Your name", "Email", "What's on your mind?". They keep `required`, `type="email"`, `autocomplete` and the 16px text (no zoom on iPhone).
+   - **The browser checks the fields** as now (no `novalidate`).
+   - **Hidden fields:** the Web3Forms hidden fields and the honeypot are untouched.
+6. **Send button:** the liquid-fill amber button "Send message ✈" (`btn-liquid`, `data-magnetic`, `data-cursor="Send"`).
+   - **While sending:** the ✈ flies up and away (a class added by the script); it comes back when the request finishes.
+   - **Reduced motion:** no flight. The label still changes to "Sending…" as now.
+   - The status line under the button (`role="status"`) is unchanged.
+   - **After a successful send:** the form is reset, so the floating labels go back to their resting place. **After an error:** everything the visitor typed stays in the fields.
+7. **Script:** stays in `Contact.astro`, with the same fetch / success / error code. It only adds the plane class and the copy-chip handler.
+8. **Content/schema:** `titleAccent` added (optional) to `contact`. `title: Let's talk.` and `titleAccent: talk` in `site.yaml`.
+9. **CSS in `global.css`:** a Contact block. Movement only inside `prefers-reduced-motion: no-preference`.
+- **Not touched:** `SectionHeading.astro` (About still uses it; whether About gets the big heading too is a 14j question).
+- No new packages.
+- **Check:**
+  - build
+  - two columns at 1440 / 1024, one column at 768 / 375 / 320, with no sideways scroll; the heading fits on one line at 320
+  - tap targets ≥ 44px
+  - labels float when the field is focused or filled
+  - browser validation blocks an empty send
+  - a real test send from the preview, done by me in the browser (I don't send test emails myself)
+  - the error path with no key, which shows the email link
+  - copy chip, reduced motion, both themes, keyboard order, mobile Lighthouse
+
 ### Stage 15: Admin panel (skipped for now)
 **Skipped for now — content is edited in `src/content/` files.** The idea below is kept in case it's picked up later.
 

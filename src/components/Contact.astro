@@ -1,29 +1,54 @@
 ---
-// The Contact section: a form on the left, email and social links on the right.
+// The Contact section: "Let's talk." with a copy-email chip and social links on the left,
+// the form in a glowing card on the right (one column on phones).
 // Edit the text in src/content/settings/site.yaml (contact:). The access key comes from .env.
-import { getSettings } from "../lib/content";
-import SectionHeading from "./SectionHeading.astro";
-import SocialIcon from "./SocialIcon.astro";
+import { getSettings, splitTitle } from "../lib/content";
 
 const site = await getSettings();
 const section = site.contact;
 const { intro, emailSubject } = section;
 const messages = { success: section.success, error: section.error };
+const titleParts = splitTitle(section.title, section.titleAccent); // "Let's " + "talk" (amber) + "."
+const links = site.socials.filter((social) => social.icon !== "mail"); // the chip covers email
 
 // Read from .env when the site is built. PUBLIC_ means it's allowed in the page.
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
 if (!accessKey) {
   console.warn("[contact] PUBLIC_WEB3FORMS_KEY is missing: the form can't send. See .env.example.");
 }
-
-const inputClass =
-  "w-full rounded-xl border border-border-strong bg-bg px-4 py-2.5 text-text transition-colors placeholder:text-muted focus:border-accent-text";
 ---
 
-<section id={section.id} class="mx-auto max-w-5xl px-6 py-24">
-  <SectionHeading eyebrow={section.eyebrow} title={section.title} />
+<section id={section.id} class="contact">
+  <div class="contact-grid mx-auto w-full max-w-[1200px] px-6">
+    <!-- Left: heading, intro, email chip and links -->
+    <div class="reveal">
+      <p class="text-sm font-medium tracking-widest text-accent-text uppercase">{section.eyebrow}</p>
+      <h2 class="section-title section-title-xl mt-3">
+        {titleParts.before}{titleParts.accent && <em class="text-accent-text not-italic">{titleParts.accent}</em>}{titleParts.after}
+      </h2>
+      <p class="mt-6 max-w-[42ch] text-lg leading-relaxed text-muted">{intro}</p>
 
-  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+      <!-- Without JavaScript this is a normal email link. The script turns it into a "copy" button. -->
+      <a href={`mailto:${site.email}`} class="contact-chip mt-8" data-copy-email={site.email} data-magnetic data-cursor="Copy">
+        <span aria-hidden="true">✉</span>
+        <span>{site.email}</span>
+      </a>
+      <p data-copy-status role="status" class="mt-3 min-h-[1.5em] text-sm text-muted"></p>
+
+      <ul class="mt-2 flex flex-wrap gap-2.5">
+        {
+          links.map((social) => (
+            <li>
+              <a href={social.href} target="_blank" rel="noopener noreferrer" class="contact-pill" data-cursor="Open">
+                {social.label} <span aria-hidden="true">↗</span>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
     <!-- The form. Without JavaScript it posts straight to Web3Forms. With JS, the script below sends it in the background. -->
     <form
       id="contact-form"
@@ -32,7 +57,8 @@ const inputClass =
       data-error={messages.error}
       data-success={messages.success}
       data-email={site.email}
-      class="reveal flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 shadow-(--card-shadow) sm:p-8"
+      class="contact-card tile tile-glow reveal"
+      style="--reveal-delay: 120ms"
     >
       <!-- Hidden fields Web3Forms reads -->
       <input type="hidden" name="access_key" value={accessKey} />
@@ -41,60 +67,28 @@ const inputClass =
       <!-- Spam trap: people never see or tick it, so a ticked box means a bot -->
       <input type="checkbox" name="botcheck" class="hidden" style="display: none" tabindex="-1" autocomplete="off" />
 
-      <div class="grid gap-5 sm:grid-cols-2">
-        <div class="flex flex-col gap-2">
-          <label for="contact-name" class="text-sm font-medium">Name</label>
-          <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Your name" class={inputClass} />
-        </div>
-        <div class="flex flex-col gap-2">
-          <label for="contact-email" class="text-sm font-medium">Email</label>
-          <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class={inputClass} />
-        </div>
+      <!-- Floating labels: placeholder=" " lets CSS tell when a field is empty (see .field in global.css) -->
+      <div class="field">
+        <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder=" " class="field-input" />
+        <label for="contact-name" class="field-label">Your name</label>
+      </div>
+      <div class="field">
+        <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder=" " class="field-input" />
+        <label for="contact-email" class="field-label">Email</label>
+      </div>
+      <div class="field">
+        <textarea id="contact-message" name="message" required rows="4" placeholder=" " class="field-input resize-y"></textarea>
+        <label for="contact-message" class="field-label">What's on your mind?</label>
       </div>
 
-      <div class="flex flex-col gap-2">
-        <label for="contact-message" class="text-sm font-medium">Message</label>
-        <textarea id="contact-message" name="message" required rows="5" placeholder="Hi Ayush, ..." class={`${inputClass} resize-y`}></textarea>
-      </div>
+      <button type="submit" class="btn-liquid btn-liquid-fill mt-2 gap-2.5 disabled:cursor-wait disabled:opacity-70" data-magnetic data-cursor="Send">
+        <span data-label>Send message</span>
+        <span class="send-plane" aria-hidden="true">✈</span>
+      </button>
 
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover hover:shadow-(--button-glow) motion-safe:active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
-        >
-          <span data-label>Send message</span>
-          <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </button>
-
-        <!-- Screen readers announce whatever text appears here -->
-        <p data-status role="status" aria-live="polite" class="text-sm text-muted"></p>
-      </div>
+      <!-- Screen readers announce whatever text appears here -->
+      <p data-status role="status" aria-live="polite" class="mt-4 min-h-[1.5em] text-sm text-muted"></p>
     </form>
-
-    <!-- Side info -->
-    <div class="reveal flex flex-col gap-6" style="--reveal-delay: 120ms">
-      <p class="leading-relaxed text-muted">{intro}</p>
-      <ul class="flex flex-col gap-3">
-        {
-          site.socials.map((social) => (
-            <li>
-              <a
-                href={social.href}
-                target={social.icon === "mail" ? undefined : "_blank"}
-                rel={social.icon === "mail" ? undefined : "noopener noreferrer"}
-                class="inline-flex items-center gap-3 text-muted transition-colors hover:text-accent-text"
-              >
-                <SocialIcon name={social.icon} />
-                <span>{social.icon === "mail" ? site.email : social.label}</span>
-                {social.icon !== "mail" && <span class="sr-only"> (opens in a new tab)</span>}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -107,9 +101,10 @@ const inputClass =
     const label = form.querySelector("[data-label]")!;
     const status = form.querySelector<HTMLElement>("[data-status]")!;
     const { error, success, email } = form.dataset;
+    const statusBase = "mt-4 min-h-[1.5em] text-sm"; // spacing kept when the color changes
 
     const showError = () => {
-      status.className = "text-sm text-accent-text";
+      status.className = `${statusBase} text-accent-text`;
       status.innerHTML = "";
       const link = Object.assign(document.createElement("a"), { href: `mailto:${email}`, textContent: email });
       link.className = "underline underline-offset-4";
@@ -127,6 +122,7 @@ const inputClass =
       }
 
       button.disabled = true;
+      button.classList.add("is-sending"); // the paper plane flies off (see global.css)
       label.textContent = "Sending…";
       status.textContent = "";
 
@@ -139,7 +135,7 @@ const inputClass =
         const result = await response.json();
 
         if (result.success) {
-          status.className = "text-sm text-text";
+          status.className = `${statusBase} text-text`;
           status.textContent = success ?? "";
           form.reset();
         } else {
@@ -149,7 +145,44 @@ const inputClass =
         showError(); // e.g. no internet connection
       } finally {
         button.disabled = false;
+        button.classList.remove("is-sending");
         label.textContent = "Send message";
+      }
+    });
+  }
+
+  // The email chip: copy the address instead of opening the mail app.
+  // If copying isn't allowed, show the address as a normal email link.
+  const chip = document.querySelector<HTMLAnchorElement>("[data-copy-email]");
+  const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
+
+  if (chip && copyStatus) {
+    const address = chip.dataset.copyEmail ?? "";
+    chip.setAttribute("role", "button"); // it now acts as a button
+    chip.setAttribute("aria-label", `Copy email address ${address}`);
+
+    const showLink = () => {
+      copyStatus.innerHTML = "";
+      const link = Object.assign(document.createElement("a"), { href: `mailto:${address}`, textContent: address });
+      link.className = "underline underline-offset-4";
+      copyStatus.append("Email me at ", link, ".");
+    };
+
+    chip.addEventListener("click", async (event) => {
+      event.preventDefault(); // don't open the mail app
+      try {
+        await navigator.clipboard.writeText(address);
+        copyStatus.textContent = "Email copied.";
+      } catch {
+        showLink(); // e.g. an older browser or a page that isn't https
+      }
+    });
+
+    // role="button" means Space should work too, like a real button
+    chip.addEventListener("keydown", (event) => {
+      if (event.key === " ") {
+        event.preventDefault();
+        chip.click();
       }
     });
   }

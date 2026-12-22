@@ -26,3 +26,11 @@ export async function getEducation() {
 export function githubUrl(socials: { icon: string; href: string }[]) {
   return socials.find((social) => social.icon === "github")?.href ?? "";
 }
+
+// Splits a title around its amber word, e.g. ("Let's talk.", "talk")
+// gives { before: "Let's ", accent: "talk", after: "." }
+export function splitTitle(title: string, accent = "") {
+  const at = accent ? title.indexOf(accent) : -1;
+  if (at === -1) return { before: title, accent: "", after: "" };
+  return { before: title.slice(0, at), accent, after: title.slice(at + accent.length) };
+}

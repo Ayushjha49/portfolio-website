@@ -3,19 +3,14 @@
 // a timeline of tiles, and a resume card beside it (below it on phones).
 // Edit the section text in src/content/settings/site.yaml (education:)
 // and the entries in src/content/education/ (one file each).
-import { getSettings, getEducation } from "../lib/content";
+import { getSettings, getEducation, splitTitle } from "../lib/content";
 
 const site = await getSettings();
 const section = site.education;
 const entries = (await getEducation()).map((entry) => entry.data);
 
-// Split the title around the amber word, e.g. "Where I'm " + "learning" + ""
-const accent = section.titleAccent ?? "";
-const at = accent ? section.title.indexOf(accent) : -1;
-const titleParts =
-  at === -1
-    ? { before: section.title, accent: "", after: "" }
-    : { before: section.title.slice(0, at), accent, after: section.title.slice(at + accent.length) };
+// "Where I'm " + "learning" (amber)
+const titleParts = splitTitle(section.title, section.titleAccent);
 
 // Entries fade in one after another
 const delay = (index: number) => `--reveal-delay: ${(index % 4) * 100}ms`;

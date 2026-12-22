@@ -118,7 +118,8 @@ education:
 contact:
   id: contact # must match the navbar link "#contact"
   eyebrow: Contact
-  title: Get in touch
+  title: Let's talk.
+  titleAccent: talk # this word of the title is amber
   intro: Looking for an AI/ML intern, or have an idea to build together? Send me a message and I'll get back to you soon.
   emailSubject: New message from your portfolio # subject of the email you receive
   success: Thanks! Your message was sent. I'll reply soon.

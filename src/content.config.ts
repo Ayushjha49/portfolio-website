@@ -107,6 +107,7 @@ const settings = defineCollection({
         id: z.string(),
         eyebrow: z.string(),
         title: z.string(),
+        titleAccent: z.string().optional(), // a word in the title shown in amber
         intro: z.string(),
         emailSubject: z.string(),
         success: z.string(),
