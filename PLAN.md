@@ -299,11 +299,13 @@ _A short plan for each stage is added here before that stage is built._
 1. **Floating pill (`Navbar.astro`, rewritten):**
    - Fixed near the top (16px down) and centered. Rounded-full, with a thin border, a see-through surface background and a blur, so it floats over the page. It's always visible: the "fade in after scrolling" script goes away.
    - Order: **AJ logo** → **section links** (About, Projects, Education, Contact) → **Resume** (a small outlined pill, opens in a new tab) → **theme button**.
-   - The hero no longer sits below a 4rem bar, so it changes to `min-h-svh` with enough top padding to clear the pill. `scroll-padding-top` stays at 5rem, so jumps still land below the pill.
+   - The hero no longer sits below a 4rem bar, so it gets `min-height: 100svh` (with `100vh` as a fallback for older browsers), so it doesn't jump on phones when the browser bar shows or hides, plus enough top padding to clear the pill. `scroll-padding-top` stays at 5rem, so jumps still land below the pill.
 2. **AJ logo:** a round badge filled with a slowly spinning amber gradient (`conic-gradient` + an animated `@property --ang`, 6s per turn). It links to the top. The letters are hidden from screen readers, and the link is read as "Ayush Jha, back to top".
 3. **Rolling links:** on hover or focus, the label slides up and an amber copy of it rolls in from below (the reference's text-shadow trick, so screen readers still hear the word once). A soft amber tint shows behind the hovered link.
 4. **Theme switch (`ThemeToggle.astro`):** a round, bordered button that keeps the sun/moon icons.
    - Clicking saves the choice as now, then switches with the **View Transitions API**: the browser takes a picture of the old page and reveals the new theme in a growing circle (`clip-path: circle(...)`, about 0.8s) centered on the click point. Pressed with the keyboard, the circle starts from the button's center.
+   - While the circle grows, a `theme-switching` class on `<html>` turns off all CSS color transitions, so nothing flickers inside the circle. It's removed when the transition finishes.
+   - The button's `aria-label` updates after every switch ("Switch to light theme" / "Switch to dark theme").
    - **Instant fallback** when the browser doesn't support View Transitions or the visitor prefers reduced motion.
    - It also updates the `theme-color` meta tag (`#09090b` / `#faf9f6`), so the phone's browser bar follows the theme.
 5. **Phones (below `md`):** the pill shows the logo, the theme button and a menu button. The menu opens as a rounded card under the pill, with the section links and Resume. It keeps today's behavior: it closes on a link tap, a tap outside or Escape (and focus returns to the button), with `aria-expanded` and labels as now.

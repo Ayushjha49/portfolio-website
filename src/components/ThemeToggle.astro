@@ -1,12 +1,14 @@
 ---
 // A sun/moon button that switches between light and dark and remembers the choice.
+// The new theme is revealed in a growing circle from the click point
+// (View Transitions API), or instantly when that isn't available.
 ---
 
 <button
   type="button"
   data-theme-toggle
-  aria-label="Switch theme"
-  class="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-text"
+  aria-label="Switch to light theme"
+  class="grid size-9 place-items-center rounded-full border border-border text-muted transition-colors hover:bg-hover hover:text-text"
 >
   <!-- Moon: shown in light mode (click to go dark) -->
   <svg class="size-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -21,27 +23,56 @@
 
 <script>
   const root = document.documentElement;
-  // There can be more than one toggle on the page (desktop and mobile)
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Describe what a click will do, for screen readers
-  function updateLabels() {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    buttons.forEach((button) => (button.ariaLabel = `Switch to ${next} theme`));
+  // Describe what a click will do (for screen readers),
+  // and tint the phone's browser bar to match the page
+  function updateUI() {
+    const isDark = root.dataset.theme === "dark";
+    buttons.forEach((button) => button.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`));
+    themeColor?.setAttribute("content", isDark ? "#09090b" : "#faf9f6");
+  }
+
+  function applyTheme(theme: string) {
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Storage blocked: the theme still switches, it just isn't saved
+    }
+    updateUI();
   }
 
   buttons.forEach((button) =>
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem("theme", next);
-      } catch {
-        // Storage blocked: the theme still switches, it just isn't saved
+
+      // No View Transitions support, or reduced motion: switch instantly
+      if (!document.startViewTransition || reduceMotion.matches) {
+        applyTheme(next);
+        return;
       }
-      updateLabels();
+
+      // Where the circle starts: the click point, or the button's center
+      // when it was "clicked" with the keyboard (then detail is 0)
+      let x = event.clientX;
+      let y = event.clientY;
+      if (event.detail === 0) {
+        const box = button.getBoundingClientRect();
+        x = box.left + box.width / 2;
+        y = box.top + box.height / 2;
+      }
+      root.style.setProperty("--reveal-x", `${x}px`);
+      root.style.setProperty("--reveal-y", `${y}px`);
+
+      // Turn off color transitions while the circle grows, so nothing flickers inside it
+      root.classList.add("theme-switching");
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.finished.finally(() => root.classList.remove("theme-switching"));
     }),
   );
 
-  updateLabels();
+  updateUI(); // a saved light theme needs the right label and bar color too
 </script>

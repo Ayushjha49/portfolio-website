@@ -10,8 +10,8 @@ const site = await getSettings();
 const heroSocials = site.socials.filter((social) => social.icon !== "mail");
 ---
 
-<!-- Fills the screen below the 4rem-tall navbar -->
-<section id="hero" class="mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-center px-6 py-20">
+<!-- Fills the screen; the top padding keeps it clear of the floating navbar -->
+<section id="hero" class="min-h-hero mx-auto flex max-w-5xl flex-col justify-center px-6 pt-28 pb-20">
   <div>
     <!-- Each part fades up on load, one after another (hero-in + --hero-delay, see global.css) -->
     <!-- Status badge with a pulsing dot (the pulse turns off for reduced motion) -->

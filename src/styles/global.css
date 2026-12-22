@@ -97,7 +97,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* stops the sticky navbar from covering headings after a jump */
+    scroll-padding-top: 5rem; /* stops the floating navbar from covering headings after a jump */
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -170,11 +170,103 @@
 }
 
 /* ------------------------------------------------------------
+   Navbar + theme switch (Stage 14b)
+------------------------------------------------------------ */
+
+/* Registering --nav-angle as an angle lets the browser animate it,
+   which is what makes the logo's gradient spin */
+@property --nav-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer components {
+  /* Full screen height. svh doesn't change when a phone's browser bar
+     shows or hides, so the hero doesn't jump. vh is the fallback for older browsers. */
+  .min-h-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* AJ logo: an amber gradient that turns around the circle */
+  .nav-logo {
+    background: conic-gradient(from var(--nav-angle), var(--accent-text), var(--accent-2), var(--accent-text));
+    color: #111; /* dark letters read on both amber shades */
+  }
+
+  /* Rolling link: the label sits in a one-line window. Its text-shadow is an
+     amber copy one line below, so moving the label up "rolls" the copy in.
+     Screen readers only see the word once (a shadow isn't text). */
+  .nav-roll-text {
+    display: inline-block;
+    height: 1.5em;
+    line-height: 1.5em;
+    overflow: hidden;
+  }
+
+  .nav-roll-text > span {
+    display: block;
+    text-shadow: 0 1.5em var(--accent-text);
+  }
+
+  /* While the theme circle grows, no color transitions anywhere (see ThemeToggle) */
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+}
+
+/* Theme circle reveal. The browser shows a picture of the old page
+   (::view-transition-old) under the new one (::view-transition-new),
+   and the new one is uncovered by a circle growing from --reveal-x / --reveal-y. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}
+
+/* ------------------------------------------------------------
    Motion. Everything here only runs for visitors who haven't
    asked for reduced motion (prefers-reduced-motion: no-preference).
    For everyone else the page simply shows as it is.
 ------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
+  /* Navbar logo: one slow turn every 6 seconds */
+  .nav-logo {
+    animation: nav-spin 6s linear infinite;
+  }
+
+  @keyframes nav-spin {
+    to {
+      --nav-angle: 360deg;
+    }
+  }
+
+  /* Navbar links: roll the amber copy in on hover or keyboard focus */
+  .nav-roll-text > span {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-roll:hover .nav-roll-text > span,
+  .nav-roll:focus-visible .nav-roll-text > span {
+    transform: translateY(-1.5em);
+  }
+
   /* Scroll reveal: add class="reveal" to an element. It starts a little
      lower and invisible, and src/scripts/reveal.ts adds "is-visible"
      when it scrolls into view. Only hidden when JS runs (the "js" class
