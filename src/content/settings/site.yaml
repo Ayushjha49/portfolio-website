@@ -124,3 +124,6 @@ contact:
   emailSubject: New message from your portfolio # subject of the email you receive
   success: Thanks! Your message was sent. I'll reply soon.
   error: Sorry, something went wrong. Please email me directly at # the email address is added after this
+
+footer:
+  note: Built with Astro & Tailwind · Kathmandu, Nepal

@@ -449,6 +449,33 @@ _A short plan for each stage is added here before that stage is built._
   - the error path with no key, which shows the email link
   - copy chip, reduced motion, both themes, keyboard order, mobile Lighthouse
 
+#### 14i: Cursor bubble + footer
+**Goal:** a small amber bubble with a word ("View", "Copy", …) that follows the mouse over elements with `data-cursor`, only on desktop with a mouse. Plus a footer that matches the redesign.
+1. **Cursor bubble (`src/scripts/cursor.ts`, loaded in `BaseLayout.astro`):**
+   - Only with a mouse/trackpad (`pointer: fine` + `hover: hover`) and no reduced motion. Otherwise nothing is created.
+   - One `aria-hidden` div (`pointer-events: none`, fixed, above the navbar). One listener on the page (event delegation) finds `data-cursor` elements. The bubble scales up to a 64px amber circle with the word, and back to 0 when you leave. It shows for the mouse only (`pointerType === "mouse"`).
+   - It trails the pointer (20% of the way each frame) and sits **below-right of the pointer**, so it never covers what you're clicking. The normal cursor stays.
+   - **Kept on screen:** near the right edge it flips to the left of the pointer, and near the bottom edge it flips above.
+   - The frame loop runs only while the bubble is moving or visible and stops when it settles. It moves with `transform` only. It hides when the mouse leaves the window or the tab is hidden.
+2. **More words:**
+   - "More on GitHub" → "Open"
+   - footer socials → "Open" (email → "Write")
+   - "Back to top" → "Top"
+   - Navbar links: none.
+3. **Footer (`Footer.astro`):**
+   - **Container:** 1200px, with a top border.
+   - **Left:** "© year Ayush Jha" and a mono note from `site.yaml` (`footer.note`: "Built with Astro & Tailwind · Kathmandu, Nepal").
+   - **Middle:** 44px round outlined social icons with an amber border on hover.
+   - **Right:** a "Back to top ↑" pill (44px, magnetic) whose arrow nudges up on hover.
+   - **Phones:** stacked and centered; one row from 640px.
+4. **Content/schema:** `footer: { note }`.
+5. CSS in `global.css`. Movement only inside `prefers-reduced-motion: no-preference`.
+- No new packages. **Check:**
+  - build
+  - bubble words, the edge flip, no bubble with touch or reduced motion, the idle loop stops, clicks never blocked
+  - footer at 1440 / 768 / 375 / 320 with no sideways scroll and taps ≥ 44px
+  - both themes, Lighthouse
+
 ### Stage 15: Admin panel (skipped for now)
 **Skipped for now — content is edited in `src/content/` files.** The idea below is kept in case it's picked up later.
 

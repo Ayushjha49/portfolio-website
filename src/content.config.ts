@@ -113,6 +113,9 @@ const settings = defineCollection({
         success: z.string(),
         error: z.string(),
       }),
+      footer: z.object({
+        note: z.string(), // the small line under the copyright
+      }),
     }),
 });
 

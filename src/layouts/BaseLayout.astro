@@ -93,10 +93,12 @@ const personJson = JSON.stringify(personData).replace(/</g, "\\u003c");
     <slot />
     <Footer />
 
-    <!-- Fades sections in as they scroll into view, and makes data-magnetic buttons follow the mouse -->
+    <!-- Fades sections in as they scroll into view, makes data-magnetic buttons follow the mouse,
+         and shows the data-cursor word bubble -->
     <script>
       import "../scripts/reveal.ts";
       import "../scripts/magnetic.ts";
+      import "../scripts/cursor.ts";
     </script>
   </body>
 </html>
