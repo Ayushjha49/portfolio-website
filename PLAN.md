@@ -376,6 +376,24 @@ _A short plan for each stage is added here before that stage is built._
 9. Mono labels use the system monospace stack (no font package). `src/scripts/about.ts` (new) holds the clock, counters and typing. The orbit and glow are CSS only.
 - No new packages. Check: build; 320 / 768 / 1440 in both themes; no sideways scroll; CLS 0; reduced motion; screen readers; mobile Lighthouse.
 
+#### 14f: Projects
+**Goal:** the reference's "Selected work →" section with my real projects. On wide screens it pins and the cards slide sideways as you scroll down. Elsewhere it's a vertical stack.
+1. **Heading:** keeps `id="projects"`. Eyebrow "Projects", a big `h2` "Selected **work** →" and "More on GitHub →" beside it.
+2. **Pinned rail (desktop, `src/scripts/projects.ts`):**
+   - Only at 1024px+ wide **and** 700px+ tall, without reduced motion. Otherwise (and without JS) it's the stack.
+   - The section gets a `pinned` class and a height of one screen plus about half a screen per card. With 3 cards that's capped at about 2× the sideways distance, so it never feels stuck.
+   - A sticky, one-screen box (`overflow: clip`) holds the rail, which moves with `translate3d` as you scroll (batched with `requestAnimationFrame`).
+   - Tab focus on an off-screen card scrolls the page until it slides into view. The rail lines up with the 1200px container.
+3. **Phones / tablets:** one column of cards (at most 640px, centered) with `.reveal`.
+4. **Card (`ProjectCard.astro`):** 28px radius.
+   - A screenshot via `<Image>` (responsive `widths`/`sizes`, lazy), or the turning gradient art when there's no image.
+   - Title, status badge, description, highlights, mono tech chips, and "GitHub ↗" / "Live site ↗".
+   - **Whole-card link:** the title links to GitHub (or the live site) and stretches over the card. The inner links still work. Screen readers hear "(opens in a new tab)". Keyboard focus rings the whole card.
+   - Up to ~6° tilt towards the mouse (desktop mouse only, not for reduced motion). `data-cursor="View"`.
+5. **Teaser support (no teaser card for now):** a `teaser` flag in the schema (default `false`). A teaser card gets art, text and chips, but no links and no tilt. Add one later as a project file with `teaser: true`. The rail is tuned to look balanced with today's 3 cards.
+6. CSS in `global.css`, with movement only inside `prefers-reduced-motion: no-preference`.
+- No new packages. Check: build. 1440×900 pins and the last card fully reaches view. 1024×650 and 768 / 375 / 320 stack, with no sideways scroll. The keyboard path works. Card and inner links work. Reduced motion. Both themes. Mobile Lighthouse.
+
 ### Stage 15: Admin panel (skipped for now)
 **Skipped for now — content is edited in `src/content/` files.** The idea below is kept in case it's picked up later.
 

@@ -1,41 +1,52 @@
 ---
-// The Projects section. Each project is one file in src/content/projects/.
+// The Projects section ("Selected work"). Each project is one file in src/content/projects/.
+//
+// On wide, tall screens src/scripts/projects.ts "pins" the section: it stays
+// on screen while you scroll, and the cards slide sideways instead.
+// Everywhere else (and without JavaScript) the cards are a normal vertical stack.
 import { getSettings, getProjects, githubUrl } from "../lib/content";
-import SectionHeading from "./SectionHeading.astro";
 import ProjectCard from "./ProjectCard.astro";
 
 const projects = await getProjects();
 const moreProjectsUrl = githubUrl((await getSettings()).socials);
 ---
 
-<section id="projects" class="mx-auto max-w-5xl px-6 py-24">
-  <SectionHeading eyebrow="Projects" title="Things I've built" />
+<section id="projects" class="projects" data-projects>
+  <!-- In pinned mode this box sticks to the top of the screen while the section scrolls past -->
+  <div class="projects-sticky">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-end justify-between gap-x-8 gap-y-4 px-6">
+      <div>
+        <p class="text-sm font-medium tracking-widest text-accent-text uppercase">Projects</p>
+        <h2 class="projects-heading mt-3">Selected <em class="text-accent-text not-italic">work</em> <span aria-hidden="true">→</span></h2>
+      </div>
+      {
+        moreProjectsUrl && (
+          <a
+            href={moreProjectsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group mb-2 inline-flex items-center gap-1.5 py-1 text-sm font-medium text-muted transition-colors hover:text-accent-text"
+          >
+            More on GitHub
+            <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        )
+      }
+    </div>
 
-  <!-- One column below lg, then three in a row from lg up (1024px).
-       There's no 2-column step, so no card is ever left alone on a row. -->
-  <ul class="grid gap-6 lg:grid-cols-3">
-    {
-      projects.map((project, index) => (
-        // Each card fades in a little after the one before it
-        <li class="reveal" style={`--reveal-delay: ${index * 120}ms`}>
-          <ProjectCard project={project.data} />
-        </li>
-      ))
-    }
-  </ul>
-
-  {
-    moreProjectsUrl && (
-      <a
-        href={moreProjectsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group mt-9 inline-flex items-center gap-1.5 py-1 text-sm font-medium text-muted transition-colors hover:text-accent-text"
-      >
-        More on GitHub
-        <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
-        <span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    )
-  }
+    <ul class="projects-rail" data-rail>
+      {
+        projects.map((project, index) => (
+          <li class="project-slot reveal" style={`--reveal-delay: ${(index % 3) * 100}ms`}>
+            <ProjectCard project={project.data} index={index} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>
+
+<script>
+  import "../scripts/projects.ts";
+</script>

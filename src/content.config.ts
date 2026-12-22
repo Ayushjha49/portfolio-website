@@ -25,6 +25,7 @@ const projects = defineCollection({
       imageAlt: z.string().default(""),
       order: z.number(), // smaller numbers come first
       featured: z.boolean().default(true), // false hides the project
+      teaser: z.boolean().default(false), // true = a "coming soon" card: gradient art and text, no links
     }),
 });
 
