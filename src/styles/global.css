@@ -837,8 +837,10 @@
     font-weight: 500;
   }
 
+  /* 12px padding makes a 44px tap area; the -8px margin keeps the layout as it was */
   .project-links a {
-    padding-block: 4px;
+    padding-block: 12px;
+    margin-block: -8px;
     color: var(--accent-text);
     text-underline-offset: 4px;
   }

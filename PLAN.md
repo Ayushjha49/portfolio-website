@@ -20,21 +20,22 @@
 6. **Blog (optional, later):** not built now, but the site is structured so it's easy to add.
 
 ## 3. Design direction
-Modern and premium, in the spirit of Linear, Vercel or Apple product pages, not a generic template.
-- **Light theme by default** (warm off-white `#faf9f6`), with a light/dark toggle. A theme saved with the toggle takes priority.
-- One strong accent color, **amber**, used sparingly: buttons `#b45309`; links, labels and focus rings `#b45309` in light mode and `#fbbf24` in dark mode. It's set only in `src/styles/global.css`, so it's easy to swap.
-- A distinctive heading font with big, confident hero headings, and a clean body font.
-- Lots of breathing room, consistent spacing and a clear visual hierarchy.
-- Subtle motion: sections fade and slide in on scroll, the hero eases in on load, and buttons and links have small hover effects. Nothing flashy, and all of it turns off for reduced motion.
-- Project cards: text first, with a 16:9 screenshot at the top once one is added, and neutral tech tags. They **don't lift**: hovering only changes the border slightly, because the card itself isn't a link.
-- Tags (skills and tech) are **neutral** (grey), not amber, so the amber stays special.
-- Small details: smooth scrolling, a sticky navbar with blur, clear focus states, a custom favicon (an "AJ" monogram on an amber square).
-- Background depth: a soft amber glow and a faint grid that fades out, **only at the top of the page**. They're attached to the page (not the screen), so they scroll away with the hero.
-- Cards: a surface slightly lighter than the page with a subtle border. In light mode they get a soft shadow; in dark mode, a thin top highlight. Cards don't lift or glow on hover.
-
-**Design decisions (final):** light by default, amber accent, amber AJ favicon, warm light theme, soft card shadows in light mode, neutral tags, no card lift, glow only at the top of the page. Fonts: Space Grotesk (headings) and Inter (body).
-- Fully responsive, so it looks great on phones.
-- Fast and accessible: good contrast, works with the keyboard.
+Modern, premium and full of motion, with the motion kept calm. The look comes from the motion redesign (Stage 14), not a generic template.
+- **Light theme by default** (warm off-white `#faf9f6`), with a dark theme on the toggle (`#09090b`). A theme saved with the toggle wins. The switch uncovers the new theme with a growing circle.
+- **One accent color, amber:** `#b45309` in light mode, `#fbbf24` in dark mode, with `#f59e0b` / `#f97316` as a second gradient color. All colors are CSS variables in `src/styles/global.css`.
+- **Big, confident headings:** the hero name rises letter by letter, and each section has a large title with one amber word ("Selected **work**", "Where I'm **learning**", "Let's **talk**."). Fonts: Space Grotesk (headings), Inter (body), and the system mono font for small labels and code.
+- **Floating pill navbar** with a spinning amber "AJ" logo and links that roll on hover. On phones it becomes a menu button.
+- **Hero:** a rotating "I build ___" line, magnetic liquid-fill buttons, and a dot globe drawn on a canvas.
+- **Tech marquee:** two rows of the AI/ML stack sliding in opposite directions.
+- **About as a bento grid:** rounded tiles (24px) with my bio, the toolkit in orbit, a live Kathmandu clock, real counters, a typing code tile, and "Currently building".
+- **Projects:** on wide screens the section pins and the cards slide sideways as you scroll. Cards (28px radius) have a screenshot, neutral tech chips, a gentle tilt towards the mouse, and a whole-card link to GitHub.
+- **Glowing borders:** an amber arc travels around a few key cards (About, resume, contact form). It's used sparingly.
+- **Cursor bubble:** on desktop with a mouse, an amber bubble with a word ("View", "Copy", "Send") follows the pointer over interactive elements, flipping to stay on screen.
+- **Background depth:** a soft amber glow and a faint grid, only at the top of the page.
+- **Tags and chips are neutral** (grey), so the amber stays special.
+- **Motion is always optional:** with reduced motion turned on, nothing moves, and everything shows in its final state. Canvases and animations pause when off-screen or when the tab is hidden.
+- **Lighter on phones:** no tilt, magnetic buttons or cursor bubble, fewer globe points, a vertical project stack, and tap targets of at least 44px.
+- **Fast and accessible:** Lighthouse 100 on mobile and desktop (medians), no layout shift, good contrast in both themes, everything works with the keyboard, and screen readers get real text for everything that moves.
 
 ## 4. Tech stack
 | Tool | Why |
@@ -475,6 +476,77 @@ _A short plan for each stage is added here before that stage is built._
   - bubble words, the edge flip, no bubble with touch or reduced motion, the idle loop stops, clicks never blocked
   - footer at 1440 / 768 / 375 / 320 with no sideways scroll and taps ≥ 44px
   - both themes, Lighthouse
+
+#### 14j: Speed, responsiveness, accessibility pass
+**Goal:** measure properly, fix what the measurements and checks find, and leave the site at Lighthouse 90+ everywhere (median), with no layout shift, no sideways scroll at any width, and nothing that only works with a mouse.
+
+1. **Measure mobile Performance properly (before and after):**
+   - **Setup:**
+     - a fresh production build served with `astro preview`
+     - nothing else of mine running: no dev server, no test browsers, no other Lighthouse runs (I check with `ps` first)
+     - one Lighthouse run at a time
+   - **Runs:** **7 mobile runs and 5 desktop runs.** I report the **median** score plus the median LCP, TBT and CLS, and the lowest and highest score, so the spread is visible.
+   - **Before and after:** the "before" set is taken at the start of 14j, before any change, and the "after" set at the end. Both go in LEARNING.md.
+   - **If the median mobile TBT is still high (over 200ms):**
+     - read Lighthouse's "main-thread work" and "long tasks" lists to find which script is slow
+     - fix only our own code: for example, spread the globe's start-up work out, or start a script later
+2. **The 0.006 hero layout shift (desktop):**
+   - **Find the cause first:** a DevTools performance trace of the page load shows which element moved and when.
+   - **Likely cause:** the heading font arriving after the first paint, which makes the name taller or shorter and moves the centered hero grid.
+   - **Likely fix:** preload the two main font files (Space Grotesk and Inter, latin, imported as `?url` in `BaseLayout.astro`) so they're ready before the first paint. If the cause turns out to be something else, I fix that instead and say what it was.
+   - **Target:** CLS 0 on desktop and mobile in every run.
+3. **Navbar logo label (Lighthouse "label-content-name-mismatch"):**
+   - **Now:** the link shows "AJ", but its name is "Ayush Jha, back to top", which doesn't contain the visible text. Voice-control users say what they see ("click AJ"), so the name must include it.
+   - **Fix:** `aria-label="AJ, Ayush Jha, back to top"`, built from `site.name`, so the visible text comes first.
+4. **Tap targets (phones):**
+   - **Script check:** a script lists every link and button smaller than 44×44px at 375px. Links inside sentences don't count.
+   - **Fix what it finds by enlarging the clickable area** (padding or `min-height`), not the look. Expected:
+     - the menu button and theme toggle (36px → 44px on touch screens)
+     - the project cards' "GitHub ↗ / Live site ↗" links
+     - "More on GitHub"
+5. **Responsiveness sweep:**
+   - **Widths:** 320, 375, 414, 768, 1024, 1280, 1440, 1920 and 2560, plus a phone in landscape (812×375).
+   - **For each:** the document width equals the window (no sideways scroll), and no element overlaps or is cut off. I take a full-page screenshot of each and look at it.
+   - **Landscape:** the hero and navbar still fit.
+6. **Motion safety:**
+   - **Reduced motion:** with it turned on, `document.getAnimations()` should list nothing running (except the theme-switch reveal, which is skipped anyway).
+   - **Globe:** it stops drawing when scrolled off-screen and when the tab is hidden (frames counted).
+   - **Nothing flashes:** nothing blinks more than 3 times a second.
+7. **Keyboard and screen readers:**
+   - **Keyboard:** Tab through the whole page in both themes. Every element shows a visible focus ring, the order makes sense, and the skip link works.
+   - **Projects:** the pinned rail still slides cards into view (the 14f check, run again).
+   - **Headings:** a list of headings (h1 → h2 → h3) with no skipped levels.
+8. **Contrast:**
+   - **Lighthouse:** its check runs in both themes.
+   - **Script check:** a script also checks muted text on tiles, the amber chips and the cursor bubble text against their backgrounds, aiming for 4.5:1 for text.
+9. **Top glow and grid:** check that the soft amber glow and faint grid behind the hero still look right with the new hero (both themes, 375 and 1440). Tweak the strength only if it's too strong or invisible.
+10. **`content-visibility: auto`:**
+    - **Try it** on the sections below the hero (About, Education, Contact; not the pinned Projects, which measures its own width).
+    - **Keep it only if** the median numbers improve **and** the navbar links still land exactly on their sections. Otherwise drop it and note why.
+11. **About heading:** About is the last section still using the small `SectionHeading`. It changes to the big `.section-title` with "A bit about **me**" (amber word), like the other sections. `SectionHeading.astro` is then unused, so it is deleted.
+12. **OG share image (stays light):**
+    - **Regenerate** `public/og-image.png` at 1200×630 with the same light design.
+    - **Change:** only the bottom-left line, from "NLP · RAG · Full-stack" to **"NLP · RAG · GenAI"** (the AI/ML focus from section 1).
+    - **How:** made by screenshotting a small HTML file in the scratchpad (not added to the repo) with the site's real fonts and colors.
+13. **PLAN.md section 3 (Design direction):** rewrite it to describe the finished redesign:
+    - light by default
+    - amber accent
+    - big headings
+    - bento tiles
+    - the pinned projects rail with tilt and the whole-card link
+    - glowing borders
+    - the cursor bubble
+    - motion only without reduced motion
+    - lighter on phones
+
+    The old lines it replaces ("cards don't lift", "sticky navbar with blur") no longer match.
+- **No new packages.** Lighthouse is run with the cached `npx --no-install` copy, as before.
+- **Check:**
+  - build
+  - before/after medians reported
+  - CLS 0
+  - no Lighthouse a11y notes
+  - every check above passes, with screenshots reviewed
 
 ### Stage 15: Admin panel (skipped for now)
 **Skipped for now — content is edited in `src/content/` files.** The idea below is kept in case it's picked up later.

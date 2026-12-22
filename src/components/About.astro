@@ -4,7 +4,6 @@
 // src/content/settings/site.yaml. The moving parts are in src/scripts/about.ts.
 import { Image } from "astro:assets";
 import { getSettings } from "../lib/content";
-import SectionHeading from "./SectionHeading.astro";
 import Counter from "./CounterTile.astro";
 
 const site = await getSettings();
@@ -57,7 +56,10 @@ const delay = (index: number) => `--reveal-delay: ${(index % 4) * 80}ms`;
 ---
 
 <section id="about" class="mx-auto max-w-[1200px] px-6 py-24">
-  <SectionHeading eyebrow="About" title="A bit about me" />
+  <div class="reveal mb-12">
+    <p class="text-sm font-medium tracking-widest text-accent-text uppercase">About</p>
+    <h2 class="section-title mt-3">A bit about <em class="text-accent-text not-italic">me</em></h2>
+  </div>
 
   <div class="bento">
     <!-- Me: photo (or the AJ tile) and bio -->

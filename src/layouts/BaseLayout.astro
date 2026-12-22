@@ -2,6 +2,10 @@
 // The shared wrapper for every page: <head> tags, fonts, styles and theme.
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/inter";
+// The two font files the first screen needs (English letters only). Preloading them
+// means they arrive before the first paint, so text never jumps when they swap in.
+import headingFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
@@ -42,6 +46,8 @@ const personJson = JSON.stringify(personData).replace(/</g, "\\u003c");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={pageUrl} />
