@@ -69,7 +69,7 @@ marquee:
 orbit:
   inner: [Python, NLP, RAG]
   middle: [TensorFlow, Keras, scikit-learn, FastAPI]
-  outer: [Gemini API, Embeddings, Sentence-Transformers, PyMuPDF, Pandas]
+  outer: [Sentence-Transformers, Embeddings, Gemini API, PyMuPDF, Pandas] # the 1st and 4th spots have the most room for long names
 
 # The self-typing code tile in About: a simplified sketch of how Nepal Law RAG works.
 # Keep every line to 30 characters or fewer, so it fits a 320px phone.

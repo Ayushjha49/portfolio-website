@@ -5,20 +5,23 @@
 import { Image } from "astro:assets";
 import { getSettings } from "../lib/content";
 import SectionHeading from "./SectionHeading.astro";
+import Counter from "./CounterTile.astro";
 
 const site = await getSettings();
 const [firstCounter, ...otherCounters] = site.counters;
 
 // ── Orbit: each skill's spot on its ring, worked out here at build time ──
 // Ring sizes are a % of the orbit box, so the whole thing scales down on phones.
+// Each ring starts at a different angle (in degrees), so pills on neighbouring
+// rings don't line up and overlap (matters most for the still, reduced-motion version).
 const rings = [
-  { items: site.orbit.inner, size: 44, seconds: 22 },
-  { items: site.orbit.middle, size: 68, seconds: 34 },
-  { items: site.orbit.outer, size: 92, seconds: 48 },
+  { items: site.orbit.inner, size: 44, seconds: 22, startAngle: -90 },
+  { items: site.orbit.middle, size: 68, seconds: 34, startAngle: 0 },
+  { items: site.orbit.outer, size: 92, seconds: 48, startAngle: 81 },
 ].map((ring) => ({
   ...ring,
   pills: ring.items.map((item, i) => {
-    const angle = (i / ring.items.length) * Math.PI * 2;
+    const angle = ((ring.startAngle + (i / ring.items.length) * 360) * Math.PI) / 180;
     // Spread around the circle: 50% is the center, ±50% is the ring's edge
     return { item, left: 50 + 50 * Math.cos(angle), top: 50 + 50 * Math.sin(angle) };
   }),
@@ -66,14 +69,14 @@ const delay = (index: number) => `--reveal-delay: ${(index % 4) * 80}ms`;
             <Image
               src={site.photo}
               alt={site.photoAlt}
-              widths={[112, 224]}
-              sizes="112px"
+              widths={[80, 112, 224]}
+              sizes="(max-width: 560px) 80px, 112px"
               loading="lazy"
-              class="size-28 shrink-0 rounded-2xl object-cover"
+              class="size-20 shrink-0 rounded-2xl object-cover min-[561px]:size-28"
             />
           ) : (
-            <div class="grid size-28 shrink-0 place-items-center rounded-2xl bg-accent-soft" aria-hidden="true">
-              <span class="font-display text-4xl font-bold tracking-tight text-accent-text">AJ</span>
+            <div class="grid size-20 shrink-0 place-items-center rounded-2xl bg-accent-soft min-[561px]:size-28" aria-hidden="true">
+              <span class="font-display text-3xl font-bold tracking-tight text-accent-text min-[561px]:text-4xl">AJ</span>
             </div>
           )
         }

@@ -432,11 +432,277 @@
 }
 
 /* ------------------------------------------------------------
+   About bento grid (Stage 14e)
+------------------------------------------------------------ */
+
+/* The angle the glowing tile border turns through (registered so it can animate) */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer components {
+  /* 4 columns, then 2 below 900px, then 1 below 560px */
+  .bento {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(190px, auto);
+  }
+
+  .bento-wide {
+    grid-column: span 2;
+  }
+
+  .bento-tall {
+    grid-row: span 2;
+  }
+
+  @media (max-width: 900px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bento-wide {
+      grid-column: auto;
+    }
+
+    .bento-tall {
+      grid-row: auto;
+    }
+  }
+
+  .tile {
+    position: relative;
+    isolation: isolate; /* keeps the glowing border layer behind the tile's content */
+    overflow: hidden; /* orbit pills that travel past the edge are cut off, never widen the page */
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+  }
+
+  @media (min-width: 561px) {
+    .tile {
+      padding: 24px;
+    }
+  }
+
+  .tile-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .tile-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .tile-note {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .tile-number {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(44px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums; /* every digit is the same width, so nothing jumps */
+  }
+
+  .tile-clock {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Code tile: 12px on phones (every line fits at 320px), 13px from 561px */
+  .tile-code {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre;
+    color: var(--muted);
+  }
+
+  @media (min-width: 561px) {
+    .tile-code {
+      font-size: 13px;
+    }
+  }
+
+  .code-k,
+  .code-f {
+    color: var(--accent-text);
+  }
+
+  .code-c {
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  .code-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    background: var(--accent-text);
+  }
+
+  /* Glowing border: an amber arc on a conic gradient. The mask cuts out the
+     middle, so only a thin ring along the tile's edge shows. */
+  .tile-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* just inside the tile's border (the tile clips anything outside) */
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px; /* the ring's thickness */
+    background: conic-gradient(
+      from var(--glow-angle),
+      transparent 60%,
+      var(--accent-text),
+      var(--accent-2),
+      transparent 85%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Orbit: a square box; the rings and pills are placed in % of it, so it scales */
+  .orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 1;
+    margin: 24px auto 0;
+  }
+
+  .orbit-core {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 23%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent-2), var(--accent));
+    box-shadow: 0 0 60px -10px var(--accent-text);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--ring-size);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 1px dashed var(--border-strong);
+    border-radius: 50%;
+  }
+
+  /* A zero-size point on the ring; the pill is centered on it */
+  .orbit-spot {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .orbit-pill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--bg);
+    padding: 2px 9px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text);
+  }
+
+  @media (min-width: 561px) {
+    .orbit-pill {
+      font-size: 11px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------
    Motion. Everything here only runs for visitors who haven't
    asked for reduced motion (prefers-reduced-motion: no-preference).
    For everyone else the page simply shows as it is.
 ------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
+  /* About bento: the rings turn, and each pill turns back at the same speed,
+     so the words stay upright while they travel round */
+  .orbit-ring,
+  .orbit-pill {
+    animation: orbit-spin var(--ring-spin, 30s) linear infinite;
+  }
+
+  .orbit-pill {
+    animation-direction: reverse;
+  }
+
+  @keyframes orbit-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* Glowing tile border: the bright arc travels round the edge */
+  .tile-glow::before {
+    animation: glow-spin 4s linear infinite;
+  }
+
+  @keyframes glow-spin {
+    to {
+      --glow-angle: 360deg;
+    }
+  }
+
+  /* Typing cursor blinks */
+  .code-cursor {
+    animation: cursor-blink 1s steps(1) infinite;
+  }
+
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
   /* Tech marquee: slide by half the row, forever. Hovering the band pauses it. */
   .marquee-track {
     animation: marquee var(--marquee-duration, 30s) linear infinite;

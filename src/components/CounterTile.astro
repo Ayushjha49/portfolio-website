@@ -1,0 +1,22 @@
+---
+// One number tile in the About bento, e.g. "287 automated tests".
+// The real number is written into the HTML, so it's correct without JavaScript.
+// src/scripts/about.ts counts up to it when the tile scrolls into view.
+interface Props {
+  counter: { label: string; value: number; suffix: string; note: string };
+  style?: string;
+}
+
+const { counter, style } = Astro.props;
+const finalText = `${counter.value}${counter.suffix}`;
+---
+
+<div class="tile reveal" style={style}>
+  <p class="tile-label">{counter.label}</p>
+  <p class="tile-number">
+    <!-- Screen readers read this copy, never the moving digits -->
+    <span class="sr-only">{finalText}</span>
+    <span aria-hidden="true" data-count={counter.value} data-suffix={counter.suffix}>{finalText}</span>
+  </p>
+  <p class="tile-note">{counter.note}</p>
+</div>
