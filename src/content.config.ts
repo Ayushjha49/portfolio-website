@@ -69,6 +69,17 @@ const settings = defineCollection({
         top: z.array(z.string()).min(1),
         bottom: z.array(z.string()).min(1),
       }),
+      // The skills on the three rings of the "in orbit" tile (inner ring first)
+      orbit: z.object({
+        inner: z.array(z.string()).min(1),
+        middle: z.array(z.string()).min(1),
+        outer: z.array(z.string()).min(1),
+      }),
+      // The self-typing code tile in About
+      code: z.object({
+        file: z.string(), // shown as the tile's label, e.g. rag.py
+        source: z.string(), // keep lines to 30 characters or fewer, so phones never scroll sideways
+      }),
       counters: z.array(
         z.object({
           label: z.string(),

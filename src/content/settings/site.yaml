@@ -65,6 +65,26 @@ marquee:
   top: [Python, TensorFlow, Keras, scikit-learn, NLP, BiLSTM + Attention, TF-IDF, Pandas, NumPy, Jupyter / Colab]
   bottom: [RAG, Gemini API, Sentence-Transformers, Embeddings, Semantic Search, RAG Evaluation, PyMuPDF, FastAPI]
 
+# The "My AI/ML toolkit, in orbit" tile in About (real skills only)
+orbit:
+  inner: [Python, NLP, RAG]
+  middle: [TensorFlow, Keras, scikit-learn, FastAPI]
+  outer: [Gemini API, Embeddings, Sentence-Transformers, PyMuPDF, Pandas]
+
+# The self-typing code tile in About: a simplified sketch of how Nepal Law RAG works.
+# Keep every line to 30 characters or fewer, so it fits a 320px phone.
+code:
+  file: rag.py
+  source: |
+    def answer(q):
+        # search sub-sections
+        hits = vector_search(q)
+        if hits[0].score < MIN:
+            return refuse()
+        # small-to-big
+        secs = to_sections(hits)
+        return cite(llm(q, secs))
+
 # Animated numbers (used from Stage 14e). Real numbers only.
 counters:
   - label: automated tests

@@ -358,6 +358,24 @@ _A short plan for each stage is added here before that stage is built._
 5. **Performance:** CSS only, `transform` only, clipped with `overflow: hidden` (no sideways scroll).
 - No new packages. Check: build; both themes; hover pause; 320px with no sideways scroll; **2560px with no gap**; reduced motion; mobile Lighthouse.
 
+#### 14e: About bento grid
+**Goal:** About as a bento grid of rounded tiles: me (photo + bio), my AI/ML toolkit in orbit, a live Kathmandu clock, three animated counters with real numbers, a self-typing code tile and "Currently building". Two tiles get a rotating glowing border. No fake data anywhere.
+1. **Layout (`About.astro`, rewritten):** the same id and heading, a 1200px container, 4 columns (2 below 900px, 1 below 560px), 16px gaps and 24px-rounded tiles.
+   ```
+   [ me: photo + bio  (2×2) ][ toolkit orbit   (2×2) ]
+   [ clock ][ 287 tests ]    [ rag.py code     (2×1) ]
+   [ 125k  ][ 183       ]    [ currently building (2×1, glow) ]
+   ```
+2. **Me tile:** the photo via `<Image>` (or the "AJ" tile) and the bio.
+3. **Toolkit tile (glow):** an AJ core with 3 dashed rings turning at different speeds. The skill pills stay upright (counter-rotation). It's sized in percentages, so it fits 320px. The ring skills come from a new `orbit` field (inner / middle / outer, real only). Under it, a compact "Full toolkit" list from `skillGroups`, so every skill stays on the page. The orbit is `aria-hidden`.
+4. **Kathmandu clock:** `Intl.DateTimeFormat` (Asia/Kathmandu), `HH:MM` plus amber `:SS`. It ticks only on screen and in a visible tab, with fixed-width digits and no live region.
+5. **Counters (3):** from `site.counters`. They count up from 0 over 1.6s once, when 60% on screen. The real number is in the HTML (and an sr-only copy). A muted footnote sits under the grid.
+6. **Code tile (`rag.py`):** short, simplified Python of how Nepal Law RAG really works: search sub-sections by embedding similarity, refuse if the best score is below a threshold, expand hits to whole sections (small-to-big), and answer with section citations. At most about 8 lines of 30 characters or fewer, so it never scrolls sideways at 320px. It's stored in `site.yaml` and highlighted when the site builds. It types itself out (38ms per character, blinking cursor, 2.6s pause) only on screen and in a visible tab, with a fixed minimum height. Full code for no-JS, reduced motion and screen readers.
+7. **Currently building (glow):** the 3 items from `site.currentlyBuilding`.
+8. **`.tile-glow`:** a thin amber conic-gradient ring turning around the tile edge (registered `@property` angle + mask). A still ring for reduced motion.
+9. Mono labels use the system monospace stack (no font package). `src/scripts/about.ts` (new) holds the clock, counters and typing. The orbit and glow are CSS only.
+- No new packages. Check: build; 320 / 768 / 1440 in both themes; no sideways scroll; CLS 0; reduced motion; screen readers; mobile Lighthouse.
+
 ### Stage 15: Admin panel (skipped for now)
 **Skipped for now — content is edited in `src/content/` files.** The idea below is kept in case it's picked up later.
 
