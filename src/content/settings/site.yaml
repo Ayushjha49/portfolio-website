@@ -60,6 +60,11 @@ skillGroups:
   - title: Data & Tools
     skills: [PostgreSQL, MongoDB, Docker, Git, GitHub Actions, Jupyter / Colab]
 
+# The two rows that scroll under the hero (top slides left, bottom slides right)
+marquee:
+  top: [Python, TensorFlow, Keras, scikit-learn, NLP, BiLSTM + Attention, TF-IDF, Pandas, NumPy, Jupyter / Colab]
+  bottom: [RAG, Gemini API, Sentence-Transformers, Embeddings, Semantic Search, RAG Evaluation, PyMuPDF, FastAPI]
+
 # Animated numbers (used from Stage 14e). Real numbers only.
 counters:
   - label: automated tests

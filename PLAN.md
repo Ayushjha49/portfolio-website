@@ -69,7 +69,7 @@ Each stage has one focused goal. A stage starts only when I say **"go stage N"**
 | 12 | Deploy | Push to GitHub, deploy on Vercel |
 | 13 | Blog *(optional)* | Markdown blog using Astro content collections |
 | 14 | Motion redesign | Full redesign from `design/motion-concept.html`, built in sub-stages 14a–14j, each planned and approved separately |
-| 15 | Admin panel | TinaCMS at `/admin` to edit the content collections (after Stage 14 is merged) |
+| 15 | Admin panel *(skipped for now)* | Skipped for now — content is edited in `src/content/` files |
 
 ## 6. Content checklist
 Gather these in advance. Placeholders are used until the real content is ready.
@@ -259,9 +259,11 @@ _A short plan for each stage is added here before that stage is built._
 - **No new packages** (the reference uses none). Asked first if one ever seems needed.
 - `design/` is never committed (it's in my private exclude list).
 
+**Theme decision (after 14d):** light is the default again. Dark stays available with the toggle, and a saved choice still wins. (14a made dark the default; that's been reversed.)
+
 | Sub-stage | What it adds |
 |-----------|--------------|
-| 14a | **Foundation + editable content:** dark by default, new tokens, content moved into Astro content collections, RAG demo card removed |
+| 14a | **Foundation + editable content:** dark by default (reversed after 14d: light is the default), new tokens, content moved into Astro content collections, RAG demo card removed |
 | 14b | **Navbar + theme switch:** floating pill navbar, spinning AJ logo, rolling links, circle-reveal theme toggle (View Transitions API) |
 | 14c | **Hero:** letter-rise name, rotating "I build ___" slot, pinging status pill, magnetic liquid-fill buttons, canvas dot globe with orbit rings |
 | 14d | **Tech marquee:** two rows of the AI/ML stack scrolling in opposite directions, pause on hover |
@@ -270,12 +272,12 @@ _A short plan for each stage is added here before that stage is built._
 | 14g | **Education + resume:** timeline and resume card restyled (same data, same download) |
 | 14h | **Contact:** two columns, copy-email chip, glowing form card, floating labels, paper-plane send (same Web3Forms logic) |
 | 14i | **Cursor bubble + footer:** amber word bubble on interactive elements (desktop only), restyled footer |
-| 14j | **Speed, responsiveness, accessibility pass:** performance, motion safety, touch, 320–1440px, contrast, Lighthouse 90+ before/after, section 3 and OG image updated |
+| 14j | **Speed, responsiveness, accessibility pass:** performance, motion safety, touch, 320–1440px, contrast, Lighthouse 90+ before/after, section 3 updated (the OG share image stays light: no dark version needed) |
 
 #### 14a: Foundation + editable content
-**Goal:** dark by default, new tokens ready, and all content moved out of `src/data/*.ts` into Astro content collections, so text is edited in content files, not components. Apart from dark-by-default, the removed RAG card and the reworded bio line, the page looks exactly as it does today.
+**Goal:** dark by default (reversed after 14d: light is the default), new tokens ready, and all content moved out of `src/data/*.ts` into Astro content collections, so text is edited in content files, not components. Apart from the default theme, the removed RAG card and the reworded bio line, the page looks exactly as it does today.
 1. **Theme and tokens (`global.css`, `BaseLayout.astro`):**
-   - `<html data-theme="dark">` is the default and `theme-color` becomes `#09090b`. A saved choice still wins; the toggle still works.
+   - `<html data-theme="dark">` is the default and `theme-color` becomes `#09090b`. A saved choice still wins; the toggle still works. *(Reversed after 14d: `data-theme="light"` and `#faf9f6` again.)*
    - Dark tokens move to the reference values: `--bg #09090b`, `--surface #131316`, `--border #26262b` (almost the same as now).
    - New tokens in both themes: `--on` (text on amber buttons: `#fff` light, `#111` dark), `--line` (RGB numbers for canvas colors: `180 83 9` light, `251 191 36` dark), `--accent-2` (second gradient color: `#f59e0b` light, `#f97316` dark). Tailwind names: `text-on`, `bg-accent-2`. Nothing uses them yet. Amber stays the accent.
 2. **Content collections (`src/content.config.ts`, new)** with zod schemas (`astro/zod`, glob loader, `image()` helper):
@@ -291,7 +293,7 @@ _A short plan for each stage is added here before that stage is built._
    - Bio paragraph 2 reworded without "full-stack": "I also build the APIs and web apps around my models, so I can take one from a notebook to something people can actually use…"
 5. **Components read from the collections:** Hero, About, Projects, ProjectCard, Experience, Contact, Navbar, Footer, BaseLayout, index. Markup and look unchanged.
 6. **Remove:** `RagDemoCard.astro`, `src/data/ragDemo.ts` (hero becomes one column until 14c), then all of `src/data/`.
-7. **Check:** `npm run build` passes; the page matches today's (dark by default); toggle, screenshots, contact form and resume download work; `dist/` still has the sitemap, robots.txt, og and JSON-LD tags. Log in LEARNING.md and give the git commands.
+7. **Check:** `npm run build` passes; the page matches today's (in the default theme); toggle, screenshots, contact form and resume download work; `dist/` still has the sitemap, robots.txt, og and JSON-LD tags. Log in LEARNING.md and give the git commands.
 - No new packages (content collections and zod come with Astro).
 
 #### 14b: Navbar + theme switch
@@ -339,7 +341,26 @@ _A short plan for each stage is added here before that stage is built._
 8. **CSS in `global.css`,** with movement only inside `prefers-reduced-motion: no-preference`. Colors come from tokens, except the green status dot.
 - No new packages. Check: build; both themes at 320 / 375 / 768 / 1440px; the globe recolors on theme switch; reduced motion; screen reader names; the globe pauses when scrolled away; **mobile Lighthouse Performance score reported**.
 
-### Stage 15: Admin panel (not started)
+#### 14d: Tech marquee
+**Goal:** a full-width band right under the hero with two rows of my AI/ML stack, sliding in opposite directions, with an amber ✦ between items. It pauses on hover.
+1. **Content (`site.yaml` + schema):** a new `marquee` field with `top` and `bottom` lists. **Real skills only:**
+   - top: Python, TensorFlow, Keras, scikit-learn, NLP, BiLSTM + Attention, TF-IDF, Pandas, NumPy, Jupyter / Colab
+   - bottom: RAG, Gemini API, Sentence-Transformers, Embeddings, Semantic Search, RAG Evaluation, PyMuPDF, FastAPI
+   - PyTorch, Transformers, XGBoost and AI Agents are left out for now.
+2. **New `TechMarquee.astro`**, between the hero and About:
+   - A full-width band (`border-y`, `bg-surface`).
+   - Each row holds two identical halves and slides by exactly half its width, so the loop is seamless. The spacing is padding on each item, so both halves are equally wide.
+   - Top: about 30s per round, sliding left. Bottom: about 36s, sliding right.
+   - Space Grotesk 600 at `clamp(20px, 2.6vw, 30px)`, muted, with an amber ✦. Hovering the band pauses both rows.
+   - **No gap on wide screens:** the items are repeated inside each half (worked out when the site builds) until a half is always wider than a 2560px screen. The loop time grows with the repeats, so the speed stays the same.
+3. **Accessibility:** `<section aria-label="My AI/ML stack">`. Each skill is readable once, and every repeat and the ✦ are `aria-hidden`. No Tab stops.
+4. **Reduced motion:** no animation. The repeats are hidden, and the rows wrap and center.
+5. **Performance:** CSS only, `transform` only, clipped with `overflow: hidden` (no sideways scroll).
+- No new packages. Check: build; both themes; hover pause; 320px with no sideways scroll; **2560px with no gap**; reduced motion; mobile Lighthouse.
+
+### Stage 15: Admin panel (skipped for now)
+**Skipped for now — content is edited in `src/content/` files.** The idea below is kept in case it's picked up later.
+
 **Goal:** a TinaCMS admin at `/admin` (Tina Cloud handles login; the site stays static) that edits the content collections from 14a: add/edit/delete projects with screenshot upload, edit bio/photo/contact/settings and education entries. Saving commits to GitHub, so Vercel redeploys.
 - Starts only after Stage 14 is merged into `main`.
 - The packages it needs (`tinacms`, `@tinacms/cli`) must be explained and approved first.

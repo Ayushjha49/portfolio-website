@@ -1,0 +1,62 @@
+---
+// Two rows of my AI/ML stack, sliding in opposite directions (pauses on hover).
+// Edit the skills in src/content/settings/site.yaml (marquee:).
+//
+// How the loop works: each row holds two identical halves and slides left by
+// exactly half its width, so the second half ends up where the first began.
+// Each half must be wider than the screen, or a gap would show, so the
+// skills are repeated inside each half as many times as needed.
+import { getSettings } from "../lib/content";
+
+const site = await getSettings();
+
+const TARGET_WIDTH = 3000; // px: each half is wider than this (covers 2560px screens with room to spare)
+const CHAR_WIDTH = 14; // px: a low guess for one letter at the biggest size, so we never repeat too few times
+const ITEM_EXTRA = 100; // px: the spacing and the ✦ around each skill
+
+// How many times the skills must repeat for one half to be wide enough
+function repeatsFor(items: string[]) {
+  const estimatedWidth = items.reduce((sum, item) => sum + item.length * CHAR_WIDTH + ITEM_EXTRA, 0);
+  return Math.max(1, Math.ceil(TARGET_WIDTH / estimatedWidth));
+}
+
+// The loop time grows with the repeats, so the speed stays the same
+const rows = [
+  { items: site.marquee.top, seconds: 30, reverse: false },
+  { items: site.marquee.bottom, seconds: 36, reverse: true },
+].map((row) => {
+  const repeats = repeatsFor(row.items);
+  return { ...row, repeats, duration: row.seconds * repeats };
+});
+---
+
+<section aria-label="My AI/ML stack" class="marquee overflow-hidden border-y border-border bg-surface py-[18px]">
+  <div class="flex flex-col gap-3">
+    {
+      rows.map((row) => (
+        <div class:list={["marquee-track", { "marquee-reverse": row.reverse }]} style={`--marquee-duration: ${row.duration}s`}>
+          {[0, 1].map((half) => (
+            // Only the first round of the first half is read by screen readers;
+            // every repeat is hidden from them (and from everyone with reduced motion)
+            <ul class="marquee-half" aria-hidden={half === 1 ? "true" : undefined} data-repeat={half === 1 ? "" : undefined}>
+              {Array.from({ length: row.repeats }).flatMap((_, round) =>
+                row.items.map((item) => (
+                  <li
+                    class="marquee-item"
+                    aria-hidden={half === 0 && round > 0 ? "true" : undefined}
+                    data-repeat={half === 0 && round > 0 ? "" : undefined}
+                  >
+                    {item}
+                    <span class="marquee-star" aria-hidden="true">
+                      ✦
+                    </span>
+                  </li>
+                )),
+              )}
+            </ul>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -64,6 +64,11 @@ const settings = defineCollection({
       ),
       currentlyBuilding: z.array(z.object({ label: z.string(), text: z.string() })),
       skillGroups: z.array(z.object({ title: z.string(), skills: z.array(z.string()) })),
+      // The two scrolling rows of skills under the hero
+      marquee: z.object({
+        top: z.array(z.string()).min(1),
+        bottom: z.array(z.string()).min(1),
+      }),
       counters: z.array(
         z.object({
           label: z.string(),
