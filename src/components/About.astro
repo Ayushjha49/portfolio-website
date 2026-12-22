@@ -11,20 +11,39 @@ const [firstCounter, ...otherCounters] = site.counters;
 
 // ── Orbit: each skill's spot on its ring, worked out here at build time ──
 // Ring sizes are a % of the orbit box, so the whole thing scales down on phones.
-// Each ring starts at a different angle (in degrees), so pills on neighbouring
-// rings don't line up and overlap (matters most for the still, reduced-motion version).
+// Pills on one ring travel together, so each gets room by its length: a long name
+// and its neighbours get a bigger slice of the circle, and they never touch while spinning.
+// The start angles (degrees) keep pills on different rings apart in the still,
+// reduced-motion version (checked at 320px and desktop sizes).
+const PILL_PADDING = 3; // the pill's padding and border, counted as extra letters
+function ringFractions(items: string[]) {
+  const lengths = items.map((item) => item.length + PILL_PADDING);
+  // The gap after each pill is half its length plus half the next one's
+  const gaps = lengths.map((length, i) => (length + lengths[(i + 1) % lengths.length]) / 2);
+  const total = gaps.reduce((sum, gap) => sum + gap, 0);
+  let travelled = 0;
+  return gaps.map((gap) => {
+    const fraction = travelled / total;
+    travelled += gap;
+    return fraction;
+  });
+}
+
 const rings = [
-  { items: site.orbit.inner, size: 44, seconds: 22, startAngle: -90 },
-  { items: site.orbit.middle, size: 68, seconds: 34, startAngle: 0 },
-  { items: site.orbit.outer, size: 92, seconds: 48, startAngle: 81 },
-].map((ring) => ({
-  ...ring,
-  pills: ring.items.map((item, i) => {
-    const angle = ((ring.startAngle + (i / ring.items.length) * 360) * Math.PI) / 180;
-    // Spread around the circle: 50% is the center, ±50% is the ring's edge
-    return { item, left: 50 + 50 * Math.cos(angle), top: 50 + 50 * Math.sin(angle) };
-  }),
-}));
+  { items: site.orbit.inner, size: 44, seconds: 22, startAngle: -57 },
+  { items: site.orbit.middle, size: 68, seconds: 34, startAngle: -66 },
+  { items: site.orbit.outer, size: 92, seconds: 48, startAngle: 75 },
+].map((ring) => {
+  const fractions = ringFractions(ring.items);
+  return {
+    ...ring,
+    pills: ring.items.map((item, i) => {
+      const angle = ((ring.startAngle + fractions[i] * 360) * Math.PI) / 180;
+      // Spread around the circle: 50% is the center, ±50% is the ring's edge
+      return { item, left: 50 + 50 * Math.cos(angle), top: 50 + 50 * Math.sin(angle) };
+    }),
+  };
+});
 
 // ── Code tile: split the code into colored pieces at build time ──
 // "k" = keyword (def, if, return), "f" = function name, "c" = comment
@@ -65,30 +84,37 @@ const delay = (index: number) => `--reveal-delay: ${(index % 4) * 80}ms`;
     <!-- Me: photo (or the AJ tile) and bio -->
     <div class="tile bento-wide bento-tall reveal" style={delay(0)}>
       <p class="tile-label">about me</p>
-      <div class="mt-5 flex items-center gap-4">
-        {
-          site.photo ? (
-            <Image
-              src={site.photo}
-              alt={site.photoAlt}
-              widths={[80, 112, 224]}
-              sizes="(max-width: 560px) 80px, 112px"
-              loading="lazy"
-              class="size-20 shrink-0 rounded-2xl object-cover min-[561px]:size-28"
-            />
-          ) : (
-            <div class="grid size-20 shrink-0 place-items-center rounded-2xl bg-accent-soft min-[561px]:size-28" aria-hidden="true">
-              <span class="font-display text-3xl font-bold tracking-tight text-accent-text min-[561px]:text-4xl">AJ</span>
-            </div>
-          )
-        }
-        <div>
-          <p class="font-display text-2xl font-semibold tracking-tight">{site.name}</p>
-          <p class="mt-1 text-muted">{site.role}</p>
+      <!-- @container: the layout below follows this tile's own width, not the screen's.
+           The big photo is on top. In a very wide tile (36rem+) the name sits beside it, otherwise under it. -->
+      <div class="@container mt-5">
+        <div class="flex flex-col gap-4 @[36rem]:flex-row @[36rem]:items-end @[36rem]:gap-6">
+          {
+            site.photo ? (
+              <Image
+                src={site.photo}
+                alt={site.photoAlt}
+                widths={[240, 280, 300, 480, 560, 600]}
+                sizes="(max-width: 560px) min(300px, calc(100vw - 88px)), 280px"
+                loading="lazy"
+                class="aspect-square h-auto w-full max-w-[300px] shrink-0 rounded-3xl object-cover @[25rem]:max-w-[280px]"
+              />
+            ) : (
+              <div
+                class="grid aspect-square w-full max-w-[300px] shrink-0 place-items-center rounded-3xl bg-accent-soft @[25rem]:max-w-[280px]"
+                aria-hidden="true"
+              >
+                <span class="font-display text-7xl font-bold tracking-tight text-accent-text">AJ</span>
+              </div>
+            )
+          }
+          <div class="min-w-0">
+            <p class="font-display text-2xl font-semibold tracking-tight">{site.name}</p>
+            <p class="mt-1 text-muted">{site.role}</p>
+          </div>
         </div>
-      </div>
-      <div class="mt-6 space-y-4 leading-relaxed text-muted">
-        {site.bio.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="mt-5 space-y-4 leading-relaxed text-muted">
+          {site.bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </div>
     </div>
 
@@ -113,7 +139,7 @@ const delay = (index: number) => `--reveal-delay: ${(index % 4) * 80}ms`;
       </div>
 
       <p class="tile-label mt-6">Full toolkit</p>
-      <ul class="mt-2 space-y-1.5 font-mono text-xs leading-relaxed text-muted">
+      <ul class="mt-2 space-y-2 text-sm leading-relaxed text-text min-[561px]:text-[15px]">
         {
           site.skillGroups.map((group) => (
             <li>
@@ -160,7 +186,6 @@ const delay = (index: number) => `--reveal-delay: ${(index % 4) * 80}ms`;
     </div>
   </div>
 
-  <p class="mt-4 text-sm text-muted">Every number here comes from the project write-ups.</p>
 </section>
 
 <script>
