@@ -44,8 +44,6 @@ socials:
 currentlyBuilding:
   - label: Nepal Law RAG
     text: finishing retrieval and evaluation for a cited QA system over Nepal's Labour Act
-  - label: SentiView v2
-    text: moving from a BiLSTM to a transformer model
   - label: Learning
     text: GenAI and AI agents, planning my first agent project
 
@@ -113,8 +111,8 @@ counters:
   - label: automated tests
     value: 287
     note: KhelSlot, 95% coverage in CI
-  - label: comments trained on
-    value: 125
+  - label: training examples
+    value: 50
     suffix: k
     note: SentiView
   - label: legal sections parsed

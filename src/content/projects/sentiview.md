@@ -1,15 +1,15 @@
 ---
 title: SentiView
-status: Transformer upgrade in progress
-description: Live sentiment dashboard for YouTube comments in English, Romanized Nepali/Hindi and code-mixed text.
+status: ""
+description: Labels YouTube comments as positive, negative or neutral, in English, Roman Nepali and Hinglish.
 highlights:
-  - Trained on 125k comments with a custom cleaner for code-mixed and Devanagari text
-  - BiLSTM + attention (83% val. accuracy) blended with a TF-IDF ensemble
-tech: [Python, TensorFlow/Keras, scikit-learn, FastAPI, Next.js]
-github: https://github.com/Ayushjha49/youtube-comment-sentiment-analysis
-live: ""
-image: ../../assets/projects/sentiview.jpg
-imageAlt: SentiView sentiment dashboard for a YouTube video's comments
+  - "Fine-tuned MuRIL raised macro-F1 from 0.585 to 0.769 on 437 test comments"
+  - "8-bit model on one CPU core: 1,000 comments in about 30 seconds"
+tech: [Python, MuRIL, ONNX Runtime, FastAPI, Next.js]
+github: https://github.com/Ayushjha49/SentiView
+live: https://sentiview-lilac.vercel.app
+image: ../../assets/projects/sentiview.png
+imageAlt: SentiView results page with example data, showing a positive verdict and the share of positive, negative and neutral comments
 order: 2
 featured: true
 ---
