@@ -24,6 +24,7 @@ const projects = defineCollection({
       image: image().optional(), // path relative to the .md file; leave out for a text-only card
       imageAlt: z.string().default(""),
       imageFit: z.enum(["cover", "contain"]).default("cover"), // cover = fill the space (may trim the bottom), contain = show the whole picture
+      imageBg: z.string().optional(), // with contain: the color of any empty space around the picture
       order: z.number(), // smaller numbers come first
       featured: z.boolean().default(true), // false hides the project
       teaser: z.boolean().default(false), // true = a "coming soon" card: gradient art and text, no links

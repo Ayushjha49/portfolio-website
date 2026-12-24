@@ -12,6 +12,8 @@ github: https://github.com/Ayushjha49/Ainbodh
 live: ""
 image: ../../assets/projects/ainbodh.png
 imageAlt: Ainbodh answering a question with the cited law text highlighted
+imageFit: contain # show the whole picture
+imageBg: "#0B1224" # the screenshot's own background, so its edges don't show
 order: 1
 featured: true
 ---
