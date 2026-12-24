@@ -9,8 +9,7 @@ tech: [Python, FastAPI, ONNX Runtime, FAISS, React]
 github: https://github.com/Ayushjha49/SightTrack
 live: ""
 image: ../../assets/projects/sighttrack.png
-imageAlt: SightTrack asking "Is this Mira Okafor?" with a 71% match score, shown with drawn faces
-imageFit: contain # show the whole picture
+imageAlt: "Illustration of a woman's photo beside a camera view, where she is picked out of a crowd and marked 71%"
 order: 2.5 # between SentiView (2) and KhelSlot (3)
 featured: true
 ---
