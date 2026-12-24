@@ -5,7 +5,7 @@ title: Ainbodh (Nepal Law RAG)
 status: Agentic version in progress
 description: Ask about Nepal's Labour Act and Constitution in plain English, and get answers that cite the exact section, or an honest refusal.
 highlights:
-  - "Labour Act: Recall@10 96.0%; every answer hand-labelled, 2/100 harmful"
+  - "Labour Act: Recall@10 96.0%, 25/25 correct refusals (hand-labelled)"
   - "FastAPI + React app with clickable, highlighted citations"
 tech: [Python, Gemini API, FastAPI, React, TypeScript]
 github: https://github.com/Ayushjha49/Ainbodh

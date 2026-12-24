@@ -13,11 +13,11 @@ phrases:
   - ML pipelines
   - model APIs
 
-tagline: Computer Engineering student at Pulchowk Campus building NLP and RAG systems — and the web apps that put them in people's hands.
+tagline: Computer Engineering student at Pulchowk Campus building NLP, RAG and computer vision systems — and the web apps that put them in people's hands.
 
 # One item per paragraph
 bio:
-  - I'm a fourth-year Computer Engineering student at Pulchowk Campus (IOE), Kathmandu. I'm most interested in NLP and generative AI, especially systems that work with messy, real-world text, like code-mixed Nepali or dense legal documents.
+  - I'm a fourth-year Computer Engineering student at Pulchowk Campus (IOE), Kathmandu. I'm most interested in NLP, generative AI and computer vision, especially systems that work with messy, real-world data, like code-mixed Nepali text, dense legal documents or low-quality CCTV footage.
   - I also build the APIs and web apps around my models, so I can take one from a notebook to something people can actually use. I'm looking for AI/ML internships where I can learn from people building real systems.
 
 # Profile photo. Leave it out (or commented) to show the amber "AJ" tile.
@@ -47,7 +47,7 @@ currentlyBuilding:
   - label: SightTrack
     text: planning a classroom attendance mode, tested with volunteers first
   - label: Learning
-    text: GenAI and AI agents, planning my first agent project
+    text: AI agents — tool use and planning — for Ainbodh's agentic version
 
 # Skill groups, shown in this order (AI/ML first)
 skillGroups:
@@ -62,8 +62,8 @@ skillGroups:
 
 # The two rows that scroll under the hero (top slides left, bottom slides right)
 marquee:
-  top: [Python, TensorFlow, Keras, scikit-learn, NLP, BiLSTM + Attention, TF-IDF, Pandas, NumPy, Jupyter / Colab]
-  bottom: [RAG, Gemini API, Sentence-Transformers, Embeddings, Semantic Search, RAG Evaluation, PyMuPDF, FastAPI]
+  top: [Python, PyTorch, Hugging Face Transformers, MuRIL, scikit-learn, NLP, Computer Vision, OpenCV, Pandas, NumPy]
+  bottom: [RAG, Gemini API, Sentence-Transformers, Embeddings, FAISS, ONNX Runtime, RAG Evaluation, FastAPI]
 
 # The "My AI/ML toolkit, in orbit" tile in About (real skills only).
 # The whole orbit turns as one piece, so pills never pass each other. The angles were
@@ -79,8 +79,8 @@ orbit:
       - { skill: NLP, ring: 1, angle: -90 }
       - { skill: RAG, ring: 1, angle: 147 }
       - { skill: Python, ring: 2, angle: -179 }
-      - { skill: TensorFlow, ring: 2, angle: 6 }
-      - { skill: Keras, ring: 2, angle: 51 }
+      - { skill: PyTorch, ring: 2, angle: 6 }
+      - { skill: FAISS, ring: 2, angle: 51 }
       - { skill: scikit-learn, ring: 2, angle: 98 }
       - { skill: Embeddings, ring: 2, angle: -133 }
       - { skill: Gemini API, ring: 2, angle: -46 }
@@ -90,7 +90,7 @@ orbit:
       - { skill: NLP, ring: 1, angle: -84 }
       - { skill: RAG, ring: 1, angle: -121 }
       - { skill: Python, ring: 2, angle: -44 }
-      - { skill: TensorFlow, ring: 2, angle: 30 }
+      - { skill: PyTorch, ring: 2, angle: 30 }
       - { skill: Embeddings, ring: 2, angle: -171 }
       - { skill: Gemini API, ring: 2, angle: 109 }
 
