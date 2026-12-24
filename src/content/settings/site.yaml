@@ -52,13 +52,13 @@ currentlyBuilding:
 # Skill groups, shown in this order (AI/ML first)
 skillGroups:
   - title: AI / ML
-    skills: [Python, TensorFlow, Keras, scikit-learn, NLP, Computer Vision, OpenCV, ONNX Runtime]
+    skills: [Python, PyTorch, Hugging Face Transformers, TensorFlow, Keras, scikit-learn, NLP, Computer Vision, OpenCV, ONNX Runtime]
   - title: LLMs & RAG
     skills: [Gemini API, Sentence-Transformers, Embeddings & Semantic Search, FAISS, RAG Evaluation]
   - title: Web & APIs
     skills: [FastAPI, React, TypeScript, Node.js, Express, Next.js]
   - title: Data & Tools
-    skills: [PostgreSQL, MongoDB, Docker, Git, GitHub Actions, Jupyter / Colab]
+    skills: [C++, PostgreSQL, MongoDB, Docker, Git, GitHub Actions, Jupyter / Colab]
 
 # The two rows that scroll under the hero (top slides left, bottom slides right)
 marquee:
