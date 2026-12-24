@@ -42,8 +42,8 @@ socials:
     icon: mail
 
 currentlyBuilding:
-  - label: Nepal Law RAG
-    text: finishing retrieval and evaluation for a cited QA system over Nepal's Labour Act
+  - label: Ainbodh (Nepal Law RAG)
+    text: adding an agentic version
   - label: SightTrack
     text: planning a classroom attendance mode, tested with volunteers first
   - label: Learning
@@ -117,9 +117,9 @@ counters:
     value: 50
     suffix: k
     note: SentiView
-  - label: legal sections parsed
-    value: 183
-    note: Nepal Law RAG
+  - label: sections & articles parsed
+    value: 491
+    note: Ainbodh, 2 laws
 
 # Search results and link previews
 seo:
