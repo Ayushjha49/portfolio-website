@@ -9,7 +9,7 @@ tech: [Python, MuRIL, ONNX Runtime, FastAPI, Next.js]
 github: https://github.com/Ayushjha49/SentiView
 live: ""
 image: ../../assets/projects/sentiview.png
-imageAlt: SentiView results page with example data, showing a positive verdict and the share of positive, negative and neutral comments
+imageAlt: SentiView home page with a box for a YouTube link, example videos, and choices for comments and model
 order: 2
 featured: true
 ---
