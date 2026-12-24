@@ -53,7 +53,7 @@ const [color1, color2] = artColors[index % artColors.length];
           widths={[400, 640, 960, 1280]}
           sizes="(min-width: 1024px) 560px, (min-width: 688px) 640px, calc(100vw - 3rem)"
           loading="lazy"
-          class="size-full object-cover object-top"
+          class={project.imageFit === "contain" ? "size-full bg-[#F4F1EC] object-contain" : "size-full object-cover object-top"}
         />
       </div>
     ) : (
