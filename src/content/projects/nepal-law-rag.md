@@ -2,10 +2,10 @@
 # One project. Add a project by adding a file like this; delete the file to remove it.
 # image is relative to this file. Leave it out for a text-only card.
 title: Ainbodh (Nepal Law RAG)
-status: Agentic version in progress
+status: v1 complete
 description: Ask about Nepal's Labour Act and Constitution in plain English, and get answers that cite the exact section, or an honest refusal.
 highlights:
-  - "Labour Act: Recall@10 96.0%, 25/25 correct refusals (hand-labelled)"
+  - "Sealed real-user test: 2/2 out-of-scope refused, 8/9 right or partly right"
   - "FastAPI + React app with clickable, highlighted citations"
 tech: [Python, Gemini API, FastAPI, React, TypeScript]
 github: https://github.com/Ayushjha49/Ainbodh

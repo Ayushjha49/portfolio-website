@@ -42,12 +42,10 @@ socials:
     icon: mail
 
 currentlyBuilding:
-  - label: Ainbodh (Nepal Law RAG)
-    text: adding an agentic version
   - label: SightTrack
     text: planning a classroom attendance mode, tested with volunteers first
   - label: Learning
-    text: AI agents — tool use and planning — for Ainbodh's agentic version
+    text: GenAI and AI agents
 
 # Skill groups, shown in this order (AI/ML first)
 skillGroups:
@@ -100,13 +98,12 @@ code:
   file: rag.py
   source: |
     def answer(q):
-        # search sub-sections
-        hits = vector_search(q)
-        if hits[0].score < MIN:
-            return refuse()
-        # small-to-big
-        secs = to_sections(hits)
-        return cite(llm(q, secs))
+        # fast search + rerank
+        hits = rrf(search(q),
+                   rerank(q))
+        secs = sections(hits)[:10]
+        # cite, or refuse
+        return gemini(q, secs)
 
 # Animated numbers (used from Stage 14e). Real numbers only.
 counters:
