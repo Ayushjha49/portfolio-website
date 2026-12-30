@@ -7,7 +7,7 @@ highlights:
   - "8-bit model on one CPU core: 1,000 comments in ~20 seconds"
 tech: [Python, MuRIL, ONNX Runtime, FastAPI, Next.js]
 github: https://github.com/Ayushjha49/SentiView
-live: ""
+live: https://sentiview-lilac.vercel.app
 image: ../../assets/projects/sentiview.png
 imageAlt: SentiView home page with a box for a YouTube link, example videos, and choices for comments and model
 order: 2
