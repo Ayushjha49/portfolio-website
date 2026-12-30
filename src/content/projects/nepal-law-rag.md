@@ -11,7 +11,7 @@ tech: [Python, Gemini API, FastAPI, React, TypeScript]
 github: https://github.com/Ayushjha49/Ainbodh
 live: ""
 image: ../../assets/projects/ainbodh.png
-imageAlt: Ainbodh start screen with a search box and three example questions about Nepal's laws
+imageAlt: "Ainbodh start screen in dark mode, with a search box, Labour Act / Constitution / Both laws filters, and example question chips"
 imageFit: contain # show the whole picture
 imageBg: "#0B1224" # the screenshot's own background, so its edges don't show
 order: 1
